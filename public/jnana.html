@@ -64,31 +64,25 @@ body.gyana-page::before{content:"🌼 🌿 🌼 🌿 🌼 🌿 🌼 🌿 🌼";d
 <h1>జ్ఞానదీపం</h1>
 <h2>తెలుసుకోవడం నుంచి అనుభవం వరకు</h2>
 <p>భారతీయ తాత్విక గ్రంథాలు, ఆధ్యాత్మిక భావనలను సులభంగా తెలుసుకో.</p>
-
 <div class="xp-box">
 <span id="xpText"></span>
 <div class="xp-bar"><div id="xpBar"></div></div>
 </div>
-
 <div class="card">
 <input class="search" id="search" type="text" placeholder="🔍 వెతుకు... ఆత్మ, కర్మ, మాయ" oninput="searchBooks()">
 </div>
-
 <div class="card shloka">
 <h3>🪔 ఈరోజు శ్లోకం</h3>
 <p class="verse" id="verse"></p>
 <p class="meaning" id="verseMeaning"></p>
 </div>
-
 <div class="card">
 <h3>📚 పుస్తకాల అలమరా</h3>
 <p>ఒక పుస్తకం తీసి చదువు, XP సంపాదించు ⭐</p>
 <div class="shelf"><div class="book-grid" id="bookGrid"></div></div>
 <p id="noBook" style="display:none">ఆ పుస్తకం అలమరాలో లేదు.</p>
 </div>
-
 <div class="card open-book" id="openBook"></div>
-
 <div class="card">
 <h3>🧠 జ్ఞాన క్విజ్</h3>
 <p>ప్రతిసారీ వేరే 5 ప్రశ్నలు వస్తాయి 🎲</p>
@@ -100,10 +94,8 @@ body.gyana-page::before{content:"🌼 🌿 🌼 🌿 🌼 🌿 🌼 🌿 🌼";d
 <button id="quizNext" onclick="nextQuiz()" style="display:none">తదుపరి ప్రశ్న →</button>
 <button id="quizStart" onclick="startQuiz()">🎲 కొత్త క్విజ్ మొదలుపెట్టు</button>
 </div>
-
 <br><button class="home-btn" onclick="location.href='index.html'">Home Page</button>
 </section>
-
 <script>
 const shlokas=[
 {verse:"కర్మణ్యేవాధికారస్తే మా ఫలేషు కదాచన",meaning:"నీ పని చెయ్యడమే నీ చేతిలో ఉంది, ఫలితం కాదు. — భగవద్గీత"},
@@ -111,77 +103,28 @@ const shlokas=[
 {verse:"అహం బ్రహ్మాస్మి",meaning:"నేనే బ్రహ్మం. నాలో ఉన్న ఎరుకే సత్యం. — బృహదారణ్యక ఉపనిషత్తు"},
 {verse:"యోగః కర్మసు కౌశలమ్",meaning:"పనిని నేర్పుగా, మనసు నిలిపి చెయ్యడమే యోగం. — భగవద్గీత"},
 {verse:"అయమాత్మా బ్రహ్మ",meaning:"ఈ ఆత్మే బ్రహ్మం. లోపల ఉన్నదే అంతా. — మాండూక్య ఉపనిషత్తు"},
-{verse:"మన ఏవ మనుష్యాణాం కారణం బంధమోక్షయోః",meaning:"మనసే బంధానికి కారణం, మనసే మోక్షానికి కారణం. — అమృతబిందు ఉపనిషత్తు"},
-{verse:"శాంతిః శాంతిః శాంతిః",meaning:"శరీరానికి, మనసుకు, ఆత్మకు శాంతి కలుగుగాక."}
+{verse:"మన ఏవ మనుష్యాణాం కారణం బంధమోక్షయోః",meaning:"మనసే బంధానికి కారణం, మనసే మోక్షానికి కారణం. — అమృతబిందు ఉపనిషత్తు"}
 ];
 let dayNumber=Math.floor(Date.now()/(24*60*60*1000));
 let todayShloka=shlokas[dayNumber%shlokas.length];
 document.getElementById("verse").textContent=todayShloka.verse;
 document.getElementById("verseMeaning").textContent=todayShloka.meaning;
-
 const topics=[
-{name:"ఆత్మ",icon:"🪞",level:"సులభం",color:"linear-gradient(160deg,#16a34a,#14532d)",title:"ఆత్మ అంటే ఏమిటి?",
-meaning:"ఆలోచనలు, భావాలు, శరీరం మారుతూ ఉంటాయి. వాటన్నింటినీ గమనించే చైతన్యమే ఆత్మ అని ఉపనిషత్తులు చెబుతాయి.",
-example:"సినిమా తెర మీద బొమ్మలు మారుతాయి, తెర మారదు. ఆలోచనలు బొమ్మలు, ఆత్మ తెర.",
-think:"ఇప్పుడు నీ ఆలోచనను చూస్తున్నది ఎవరు?"},
-{name:"కర్మ",icon:"🌱",level:"సులభం",color:"linear-gradient(160deg,#d97706,#92400e)",title:"కర్మ అంటే ఏమిటి?",
-meaning:"మనం చేసే ప్రతి పని, మాట, ఆలోచన ఒక ఫలితాన్ని ఇస్తుంది. ఆ ఫలితమే కర్మ. కర్మ మనల్ని బంధించేది కాదు, మనల్ని మేల్కొలిపేది.",
-example:"విత్తనం వేస్తే చెట్టు వస్తుంది. మంచి విత్తనం వేస్తే మంచి ఫలం, అదే కర్మ నియమం.",
-think:"ఈరోజు నువ్వు వేస్తున్న విత్తనం ఏంటి?"},
-{name:"మాయ",icon:"🌫️",level:"మధ్యమం",color:"linear-gradient(160deg,#7c3aed,#4c1d95)",title:"మాయ అంటే ఏమిటి?",
-meaning:"లేనిది ఉన్నట్టు, ఉన్నది లేనట్టు కనిపించడమే మాయ. శరీరమే నేను అనుకోవడం, ఆలోచనలే నేను అనుకోవడం మాయ.",
-example:"చీకట్లో తాడు పాములా కనిపిస్తుంది. వెలుగు వస్తే తాడే అని తెలుస్తుంది. జ్ఞానమే వెలుగు.",
-think:"నువ్వు నిజం అనుకుంటున్నదానిలో, భయం వల్ల కనిపిస్తున్నది ఏంటి?"},
-{name:"మోక్షం",icon:"🕊️",level:"మధ్యమం",color:"linear-gradient(160deg,#0284c7,#075985)",title:"మోక్షం అంటే ఏమిటి?",
-meaning:"మోక్షం ఎక్కడో దూరంగా లేదు. నేను ఎవరో తెలుసుకుని, బంధాల నుంచి విడిపోవడమే మోక్షం.",
-example:"పంజరం తలుపు తెరిచే ఉంది, పక్షికి తెలియదు. తెలుసుకోవడమే విడుదల.",
-think:"నిన్ను బంధిస్తున్నది బయట ఉందా, నీ ఆలోచనలో ఉందా?"},
-{name:"భగవద్గీత",icon:"🏹",level:"మధ్యమం",color:"linear-gradient(160deg,#dc2626,#7f1d1d)",title:"భగవద్గీత ఏమి చెబుతుంది?",
-meaning:"ఫలితం గురించి భయపడకుండా నీ ధర్మాన్ని చెయ్యి, మనసును నీ వశంలో ఉంచుకో, నిన్ను నువ్వు తెలుసుకో అని గీత చెబుతుంది.",
-example:"అర్జునుడు యుద్ధం మధ్యలో కూలబడ్డాడు. కృష్ణుడు పారిపోమనలేదు, నిలబడి చెయ్యమన్నాడు.",
-think:"నువ్వు భయంతో ఆపేసిన పని ఏంటి? ఈరోజు ఒక్క అడుగు వేయగలవా?"},
-{name:"ఉపనిషత్తులు",icon:"🪔",level:"లోతు",color:"linear-gradient(160deg,#ca8a04,#713f12)",title:"ఉపనిషత్తులు ఏమి చెబుతాయి?",
-meaning:"తత్ త్వమ్ అసి, అదే నువ్వు. నువ్వు వెతుకుతున్న సత్యం నీ బయట లేదు, నీలోనే ఉంది అని ఉపనిషత్తులు చెబుతాయి.",
-example:"మెడలో హారం ఉంది, ఇల్లంతా వెతుకుతున్నావు. అద్దంలో చూస్తే తెలుస్తుంది.",
-think:"నువ్వు బయట వెతుకుతున్న ప్రశాంతత, ఇప్పుడు నీలో ఉందా?"}
+{name:"ఆత్మ",icon:"🪞",level:"సులభం",color:"linear-gradient(160deg,#16a34a,#14532d)",title:"ఆత్మ అంటే ఏమిటి?",meaning:"ఆలోచనలు, భావాలు, శరీరం మారుతూ ఉంటాయి. వాటన్నింటినీ గమనించే చైతన్యమే ఆత్మ అని ఉపనిషత్తులు చెబుతాయి.",example:"సినిమా తెర మీద బొమ్మలు మారుతాయి, తెర మారదు. ఆలోచనలు బొమ్మలు, ఆత్మ తెర.",think:"ఇప్పుడు నీ ఆలోచనను చూస్తున్నది ఎవరు?"},
+{name:"కర్మ",icon:"🌱",level:"సులభం",color:"linear-gradient(160deg,#d97706,#92400e)",title:"కర్మ అంటే ఏమిటి?",meaning:"మనం చేసే ప్రతి పని, మాట, ఆలోచన ఒక ఫలితాన్ని ఇస్తుంది. ఆ ఫలితమే కర్మ. కర్మ మనల్ని బంధించేది కాదు, మనల్ని మేల్కొలిపేది.",example:"విత్తనం వేస్తే చెట్టు వస్తుంది. మంచి విత్తనం వేస్తే మంచి ఫలం, అదే కర్మ నియమం.",think:"ఈరోజు నువ్వు వేస్తున్న విత్తనం ఏంటి?"},
+{name:"మాయ",icon:"🌫️",level:"మధ్యమం",color:"linear-gradient(160deg,#7c3aed,#4c1d95)",title:"మాయ అంటే ఏమిటి?",meaning:"లేనిది ఉన్నట్టు, ఉన్నది లేనట్టు కనిపించడమే మాయ. శరీరమే నేను అనుకోవడం, ఆలోచనలే నేను అనుకోవడం మాయ.",example:"చీకట్లో తాడు పాములా కనిపిస్తుంది. వెలుగు వస్తే తాడే అని తెలుస్తుంది. జ్ఞానమే వెలుగు.",think:"నువ్వు నిజం అనుకుంటున్నదానిలో, భయం వల్ల కనిపిస్తున్నది ఏంటి?"},
+{name:"మోక్షం",icon:"🕊️",level:"మధ్యమం",color:"linear-gradient(160deg,#0284c7,#075985)",title:"మోక్షం అంటే ఏమిటి?",meaning:"మోక్షం ఎక్కడో దూరంగా లేదు. నేను ఎవరో తెలుసుకుని, బంధాల నుంచి విడిపోవడమే మోక్షం.",example:"పంజరం తలుపు తెరిచే ఉంది, పక్షికి తెలియదు. తెలుసుకోవడమే విడుదల.",think:"నిన్ను బంధిస్తున్నది బయట ఉందా, నీ ఆలోచనలో ఉందా?"},
+{name:"భగవద్గీత",icon:"🏹",level:"మధ్యమం",color:"linear-gradient(160deg,#dc2626,#7f1d1d)",title:"భగవద్గీత ఏమి చెబుతుంది?",meaning:"ఫలితం గురించి భయపడకుండా నీ ధర్మాన్ని చెయ్యి, మనసును నీ వశంలో ఉంచుకో, నిన్ను నువ్వు తెలుసుకో అని గీత చెబుతుంది.",example:"అర్జునుడు యుద్ధం మధ్యలో కూలబడ్డాడు. కృష్ణుడు పారిపోమనలేదు, నిలబడి చెయ్యమన్నాడు.",think:"నువ్వు భయంతో ఆపేసిన పని ఏంటి? ఈరోజు ఒక్క అడుగు వేయగలవా?"},
+{name:"ఉపనిషత్తులు",icon:"🪔",level:"లోతు",color:"linear-gradient(160deg,#ca8a04,#713f12)",title:"ఉపనిషత్తులు ఏమి చెబుతాయి?",meaning:"తత్ త్వమ్ అసి, అదే నువ్వు. నువ్వు వెతుకుతున్న సత్యం నీ బయట లేదు, నీలోనే ఉంది అని ఉపనిషత్తులు చెబుతాయి.",example:"మెడలో హారం ఉంది, ఇల్లంతా వెతుకుతున్నావు. అద్దంలో చూస్తే తెలుస్తుంది.",think:"నువ్వు బయట వెతుకుతున్న ప్రశాంతత, ఇప్పుడు నీలో ఉందా?"}
 ];
 function getXP(){return Number(localStorage.getItem("gyanaXP"))||0;}
 function addXP(n){localStorage.setItem("gyanaXP",getXP()+n);showXP();}
-function showXP(){
-let xp=getXP(),level=xp>=200?"🏆 జ్ఞాని":xp>=100?"🪔 సాధకుడు":xp>=40?"🌿 జిజ్ఞాసువు":"🌱 మొదలు";
-document.getElementById("xpText").textContent="⭐ "+xp+" XP  |  "+level;
-document.getElementById("xpBar").style.width=Math.min(xp/200*100,100)+"%";
-}
-function renderBooks(){
-document.getElementById("bookGrid").innerHTML=topics.map((t,i)=>
-`<button class="book" id="book${i}" style="background:${t.color}" onclick="showTopic(${i},true)">
-<span class="bicon">${t.icon}</span><span class="bname">${t.name}</span>
-<span class="level">${t.level}</span></button>`).join("");
-}
-function showTopic(i,scroll){
-let t=topics[i];
-document.querySelectorAll(".book").forEach(b=>b.classList.remove("selected"));
-document.getElementById("book"+i).classList.add("selected");
-document.getElementById("openBook").innerHTML=`
-<h3>${t.icon} ${t.title}</h3>
-<p class="part">📖 అర్థం</p><p>${t.meaning}</p>
-<p class="part">🌿 ఉదాహరణ</p><p>${t.example}</p>
-<p class="part">🪔 ఈరోజు ఆలోచన</p><p>${t.think}</p>
-<p style="text-align:center"><button onclick="readDone(this)">చదివాను ✅ +10 XP</button></p>`;
-if(scroll)document.getElementById("openBook").scrollIntoView({behavior:"smooth",block:"center"});
-}
+function showXP(){let xp=getXP(),level=xp>=200?"🏆 జ్ఞాని":xp>=100?"🪔 సాధకుడు":xp>=40?"🌿 జిజ్ఞాసువు":"🌱 మొదలు";document.getElementById("xpText").textContent="⭐ "+xp+" XP  |  "+level;document.getElementById("xpBar").style.width=Math.min(xp/200*100,100)+"%";}
+function renderBooks(){document.getElementById("bookGrid").innerHTML=topics.map((t,i)=>`<button class="book" id="book${i}" style="background:${t.color}" onclick="showTopic(${i},true)"><span class="bicon">${t.icon}</span><span class="bname">${t.name}</span><span class="level">${t.level}</span></button>`).join("");}
+function showTopic(i,scroll){let t=topics[i];document.querySelectorAll(".book").forEach(b=>b.classList.remove("selected"));document.getElementById("book"+i).classList.add("selected");document.getElementById("openBook").innerHTML=`<h3>${t.icon} ${t.title}</h3><p class="part">📖 అర్థం</p><p>${t.meaning}</p><p class="part">🌿 ఉదాహరణ</p><p>${t.example}</p><p class="part">🪔 ఈరోజు ఆలోచన</p><p>${t.think}</p><p style="text-align:center"><button onclick="readDone(this)">చదివాను ✅ +10 XP</button></p>`;if(scroll)document.getElementById("openBook").scrollIntoView({behavior:"smooth",block:"center"});}
 function readDone(btn){addXP(10);btn.textContent="⭐ +10 XP వచ్చింది!";btn.disabled=true;}
-function searchBooks(){
-let q=document.getElementById("search").value.trim(),found=0;
-topics.forEach((t,i)=>{
-let show=!q||t.name.includes(q)||t.title.includes(q);
-document.getElementById("book"+i).style.display=show?"block":"none";
-if(show)found++;
-});
-document.getElementById("noBook").style.display=found?"none":"block";
-}
+function searchBooks(){let q=document.getElementById("search").value.trim(),found=0;topics.forEach((t,i)=>{let show=!q||t.name.includes(q)||t.title.includes(q);document.getElementById("book"+i).style.display=show?"block":"none";if(show)found++;});document.getElementById("noBook").style.display=found?"none":"block";}
 renderBooks();showTopic(0,false);showXP();
-
 const quizBank=[
 {q:"ఆలోచనలను గమనించే చైతన్యాన్ని ఏమంటారు?",options:["మనసు","ఆత్మ","శరీరం"],answer:1},
 {q:"'తత్ త్వమ్ అసి' అంటే అర్థం ఏంటి?",options:["అదే నువ్వు","దేవుడు దూరంగా ఉన్నాడు","కర్మే అంతా"],answer:0},
@@ -204,47 +147,108 @@ const quizBank=[
 ];
 let quiz=[],quizIndex=0,quizScore=0,quizAnswered=false;
 function shuffle(arr){return arr.slice().sort(()=>Math.random()-0.5);}
-function startQuiz(){
-quiz=shuffle(quizBank).slice(0,5).map(item=>{
-let opts=shuffle(item.options.map((o,i)=>({text:o,correct:i===item.answer})));
-return{q:item.q,options:opts.map(o=>o.text),answer:opts.findIndex(o=>o.correct)};
-});
-quizIndex=0;quizScore=0;
-document.getElementById("quizStart").textContent="🎲 మరో కొత్త క్విజ్";
-showQuiz();
+function startQuiz(){quiz=shuffle(quizBank).slice(0,5).map(item=>{let opts=shuffle(item.options.map((o,i)=>({text:o,correct:i===item.answer})));return{q:item.q,options:opts.map(o=>o.text),answer:opts.findIndex(o=>o.correct)};});quizIndex=0;quizScore=0;document.getElementById("quizStart").textContent="🎲 మరో కొత్త క్విజ్";showQuiz();}
+function showQuiz(){quizAnswered=false;let item=quiz[quizIndex];document.getElementById("quizProgress").textContent="ప్రశ్న "+(quizIndex+1)+" / "+quiz.length+"  |  Score: "+quizScore;document.getElementById("quizBar").style.width=(quizIndex/quiz.length*100)+"%";document.getElementById("quizQuestion").textContent=item.q;document.getElementById("quizResult").textContent="";document.getElementById("quizNext").style.display="none";document.getElementById("quizOptions").innerHTML=item.options.map((o,i)=>`<button class="quiz-option" onclick="answerQuiz(${i},this)">${o}</button>`).join("");}
+function answerQuiz(i,btn){if(quizAnswered)return;quizAnswered=true;let item=quiz[quizIndex];document.querySelectorAll(".quiz-option")[item.answer].classList.add("correct");if(i===item.answer){quizScore++;addXP(5);document.getElementById("quizResult").textContent="✅ సరైన జవాబు! +5 XP ⭐";}else{btn.classList.add("wrong");document.getElementById("quizResult").textContent="🪔 పరవాలేదు, సరైనది green లో ఉంది.";}let next=document.getElementById("quizNext");next.style.display="inline-block";next.textContent=quizIndex===quiz.length-1?"నా Score చూపించు 🏆":"తదుపరి ప్రశ్న →";}
+function nextQuiz(){quizIndex++;if(quizIndex<quiz.length){showQuiz();return;}document.getElementById("quizBar").style.width="100%";document.getElementById("quizProgress").textContent="క్విజ్ పూర్తయింది";document.getElementById("quizQuestion").textContent="🏆 నీ Score: "+quizScore+" / "+quiz.length;document.getElementById("quizOptions").innerHTML="";document.getElementById("quizResult").textContent=quizScore===quiz.length?"అద్భుతం! జ్ఞానదీపం బాగా వెలిగింది 🪔":quizScore>=3?"బాగుంది! ఇంకో కొత్త క్విజ్ ఆడు 🌿":"పరవాలేదు, పుస్తకాలు చదివి మళ్ళీ ఆడు 🪔";document.getElementById("quizNext").style.display="none";}
+</script>
+<script>
+const jnanaLang=localStorage.getItem("antaryami-lang")||"te";
+const jnanaUI={
+"జ్ఞానదీపం":{en:"Jnana Deepam",hi:"ज्ञानदीपम",ta:"ஞானதீபம்",kn:"ಜ್ಞಾನದೀಪಂ",ml:"ജ്ഞാനദീപം",bn:"জ্ঞানদীপম",mr:"ज्ञानदीपम"},
+"తెలుసుకోవడం నుంచి అనుభవం వరకు":{en:"From knowing to experiencing",hi:"जानने से अनुभव तक",ta:"அறிவதிலிருந்து அனுபவம் வரை",kn:"ತಿಳಿಯುವುದರಿಂದ ಅನುಭವದವರೆಗೆ",ml:"അറിയുന്നതിൽ നിന്ന് അനുഭവത്തിലേക്ക്",bn:"জানা থেকে অভিজ্ঞতা পর্যন্ত",mr:"जाणण्यापासून अनुभवापर्यंत"},
+"భారతీయ తాత్విక గ్రంథాలు, ఆధ్యాత్మిక భావనలను సులభంగా తెలుసుకో.":{en:"Learn Indian philosophical texts and spiritual concepts easily.",hi:"भारतीय दार्शनिक ग्रंथों और आध्यात्मिक विचारों को आसानी से जानें।",ta:"இந்திய தத்துவ நூல்களையும் ஆன்மீக கருத்துகளையும் எளிதாக அறியுங்கள்.",kn:"ಭಾರತೀಯ ತಾತ್ವಿಕ ಗ್ರಂಥಗಳು, ಆಧ್ಯಾತ್ಮಿಕ ಭಾವನೆಗಳನ್ನು ಸುಲಭವಾಗಿ ತಿಳಿಯಿರಿ.",ml:"ഭാരതീയ തത്വശാസ്ത്ര ഗ്രന്ഥങ്ങളും ആത്മീയ ആശയങ്ങളും എളുപ്പത്തിൽ അറിയുക.",bn:"ভারতীয় দার্শনিক গ্রন্থ ও আধ্যাত্মিক ধারণা সহজে জানুন।",mr:"भारतीय तात्त्विक ग्रंथ आणि आध्यात्मिक संकल्पना सहज जाणून घ्या."},
+"ఈరోజు శ్లోకం":{en:"Today's Shloka",hi:"आज का श्लोक",ta:"இன்றைய ஸ்லோகம்",kn:"ಇಂದಿನ ಶ್ಲೋಕ",ml:"ഇന്നത്തെ ശ്ലോകം",bn:"আজকের শ্লোক",mr:"आजचा श्लोक"},
+"పుస్తకాల అలమరా":{en:"Bookshelf",hi:"पुस्तकों की अलमारी",ta:"புத்தக அலமாரி",kn:"ಪುಸ್ತಕಗಳ ಕಪಾಟು",ml:"പുസ്തക അലമാര",bn:"বইয়ের আলমারি",mr:"पुस्तकांचे कपाट"},
+"ఒక పుస్తకం తీసి చదువు, XP సంపాదించు ⭐":{en:"Take a book, read it and earn XP ⭐",hi:"एक पुस्तक लेकर पढ़ें, XP कमाएँ ⭐",ta:"ஒரு புத்தகத்தை எடுத்து படித்து XP சம்பாதியுங்கள் ⭐",kn:"ಒಂದು ಪುಸ್ತಕ ತೆಗೆದು ಓದಿ, XP ಸಂಪಾದಿಸಿ ⭐",ml:"ഒരു പുസ്തകം എടുത്ത് വായിച്ച് XP നേടുക ⭐",bn:"একটি বই নিয়ে পড়ুন, XP অর্জন করুন ⭐",mr:"एक पुस्तक घेऊन वाचा, XP मिळवा ⭐"},
+"ఆ పుస్తకం అలమరాలో లేదు.":{en:"That book is not in the shelf.",hi:"वह पुस्तक अलमारी में नहीं है।",ta:"அந்த புத்தகம் அலமாரியில் இல்லை.",kn:"ಆ ಪುಸ್ತಕ ಕಪಾಟಿನಲ್ಲಿ ಇಲ್ಲ.",ml:"ആ പുസ്തകം അലമാരയിൽ ഇല്ല.",bn:"সেই বইটি আলমারিতে নেই।",mr:"ते पुस्तक कपाटात नाही."},
+"జ్ఞాన క్విజ్":{en:"Knowledge Quiz",hi:"ज्ञान क्विज़",ta:"ஞான வினாடி வினா",kn:"ಜ್ಞಾನ ಕ್ವಿಜ್",ml:"ജ്ഞാന ക്വിസ്",bn:"জ্ঞান কুইজ",mr:"ज्ञान क्विझ"},
+"ప్రతిసారీ వేరే 5 ప్రశ్నలు వస్తాయి 🎲":{en:"Different 5 questions come every time 🎲",hi:"हर बार अलग 5 प्रश्न आएँगे 🎲",ta:"ஒவ்வொரு முறையும் வேறு 5 கேள்விகள் வரும் 🎲",kn:"ಪ್ರತಿಸಾರಿ ಬೇರೆ 5 ಪ್ರಶ್ನೆಗಳು ಬರುತ್ತವೆ 🎲",ml:"ഓരോ തവണയും വ്യത്യസ്ത 5 ചോദ്യങ്ങൾ വരും 🎲",bn:"প্রতিবার আলাদা 5টি প্রশ্ন আসবে 🎲",mr:"प्रत्येक वेळी वेगळे 5 प्रश्न येतील 🎲"},
+"కొత్త క్విజ్ మొదలుపెట్టు":{en:"Start New Quiz",hi:"नई क्विज़ शुरू करें",ta:"புதிய வினாடி வினா தொடங்கு",kn:"ಹೊಸ ಕ್ವಿಜ್ ಪ್ರಾರಂಭಿಸಿ",ml:"പുതിയ ക്വിസ് തുടങ്ങുക",bn:"নতুন কুইজ শুরু করুন",mr:"नवीन क्विझ सुरू करा"},
+"మరో కొత్త క్విజ్":{en:"Another New Quiz",hi:"एक और नई क्विज़",ta:"மற்றொரு புதிய வினாடி வினா",kn:"ಮತ್ತೊಂದು ಹೊಸ ಕ್ವಿಜ್",ml:"മറ്റൊരു പുതിയ ക്വിസ്",bn:"আরেকটি নতুন কুইজ",mr:"आणखी एक नवीन क्विझ"},
+"తదుపరి ప్రశ్న →":{en:"Next Question →",hi:"अगला प्रश्न →",ta:"அடுத்த கேள்வி →",kn:"ಮುಂದಿನ ಪ್ರಶ್ನೆ →",ml:"അടുത്ത ചോദ്യം →",bn:"পরের প্রশ্ন →",mr:"पुढचा प्रश्न →"},
+"నా Score చూపించు 🏆":{en:"Show My Score 🏆",hi:"मेरा Score दिखाएँ 🏆",ta:"என் Score காட்டு 🏆",kn:"ನನ್ನ Score ತೋರಿಸಿ 🏆",ml:"എന്റെ Score കാണിക്കുക 🏆",bn:"আমার Score দেখান 🏆",mr:"माझा Score दाखवा 🏆"},
+"ప్రశ్న":{en:"Question",hi:"प्रश्न",ta:"கேள்வி",kn:"ಪ್ರಶ್ನೆ",ml:"ചോദ്യം",bn:"প্রশ্ন",mr:"प्रश्न"},
+"క్విజ్ పూర్తయింది":{en:"Quiz completed",hi:"क्विज़ पूरी हुई",ta:"வினாடி வினா முடிந்தது",kn:"ಕ್ವಿಜ್ ಮುಗಿಯಿತು",ml:"ക്വിസ് പൂർത്തിയായി",bn:"কুইজ শেষ হয়েছে",mr:"क्विझ पूर्ण झाली"},
+"నీ Score:":{en:"Your Score:",hi:"आपका Score:",ta:"உங்கள் Score:",kn:"ನಿಮ್ಮ Score:",ml:"നിങ്ങളുടെ Score:",bn:"আপনার Score:",mr:"तुमचा Score:"},
+"సరైన జవాబు! +5 XP ⭐":{en:"Correct answer! +5 XP ⭐",hi:"सही उत्तर! +5 XP ⭐",ta:"சரியான பதில்! +5 XP ⭐",kn:"ಸರಿಯಾದ ಉತ್ತರ! +5 XP ⭐",ml:"ശരിയായ ഉത്തരം! +5 XP ⭐",bn:"সঠিক উত্তর! +5 XP ⭐",mr:"बरोबर उत्तर! +5 XP ⭐"},
+"పరవాలేదు, సరైనది green లో ఉంది.":{en:"No problem, the correct one is in green.",hi:"कोई बात नहीं, सही उत्तर green में है।",ta:"பரவாயில்லை, சரியானது green இல் உள்ளது.",kn:"ಪರವಾಗಿಲ್ಲ, ಸರಿಯಾದುದು green ನಲ್ಲಿದೆ.",ml:"കുഴപ്പമില്ല, ശരിയായത് green ൽ ഉണ്ട്.",bn:"সমস্যা নেই, সঠিকটি green এ আছে।",mr:"काही हरकत नाही, बरोबर उत्तर green मध्ये आहे."},
+"అద్భుతం! జ్ఞానదీపం బాగా వెలిగింది 🪔":{en:"Wonderful! The lamp of knowledge is shining bright 🪔",hi:"अद्भुत! ज्ञानदीप अच्छी तरह जला 🪔",ta:"அற்புதம்! ஞானதீபம் நன்றாக எரிகிறது 🪔",kn:"ಅದ್ಭುತ! ಜ್ಞಾನದೀಪ ಚೆನ್ನಾಗಿ ಬೆಳಗಿದೆ 🪔",ml:"അത്ഭുതം! ജ്ഞാനദീപം നന്നായി തെളിഞ്ഞു 🪔",bn:"অসাধারণ! জ্ঞানদীপ ভালোভাবে জ্বলেছে 🪔",mr:"अद्भुत! ज्ञानदीप चांगला उजळला 🪔"},
+"బాగుంది! ఇంకో కొత్త క్విజ్ ఆడు 🌿":{en:"Good! Play another new quiz 🌿",hi:"अच्छा है! एक और नई क्विज़ खेलें 🌿",ta:"நன்று! மற்றொரு புதிய வினாடி வினா விளையாடுங்கள் 🌿",kn:"ಚೆನ್ನಾಗಿದೆ! ಮತ್ತೊಂದು ಹೊಸ ಕ್ವಿಜ್ ಆಡಿ 🌿",ml:"നല്ലത്! മറ്റൊരു പുതിയ ക്വിസ് കളിക്കുക 🌿",bn:"ভালো! আরেকটি নতুন কুইজ খেলুন 🌿",mr:"छान! आणखी एक नवीन क्विझ खेळा 🌿"},
+"పరవాలేదు, పుస్తకాలు చదివి మళ్ళీ ఆడు 🪔":{en:"No problem, read the books and play again 🪔",hi:"कोई बात नहीं, पुस्तकें पढ़कर फिर खेलें 🪔",ta:"பரவாயில்லை, புத்தகங்களைப் படித்து மீண்டும் விளையாடுங்கள் 🪔",kn:"ಪರವಾಗಿಲ್ಲ, ಪುಸ್ತಕಗಳನ್ನು ಓದಿ ಮತ್ತೆ ಆಡಿ 🪔",ml:"കുഴപ്പമില്ല, പുസ്തകങ്ങൾ വായിച്ച് വീണ്ടും കളിക്കുക 🪔",bn:"সমস্যা নেই, বই পড়ে আবার খেলুন 🪔",mr:"काही हरकत नाही, पुस्तके वाचून पुन्हा खेळा 🪔"},
+"అర్థం":{en:"Meaning",hi:"अर्थ",ta:"பொருள்",kn:"ಅರ್ಥ",ml:"അർത്ഥം",bn:"অর্থ",mr:"अर्थ"},
+"ఉదాహరణ":{en:"Example",hi:"उदाहरण",ta:"உதாரணம்",kn:"ಉದಾಹರಣೆ",ml:"ഉദാഹരണം",bn:"উদাহরণ",mr:"उदाहरण"},
+"ఈరోజు ఆలోచన":{en:"Today's Thought",hi:"आज का विचार",ta:"இன்றைய சிந்தனை",kn:"ಇಂದಿನ ಆಲೋಚನೆ",ml:"ഇന്നത്തെ ചിന്ത",bn:"আজকের ভাবনা",mr:"आजचा विचार"},
+"చదివాను ✅ +10 XP":{en:"I read it ✅ +10 XP",hi:"मैंने पढ़ा ✅ +10 XP",ta:"படித்தேன் ✅ +10 XP",kn:"ಓದಿದೆ ✅ +10 XP",ml:"വായിച്ചു ✅ +10 XP",bn:"পড়েছি ✅ +10 XP",mr:"वाचले ✅ +10 XP"},
+"+10 XP వచ్చింది!":{en:"+10 XP received!",hi:"+10 XP मिला!",ta:"+10 XP கிடைத்தது!",kn:"+10 XP ಬಂದಿದೆ!",ml:"+10 XP ലഭിച്ചു!",bn:"+10 XP পেয়েছেন!",mr:"+10 XP मिळाले!"},
+"సులభం":{en:"Easy",hi:"सरल",ta:"எளிது",kn:"ಸುಲಭ",ml:"എളുപ്പം",bn:"সহজ",mr:"सोपे"},
+"మధ్యమం":{en:"Medium",hi:"मध्यम",ta:"நடுத்தரம்",kn:"ಮಧ್ಯಮ",ml:"ഇടത്തരം",bn:"মাঝারি",mr:"मध्यम"},
+"లోతు":{en:"Deep",hi:"गहरा",ta:"ஆழம்",kn:"ಆಳ",ml:"ആഴം",bn:"গভীর",mr:"खोल"},
+"జ్ఞాని":{en:"Jnani",hi:"ज्ञानी",ta:"ஞானி",kn:"ಜ್ಞಾನಿ",ml:"ജ്ഞാനി",bn:"জ্ঞানী",mr:"ज्ञानी"},
+"సాధకుడు":{en:"Sadhaka",hi:"साधक",ta:"சாதகர்",kn:"ಸಾಧಕ",ml:"സാധകൻ",bn:"সাধক",mr:"साधक"},
+"జిజ్ఞాసువు":{en:"Seeker",hi:"जिज्ञासु",ta:"தேடுபவர்",kn:"ಜಿಜ್ಞಾಸು",ml:"ജിജ്ഞാസു",bn:"জিজ্ঞাসু",mr:"जिज्ञासू"},
+"మొదలు":{en:"Beginning",hi:"शुरुआत",ta:"தொடக்கம்",kn:"ಆರಂಭ",ml:"തുടക്കം",bn:"শুরু",mr:"सुरुवात"}
+};
+const jnanaEn={
+"నీ పని చెయ్యడమే నీ చేతిలో ఉంది, ఫలితం కాదు. — భగవద్గీత":"Doing your work is in your hands, not the result. — Bhagavad Gita",
+"అదే నువ్వు. నువ్వు వెతుకుతున్న సత్యం నువ్వే. — ఛాందోగ్య ఉపనిషత్తు":"That is you. The truth you seek is yourself. — Chandogya Upanishad",
+"నేనే బ్రహ్మం. నాలో ఉన్న ఎరుకే సత్యం. — బృహదారణ్యక ఉపనిషత్తు":"I am Brahman. The awareness in me is the truth. — Brihadaranyaka Upanishad",
+"పనిని నేర్పుగా, మనసు నిలిపి చెయ్యడమే యోగం. — భగవద్గీత":"Doing work skillfully with a steady mind is Yoga. — Bhagavad Gita",
+"ఈ ఆత్మే బ్రహ్మం. లోపల ఉన్నదే అంతా. — మాండూక్య ఉపనిషత్తు":"This Atma is Brahman. What is inside is everything. — Mandukya Upanishad",
+"మనసే బంధానికి కారణం, మనసే మోక్షానికి కారణం. — అమృతబిందు ఉపనిషత్తు":"Mind is the cause of bondage, mind is the cause of liberation. — Amritabindu Upanishad",
+"ఆత్మ అంటే ఏమిటి?":"What is Atma?","కర్మ అంటే ఏమిటి?":"What is Karma?","మాయ అంటే ఏమిటి?":"What is Maya?","మోక్షం అంటే ఏమిటి?":"What is Moksha?","భగవద్గీత ఏమి చెబుతుంది?":"What does the Bhagavad Gita say?","ఉపనిషత్తులు ఏమి చెబుతాయి?":"What do the Upanishads say?",
+"ఆత్మ":"Atma","కర్మ":"Karma","మాయ":"Maya","మోక్షం":"Moksha","భగవద్గీత":"Bhagavad Gita","ఉపనిషత్తులు":"Upanishads",
+"ఆలోచనలు, భావాలు, శరీరం మారుతూ ఉంటాయి. వాటన్నింటినీ గమనించే చైతన్యమే ఆత్మ అని ఉపనిషత్తులు చెబుతాయి.":"Thoughts, feelings and body keep changing. The Upanishads say the consciousness that observes them all is Atma.",
+"సినిమా తెర మీద బొమ్మలు మారుతాయి, తెర మారదు. ఆలోచనలు బొమ్మలు, ఆత్మ తెర.":"Pictures change on a cinema screen, the screen does not change. Thoughts are pictures, Atma is the screen.",
+"ఇప్పుడు నీ ఆలోచనను చూస్తున్నది ఎవరు?":"Who is watching your thought now?",
+"మనం చేసే ప్రతి పని, మాట, ఆలోచన ఒక ఫలితాన్ని ఇస్తుంది. ఆ ఫలితమే కర్మ. కర్మ మనల్ని బంధించేది కాదు, మనల్ని మేల్కొలిపేది.":"Every action, word and thought gives a result. That result is Karma. Karma does not bind us, it awakens us.",
+"విత్తనం వేస్తే చెట్టు వస్తుంది. మంచి విత్తనం వేస్తే మంచి ఫలం, అదే కర్మ నియమం.":"If you sow a seed, a tree comes. A good seed gives good fruit, that is the law of Karma.",
+"ఈరోజు నువ్వు వేస్తున్న విత్తనం ఏంటి?":"What seed are you sowing today?",
+"లేనిది ఉన్నట్టు, ఉన్నది లేనట్టు కనిపించడమే మాయ. శరీరమే నేను అనుకోవడం, ఆలోచనలే నేను అనుకోవడం మాయ.":"What is not there appearing as there, and what is there appearing as not there, is Maya. Thinking I am the body, thinking I am thoughts, is Maya.",
+"చీకట్లో తాడు పాములా కనిపిస్తుంది. వెలుగు వస్తే తాడే అని తెలుస్తుంది. జ్ఞానమే వెలుగు.":"In darkness a rope looks like a snake. When light comes, you know it is a rope. Knowledge is the light.",
+"నువ్వు నిజం అనుకుంటున్నదానిలో, భయం వల్ల కనిపిస్తున్నది ఏంటి?":"In what you think is true, what is appearing because of fear?",
+"మోక్షం ఎక్కడో దూరంగా లేదు. నేను ఎవరో తెలుసుకుని, బంధాల నుంచి విడిపోవడమే మోక్షం.":"Moksha is not somewhere far away. Knowing who I am and becoming free from bondage is Moksha.",
+"పంజరం తలుపు తెరిచే ఉంది, పక్షికి తెలియదు. తెలుసుకోవడమే విడుదల.":"The cage door is open, the bird does not know. Knowing itself is freedom.",
+"నిన్ను బంధిస్తున్నది బయట ఉందా, నీ ఆలోచనలో ఉందా?":"Is what binds you outside, or in your thought?",
+"ఫలితం గురించి భయపడకుండా నీ ధర్మాన్ని చెయ్యి, మనసును నీ వశంలో ఉంచుకో, నిన్ను నువ్వు తెలుసుకో అని గీత చెబుతుంది.":"The Gita says do your dharma without fearing the result, keep the mind in your control, and know yourself.",
+"అర్జునుడు యుద్ధం మధ్యలో కూలబడ్డాడు. కృష్ణుడు పారిపోమనలేదు, నిలబడి చెయ్యమన్నాడు.":"Arjuna collapsed in the middle of the war. Krishna did not say run away, he said stand and do it.",
+"నువ్వు భయంతో ఆపేసిన పని ఏంటి? ఈరోజు ఒక్క అడుగు వేయగలవా?":"What work did you stop because of fear? Can you take one step today?",
+"తత్ త్వమ్ అసి, అదే నువ్వు. నువ్వు వెతుకుతున్న సత్యం నీ బయట లేదు, నీలోనే ఉంది అని ఉపనిషత్తులు చెబుతాయి.":"Tat Tvam Asi, that is you. The Upanishads say the truth you seek is not outside you, it is within you.",
+"మెడలో హారం ఉంది, ఇల్లంతా వెతుకుతున్నావు. అద్దంలో చూస్తే తెలుస్తుంది.":"The necklace is on your neck, you are searching the whole house. Look in the mirror and you will know.",
+"నువ్వు బయట వెతుకుతున్న ప్రశాంతత, ఇప్పుడు నీలో ఉందా?":"Is the peace you seek outside, within you now?",
+"ఆలోచనలను గమనించే చైతన్యాన్ని ఏమంటారు?":"What is the consciousness that observes thoughts called?","మనసు":"Mind","శరీరం":"Body",
+"'తత్ త్వమ్ అసి' అంటే అర్థం ఏంటి?":"What does 'Tat Tvam Asi' mean?","అదే నువ్వు":"That is you","దేవుడు దూరంగా ఉన్నాడు":"God is far away","కర్మే అంతా":"Karma is everything",
+"చీకట్లో తాడు పాములా కనిపించడం దేనికి ఉదాహరణ?":"A rope looking like a snake in darkness is an example of what?",
+"'అహం బ్రహ్మాస్మి' అంటే?":"What does 'Aham Brahmasmi' mean?","నేనే బ్రహ్మం":"I am Brahman","నేను శరీరం":"I am the body","నేను మనసు":"I am the mind",
+"గీత ప్రకారం మన చేతిలో ఉన్నది ఏంటి?":"According to the Gita, what is in our hands?","ఫలితం":"Result","పని చెయ్యడం":"Doing the work","ఇతరుల మనసు":"Others' minds",
+"మోక్షం అంటే?":"What is Moksha?","చచ్చిన తర్వాత వెళ్ళే చోటు":"A place to go after death","నేను ఎవరో తెలుసుకుని విడిపోవడం":"Knowing who I am and becoming free","అడవికి వెళ్ళడం":"Going to the forest",
+"సినిమా తెర ఉదాహరణలో తెర దేనిని సూచిస్తుంది?":"In the cinema screen example, what does the screen indicate?","ఆలోచనలు":"Thoughts",
+"విత్తనం, చెట్టు ఉదాహరణ ఏ నియమాన్ని చెబుతుంది?":"The seed and tree example tells which law?",
+"అర్జునుడికి కృష్ణుడు ఏమి చెప్పాడు?":"What did Krishna tell Arjuna?","పారిపో":"Run away","నిలబడి నీ ధర్మం చెయ్యి":"Stand and do your dharma","ఏమీ చెయ్యకు":"Do nothing",
+"పంజరం తలుపు తెరిచి ఉన్నా పక్షికి తెలియకపోవడం దేనికి ఉదాహరణ?":"The cage door being open but the bird not knowing is an example of what?","మోక్షం తెలుసుకోవడంలోనే ఉంది":"Moksha is in knowing","భక్తి":"Devotion",
+"మెడలో హారం ఉండి ఇల్లంతా వెతకడం ఏమి చెబుతుంది?":"Searching the whole house while the necklace is on your neck tells what?","సత్యం బయట ఉంది":"Truth is outside","సత్యం నీలోనే ఉంది":"Truth is within you","హారం పోయింది":"Necklace is lost",
+"'యోగః కర్మసు కౌశలమ్' అంటే?":"What does 'Yogah Karmasu Kaushalam' mean?","పనిని నేర్పుగా చెయ్యడమే యోగం":"Doing work skillfully is Yoga","పని మానెయ్యడమే యోగం":"Stopping work is Yoga","ఫలితమే యోగం":"Result itself is Yoga",
+"శరీరమే నేను అనుకోవడం ఏంటి?":"Thinking I am the body is what?","జ్ఞానం":"Knowledge",
+"మనసు బంధానికి, మోక్షానికి కారణం అని ఏ గ్రంథం చెబుతుంది?":"Which text says mind is the cause of bondage and liberation?","ఉపనిషత్తు":"Upanishad","కథల పుస్తకం":"Story book","పంచాంగం":"Almanac",
+"కర్మ మనల్ని ఏమి చేస్తుంది?":"What does Karma do to us?","బంధిస్తుంది మాత్రమే":"Only binds","మేల్కొలుపుతుంది":"Awakens","ఏమీ చెయ్యదు":"Does nothing",
+"'అయమాత్మా బ్రహ్మ' ఏ ఉపనిషత్తుది?":"'Ayamatma Brahma' is from which Upanishad?","మాండూక్య":"Mandukya","కఠ":"Katha","కేన":"Kena",
+"ఆలోచనలు మేఘాలైతే, నువ్వు ఏంటి?":"If thoughts are clouds, what are you?","వర్షం":"Rain","ఆకాశం":"Sky","గాలి":"Wind",
+"గీతలో కృష్ణుడు ముందుగా దేని గురించి భయపడవద్దన్నాడు?":"In the Gita, what did Krishna first say not to fear?","పని గురించి":"About work","ఫలితం గురించి":"About result","మనుషుల గురించి":"About people"
+};
+function translateJnana(){
+if(jnanaLang==="te")return;
+let dict={};
+Object.keys(jnanaUI).forEach(k=>{if(jnanaUI[k][jnanaLang])dict[k]=jnanaUI[k][jnanaLang];});
+if(jnanaLang==="en")Object.assign(dict,jnanaEn);
+let search=document.getElementById("search");
+if(search&&jnanaLang==="en")search.placeholder="🔍 Search... Atma, Karma, Maya";
+let walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+let keys=Object.keys(dict).sort((a,b)=>b.length-a.length);
+let texts=[];while(walker.nextNode())texts.push(walker.currentNode);
+texts.forEach(t=>{let v=t.nodeValue;keys.forEach(k=>{v=v.split(k).join(dict[k]);});t.nodeValue=v;});
 }
-function showQuiz(){
-quizAnswered=false;
-let item=quiz[quizIndex];
-document.getElementById("quizProgress").textContent="ప్రశ్న "+(quizIndex+1)+" / "+quiz.length+"  |  Score: "+quizScore;
-document.getElementById("quizBar").style.width=(quizIndex/quiz.length*100)+"%";
-document.getElementById("quizQuestion").textContent=item.q;
-document.getElementById("quizResult").textContent="";
-document.getElementById("quizNext").style.display="none";
-document.getElementById("quizOptions").innerHTML=item.options.map((o,i)=>
-`<button class="quiz-option" onclick="answerQuiz(${i},this)">${o}</button>`).join("");
-}
-function answerQuiz(i,btn){
-if(quizAnswered)return;
-quizAnswered=true;
-let item=quiz[quizIndex];
-document.querySelectorAll(".quiz-option")[item.answer].classList.add("correct");
-if(i===item.answer){quizScore++;addXP(5);document.getElementById("quizResult").textContent="✅ సరైన జవాబు! +5 XP ⭐";}
-else{btn.classList.add("wrong");document.getElementById("quizResult").textContent="🪔 పరవాలేదు, సరైనది green లో ఉంది.";}
-let next=document.getElementById("quizNext");
-next.style.display="inline-block";
-next.textContent=quizIndex===quiz.length-1?"నా Score చూపించు 🏆":"తదుపరి ప్రశ్న →";
-}
-function nextQuiz(){
-quizIndex++;
-if(quizIndex<quiz.length){showQuiz();return;}
-document.getElementById("quizBar").style.width="100%";
-document.getElementById("quizProgress").textContent="క్విజ్ పూర్తయింది";
-document.getElementById("quizQuestion").textContent="🏆 నీ Score: "+quizScore+" / "+quiz.length;
-document.getElementById("quizOptions").innerHTML="";
-document.getElementById("quizResult").textContent=quizScore===quiz.length?"అద్భుతం! జ్ఞానదీపం బాగా వెలిగింది 🪔":quizScore>=3?"బాగుంది! ఇంకో కొత్త క్విజ్ ఆడు 🌿":"పరవాలేదు, పుస్తకాలు చదివి మళ్ళీ ఆడు 🪔";
-document.getElementById("quizNext").style.display="none";
-}
+new MutationObserver(()=>translateJnana()).observe(document.body,{childList:true,subtree:true});
+translateJnana();
 </script>
 </body>
 </html>
