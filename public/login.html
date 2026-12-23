@@ -8,12 +8,12 @@
 </head>
 <body>
 
-<header>అంతర్యామి</header>
+<header id="siteTitle">అంతర్యామి</header>
 
 <section class="hero">
 
     <h1 id="formTitle">Login</h1>
-    <h2>నీ ప్రయాణం ఇక్కడి నుంచి మొదలు</h2>
+    <h2 id="subTitle">నీ ప్రయాణం ఇక్కడి నుంచి మొదలు</h2>
 
     <div class="card" style="margin:auto; max-width:450px; width:90%;">
 
@@ -42,28 +42,48 @@
 
     <br>
 
-    <button onclick="location.href='index.html'">Home Page</button>
+    <button id="homeBtn" onclick="location.href='index.html'">Home Page</button>
 
 </section>
 
 <script>
+const texts = {
+te:{site:"అంతర్యామి",sub:"నీ ప్రయాణం ఇక్కడి నుంచి మొదలు",name:"నీ పేరు",login:"Login",signup:"Signup",toSignup:"Account లేదా? Signup చెయ్యి",toLogin:"Account ఉందా? Login చెయ్యి",home:"Home Page",needName:"దయచేసి నీ పేరు రాయండి.",needEmail:"దయచేసి Email, Password రాయండి.",err:"ఏదో తప్పు జరిగింది. మళ్ళీ ప్రయత్నించండి.",signupDone:"Signup అయింది. ఇప్పుడు Login చెయ్యి.",serverErr:"Server కి connect కాలేదు. Server run అవుతుందా చూడు."},
+roman:{site:"Antaryami",sub:"Nee prayanam ikkadi nunchi modalu",name:"Nee peru",login:"Login",signup:"Signup",toSignup:"Account leda? Signup cheyyi",toLogin:"Account unda? Login cheyyi",home:"Home Page",needName:"Dayachesi nee peru rayandi.",needEmail:"Dayachesi Email, Password rayandi.",err:"Edo tappu jarigindi. Malli prayatninchandi.",signupDone:"Signup ayindi. Ippudu Login cheyyi.",serverErr:"Server ki connect kaledu. Server run avuthunda chudu."},
+en:{site:"Antaryami",sub:"Your journey begins here",name:"Your name",login:"Login",signup:"Signup",toSignup:"No account? Sign up",toLogin:"Have an account? Login",home:"Home Page",needName:"Please enter your name.",needEmail:"Please enter Email and Password.",err:"Something went wrong. Please try again.",signupDone:"Signup done. Now please Login.",serverErr:"Could not connect to server. Check if server is running."},
+hi:{site:"अन्तर्यामी",sub:"तुम्हारी यात्रा यहाँ से शुरू होती है",name:"तुम्हारा नाम",login:"Login",signup:"Signup",toSignup:"Account नहीं है? Signup करो",toLogin:"Account है? Login करो",home:"Home Page",needName:"कृपया अपना नाम लिखो।",needEmail:"कृपया Email, Password लिखो।",err:"कुछ गलत हो गया। फिर से कोशिश करो।",signupDone:"Signup हो गया। अब Login करो।",serverErr:"Server से connect नहीं हुआ। Server चल रहा है क्या देखो।"},
+ta:{site:"அந்தர்யாமி",sub:"உன் பயணம் இங்கிருந்து தொடங்குகிறது",name:"உன் பெயர்",login:"Login",signup:"Signup",toSignup:"Account இல்லையா? Signup செய்",toLogin:"Account இருக்கிறதா? Login செய்",home:"Home Page",needName:"தயவுசெய்து உன் பெயரை எழுது.",needEmail:"தயவுசெய்து Email, Password எழுது.",err:"ஏதோ தவறு நடந்தது. மீண்டும் முயற்சி செய்.",signupDone:"Signup ஆனது. இப்போது Login செய்.",serverErr:"Server உடன் connect ஆகவில்லை. Server run ஆகிறதா பார்."},
+kn:{site:"ಅಂತರ್ಯಾಮಿ",sub:"ನಿನ್ನ ಪ್ರಯಾಣ ಇಲ್ಲಿಂದ ಪ್ರಾರಂಭ",name:"ನಿನ್ನ ಹೆಸರು",login:"Login",signup:"Signup",toSignup:"Account ಇಲ್ಲವಾ? Signup ಮಾಡು",toLogin:"Account ಇದೆಯಾ? Login ಮಾಡು",home:"Home Page",needName:"ದಯವಿಟ್ಟು ನಿನ್ನ ಹೆಸರು ಬರೆ.",needEmail:"ದಯವಿಟ್ಟು Email, Password ಬರೆ.",err:"ಏನೋ ತಪ್ಪಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸು.",signupDone:"Signup ಆಯಿತು. ಈಗ Login ಮಾಡು.",serverErr:"Server ಗೆ connect ಆಗಲಿಲ್ಲ. Server run ಆಗುತ್ತಿದೆಯಾ ನೋಡು."},
+ml:{site:"അന്തര്യാമി",sub:"നിന്റെ യാത്ര ഇവിടെ നിന്ന് തുടങ്ങുന്നു",name:"നിന്റെ പേര്",login:"Login",signup:"Signup",toSignup:"Account ഇല്ലേ? Signup ചെയ്യൂ",toLogin:"Account ഉണ്ടോ? Login ചെയ്യൂ",home:"Home Page",needName:"ദയവായി നിന്റെ പേര് എഴുതൂ.",needEmail:"ദയവായി Email, Password എഴുതൂ.",err:"എന്തോ തെറ്റ് സംഭവിച്ചു. വീണ്ടും ശ്രമിക്കൂ.",signupDone:"Signup ആയി. ഇപ്പോൾ Login ചെയ്യൂ.",serverErr:"Server-ലേക്ക് connect ആയില്ല. Server run ചെയ്യുന്നുണ്ടോ നോക്കൂ."}
+};
+
+function normalizeLang(v){
+    v = (v || "te").toLowerCase();
+    if (v.includes("roman")) return "roman";
+    if (v === "hi" || v.includes("hindi")) return "hi";
+    if (v === "en" || v.includes("english")) return "en";
+    if (v === "ta" || v.includes("tamil")) return "ta";
+    if (v === "kn" || v.includes("kannada")) return "kn";
+    if (v === "ml" || v.includes("malayalam")) return "ml";
+    return "te";
+}
+
+const t = texts[normalizeLang(localStorage.getItem("antaryami-lang"))];
+
+document.getElementById("siteTitle").innerText = t.site;
+document.getElementById("subTitle").innerText = t.sub;
+document.getElementById("name").placeholder = t.name;
+document.getElementById("homeBtn").innerText = t.home;
+document.getElementById("toggleText").innerText = t.toSignup;
+
 let isSignup = false;
 
 function toggleForm() {
     isSignup = !isSignup;
-
-    document.getElementById("nameBox").style.display =
-        isSignup ? "block" : "none";
-
-    document.getElementById("formTitle").innerText =
-        isSignup ? "Signup" : "Login";
-
-    document.getElementById("mainBtn").innerText =
-        isSignup ? "Signup" : "Login";
-
-    document.getElementById("toggleText").innerText =
-        isSignup ? "Account ఉందా? Login చెయ్యి" : "Account లేదా? Signup చెయ్యి";
-
+    document.getElementById("nameBox").style.display = isSignup ? "block" : "none";
+    document.getElementById("formTitle").innerText = isSignup ? t.signup : t.login;
+    document.getElementById("mainBtn").innerText = isSignup ? t.signup : t.login;
+    document.getElementById("toggleText").innerText = isSignup ? t.toLogin : t.toSignup;
     document.getElementById("message").innerText = "";
 }
 
@@ -72,15 +92,8 @@ async function submitForm() {
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
 
-    if (isSignup && name === "") {
-        alert("దయచేసి నీ పేరు రాయండి.");
-        return;
-    }
-
-    if (email === "" || password === "") {
-        alert("దయచేసి Email, Password రాయండి.");
-        return;
-    }
+    if (isSignup && name === "") { alert(t.needName); return; }
+    if (email === "" || password === "") { alert(t.needEmail); return; }
 
     const url = isSignup ? "/api/signup" : "/api/login";
     const body = isSignup ? { name, email, password } : { email, password };
@@ -91,29 +104,23 @@ async function submitForm() {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(body)
         });
-
         const data = await res.json();
 
         if (!res.ok) {
-            document.getElementById("message").innerText =
-                data.message || "ఏదో తప్పు జరిగింది. మళ్ళీ ప్రయత్నించండి.";
+            document.getElementById("message").innerText = data.message || t.err;
             return;
         }
 
         if (data.token) {
             localStorage.setItem("token", data.token);
-            localStorage.setItem("name",
-                data.name || (data.user && data.user.name) || name || email);
+            localStorage.setItem("name", data.name || (data.user && data.user.name) || name || email);
             window.location.href = "chat.html";
         } else {
-            document.getElementById("message").innerText =
-                data.message || "Signup అయింది. ఇప్పుడు Login చెయ్యి.";
+            document.getElementById("message").innerText = data.message || t.signupDone;
             if (isSignup) toggleForm();
         }
-
     } catch (err) {
-        document.getElementById("message").innerText =
-            "Server కి connect కాలేదు. Server run అవుతుందా చూడు.";
+        document.getElementById("message").innerText = t.serverErr;
     }
 }
 </script>
