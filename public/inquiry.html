@@ -36,12 +36,12 @@ body.inquiry-page{background:#fff3d6;color:#4a1710;font-family:'Mandali',sans-se
 </head>
 <body class="inquiry-page">
 
-<header>అంతర్యామి</header>
+<header id="brand">అంతర్యామి</header>
 
 <section class="hero">
-<h1>🧘 ఆత్మవిచారణ</h1>
-<h2>నిన్ను నువ్వు తెలుసుకునే ప్రయాణం</h2>
-<p>నీలోని ఆలోచనలను గమనించు.<br>నీ నిజమైన లక్ష్యాన్ని అన్వేషించు.<br>నీతో నువ్వు మాట్లాడటం ప్రారంభించు.</p>
+<h1 id="pageTitle">🧘 ఆత్మవిచారణ</h1>
+<h2 id="pageSub">నిన్ను నువ్వు తెలుసుకునే ప్రయాణం</h2>
+<p id="pageText">నీలోని ఆలోచనలను గమనించు.<br>నీ నిజమైన లక్ష్యాన్ని అన్వేషించు.<br>నీతో నువ్వు మాట్లాడటం ప్రారంభించు.</p>
 
 <div class="card">
 <div id="progress">ప్రశ్న 1 / 6</div>
@@ -60,9 +60,32 @@ body.inquiry-page{background:#fff3d6;color:#4a1710;font-family:'Mandali',sans-se
 </section>
 
 <script>
+const lang=localStorage.getItem("antaryami-lang")||"te";
+const T={
+te:{brand:"అంతర్యామి",title:"🧘 ఆత్మవిచారణ",sub:"నిన్ను నువ్వు తెలుసుకునే ప్రయాణం",text:"నీలోని ఆలోచనలను గమనించు.<br>నీ నిజమైన లక్ష్యాన్ని అన్వేషించు.<br>నీతో నువ్వు మాట్లాడటం ప్రారంభించు.",q:"ప్రశ్న",first:"ఈ ప్రపంచంలో నిన్ను నిజంగా సంతోషపెట్టేది ఏమిటి?",ph:"నీ మనసులోని మాటను ఇక్కడ రాయండి...",next:"తదుపరి ప్రశ్న →",resultBtn:"నా ఫలితం చూపించు 🌿",alert:"దయచేసి నీ సమాధానాన్ని రాయండి.",thinking:"ఆలోచిస్తున్నాడు...",waitQ:"నీ సమాధానాన్ని బట్టి తదుపరి ప్రశ్న వస్తుంది...",good:"చాలా బాగుంది! నీ ఆలోచనలను కొనసాగించు.",errQ:"క్షమించండి, ప్రశ్న తీసుకురావడంలో తప్పు జరిగింది. మళ్ళీ నొక్కండి.",done:"నీ ఆత్మవిచారణ పూర్తయింది! 🌿",completed:"పూర్తయింది ✓",watching:"అంతర్యామి నీ సమాధానాలను గమనిస్తున్నాడు...",resultTitle:"🪔 నీ ఆత్మవిచారణ ఫలితం",wait:"కొంచెం వేచి ఉండు...",remember:"నీ సమాధానాలను గుర్తుచేసుకో. నీ ప్రయాణం ఇక్కడితో ముగియదు.",errR:"క్షమించండి, ఫలితం తీసుకురావడంలో ఏదో తప్పు జరిగింది. మళ్ళీ ప్రయత్నించండి.",ai:"Telugu script only (తెలుగు అక్షరాలు). Never use Roman letters."},
+en:{brand:"ANTARYAMI",title:"🧘 Self Inquiry",sub:"A journey to know yourself",text:"Observe the thoughts within you.<br>Explore your true purpose.<br>Begin talking to yourself.",q:"Question",first:"What truly makes you happy in this world?",ph:"Write what is in your heart here...",next:"Next Question →",resultBtn:"Show My Result 🌿",alert:"Please write your answer.",thinking:"Thinking...",waitQ:"The next question will come based on your answer...",good:"Very good! Continue your thoughts.",errQ:"Sorry, something went wrong while getting the question. Press again.",done:"Your self inquiry is complete! 🌿",completed:"Completed ✓",watching:"Antaryami is observing your answers...",resultTitle:"🪔 Your Self Inquiry Result",wait:"Please wait a little...",remember:"Remember your answers. Your journey does not end here.",errR:"Sorry, something went wrong while getting the result. Try again.",ai:"English only."},
+hi:{brand:"अंतर्यामी",title:"🧘 आत्मचिंतन",sub:"खुद को जानने की यात्रा",text:"अपने अंदर के विचारों को देखें।<br>अपने वास्तविक उद्देश्य को खोजें।<br>खुद से बात करना शुरू करें।",q:"प्रश्न",first:"इस दुनिया में आपको सच में क्या खुश करता है?",ph:"अपने मन की बात यहाँ लिखें...",next:"अगला प्रश्न →",resultBtn:"मेरा परिणाम दिखाएँ 🌿",alert:"कृपया अपना उत्तर लिखें।",thinking:"सोच रहा है...",waitQ:"आपके उत्तर के आधार पर अगला प्रश्न आएगा...",good:"बहुत अच्छा! अपने विचार जारी रखें।",errQ:"क्षमा करें, प्रश्न लाने में गलती हुई। फिर दबाएँ।",done:"आपका आत्मचिंतन पूरा हुआ! 🌿",completed:"पूरा हुआ ✓",watching:"अंतर्यामी आपके उत्तर देख रहा है...",resultTitle:"🪔 आपका आत्मचिंतन परिणाम",wait:"थोड़ा प्रतीक्षा करें...",remember:"अपने उत्तर याद रखें। आपकी यात्रा यहाँ खत्म नहीं होती।",errR:"क्षमा करें, परिणाम लाने में गलती हुई। फिर कोशिश करें।",ai:"Hindi script only (हिन्दी अक्षर). Never use Roman letters."},
+ta:{brand:"அந்தர்யாமி",title:"🧘 சுய விசாரணை",sub:"உங்களை அறியும் பயணம்",text:"உங்களுக்குள் உள்ள எண்ணங்களை கவனியுங்கள்.<br>உங்கள் உண்மையான நோக்கத்தை ஆராயுங்கள்.<br>உங்களுடன் பேசத் தொடங்குங்கள்.",q:"கேள்வி",first:"இந்த உலகில் உங்களை உண்மையில் மகிழ்ச்சிப்படுத்துவது எது?",ph:"உங்கள் மனதில் உள்ளதை இங்கே எழுதுங்கள்...",next:"அடுத்த கேள்வி →",resultBtn:"என் முடிவைக் காட்டு 🌿",alert:"தயவுசெய்து உங்கள் பதிலை எழுதுங்கள்.",thinking:"யோசிக்கிறது...",waitQ:"உங்கள் பதிலின் அடிப்படையில் அடுத்த கேள்வி வரும்...",good:"மிக நன்று! உங்கள் எண்ணங்களைத் தொடருங்கள்.",errQ:"மன்னிக்கவும், கேள்வியைப் பெறுவதில் தவறு நடந்தது. மீண்டும் அழுத்துங்கள்.",done:"உங்கள் சுய விசாரணை முடிந்தது! 🌿",completed:"முடிந்தது ✓",watching:"அந்தர்யாமி உங்கள் பதில்களை கவனிக்கிறார்...",resultTitle:"🪔 உங்கள் சுய விசாரணை முடிவு",wait:"சிறிது காத்திருங்கள்...",remember:"உங்கள் பதில்களை நினைவில் கொள்ளுங்கள். உங்கள் பயணம் இங்கே முடியாது.",errR:"மன்னிக்கவும், முடிவைப் பெறுவதில் தவறு நடந்தது. மீண்டும் முயற்சிக்கவும்.",ai:"Tamil script only (தமிழ் எழுத்துகள்). Never use Roman letters."},
+kn:{brand:"ಅಂತರ್‌ಯಾಮಿ",title:"🧘 ಆತ್ಮವಿಚಾರಣೆ",sub:"ನಿಮ್ಮನ್ನು ತಿಳಿಯುವ ಪ್ರಯಾಣ",text:"ನಿಮ್ಮೊಳಗಿನ ಆಲೋಚನೆಗಳನ್ನು ಗಮನಿಸಿ.<br>ನಿಮ್ಮ ನಿಜವಾದ ಗುರಿಯನ್ನು ಅನ್ವೇಷಿಸಿ.<br>ನಿಮ್ಮೊಂದಿಗೆ ಮಾತನಾಡಲು ಪ್ರಾರಂಭಿಸಿ.",q:"ಪ್ರಶ್ನೆ",first:"ಈ ಜಗತ್ತಿನಲ್ಲಿ ನಿಮ್ಮನ್ನು ನಿಜವಾಗಿ ಸಂತೋಷಪಡಿಸುವುದು ಯಾವುದು?",ph:"ನಿಮ್ಮ ಮನಸ್ಸಿನ ಮಾತನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ...",next:"ಮುಂದಿನ ಪ್ರಶ್ನೆ →",resultBtn:"ನನ್ನ ಫಲಿತಾಂಶ ತೋರಿಸಿ 🌿",alert:"ದಯವಿಟ್ಟು ನಿಮ್ಮ ಉತ್ತರವನ್ನು ಬರೆಯಿರಿ.",thinking:"ಯೋಚಿಸುತ್ತಿದೆ...",waitQ:"ನಿಮ್ಮ ಉತ್ತರದ ಆಧಾರದ ಮೇಲೆ ಮುಂದಿನ ಪ್ರಶ್ನೆ ಬರುತ್ತದೆ...",good:"ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ! ನಿಮ್ಮ ಆಲೋಚನೆಗಳನ್ನು ಮುಂದುವರಿಸಿ.",errQ:"ಕ್ಷಮಿಸಿ, ಪ್ರಶ್ನೆ ತರುವಲ್ಲಿ ತಪ್ಪಾಯಿತು. ಮತ್ತೆ ಒತ್ತಿ.",done:"ನಿಮ್ಮ ಆತ್ಮವಿಚಾರಣೆ ಮುಗಿಯಿತು! 🌿",completed:"ಮುಗಿಯಿತು ✓",watching:"ಅಂತರ್‌ಯಾಮಿ ನಿಮ್ಮ ಉತ್ತರಗಳನ್ನು ಗಮನಿಸುತ್ತಿದ್ದಾರೆ...",resultTitle:"🪔 ನಿಮ್ಮ ಆತ್ಮವಿಚಾರಣೆ ಫಲಿತಾಂಶ",wait:"ಸ್ವಲ್ಪ ಕಾಯಿರಿ...",remember:"ನಿಮ್ಮ ಉತ್ತರಗಳನ್ನು ನೆನಪಿಡಿ. ನಿಮ್ಮ ಪ್ರಯಾಣ ಇಲ್ಲಿಗೆ ಮುಗಿಯುವುದಿಲ್ಲ.",errR:"ಕ್ಷಮಿಸಿ, ಫಲಿತಾಂಶ ತರುವಲ್ಲಿ ತಪ್ಪಾಯಿತು. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",ai:"Kannada script only (ಕನ್ನಡ ಅಕ್ಷರಗಳು). Never use Roman letters."},
+ml:{brand:"അന്തര്യാമി",title:"🧘 ആത്മവിചാരണ",sub:"നിങ്ങളെത്തന്നെ അറിയാനുള്ള യാത്ര",text:"നിങ്ങളുടെ ഉള്ളിലെ ചിന്തകൾ നിരീക്ഷിക്കുക.<br>നിങ്ങളുടെ യഥാർത്ഥ ലക്ഷ്യം അന്വേഷിക്കുക.<br>നിങ്ങളോട് തന്നെ സംസാരിക്കാൻ തുടങ്ങുക.",q:"ചോദ്യം",first:"ഈ ലോകത്ത് നിങ്ങളെ യഥാർത്ഥത്തിൽ സന്തോഷിപ്പിക്കുന്നത് എന്താണ്?",ph:"നിങ്ങളുടെ മനസ്സിലുള്ളത് ഇവിടെ എഴുതുക...",next:"അടുത്ത ചോദ്യം →",resultBtn:"എന്റെ ഫലം കാണിക്കുക 🌿",alert:"ദയവായി നിങ്ങളുടെ ഉത്തരം എഴുതുക.",thinking:"ചിന്തിക്കുന്നു...",waitQ:"നിങ്ങളുടെ ഉത്തരത്തെ അടിസ്ഥാനമാക്കി അടുത്ത ചോദ്യം വരും...",good:"വളരെ നല്ലത്! നിങ്ങളുടെ ചിന്തകൾ തുടരുക.",errQ:"ക്ഷമിക്കണം, ചോദ്യം കൊണ്ടുവരുന്നതിൽ തെറ്റ് സംഭവിച്ചു. വീണ്ടും അമർത്തുക.",done:"നിങ്ങളുടെ ആത്മവിചാരണ പൂർത്തിയായി! 🌿",completed:"പൂർത്തിയായി ✓",watching:"അന്തര്യാമി നിങ്ങളുടെ ഉത്തരങ്ങൾ നിരീക്ഷിക്കുന്നു...",resultTitle:"🪔 നിങ്ങളുടെ ആത്മവിചാരണ ഫലം",wait:"കുറച്ച് കാത്തിരിക്കുക...",remember:"നിങ്ങളുടെ ഉത്തരങ്ങൾ ഓർക്കുക. നിങ്ങളുടെ യാത്ര ഇവിടെ അവസാനിക്കുന്നില്ല.",errR:"ക്ഷമിക്കണം, ഫലം കൊണ്ടുവരുന്നതിൽ തെറ്റ് സംഭവിച്ചു. വീണ്ടും ശ്രമിക്കുക.",ai:"Malayalam script only (മലയാളം അക്ഷരങ്ങൾ). Never use Roman letters."},
+bn:{brand:"অন্তর্যামী",title:"🧘 আত্মঅনুসন্ধান",sub:"নিজেকে জানার যাত্রা",text:"আপনার ভেতরের ভাবনাগুলো লক্ষ্য করুন।<br>আপনার প্রকৃত লক্ষ্য খুঁজুন।<br>নিজের সঙ্গে কথা বলা শুরু করুন।",q:"প্রশ্ন",first:"এই পৃথিবীতে আপনাকে সত্যিই কী খুশি করে?",ph:"আপনার মনের কথা এখানে লিখুন...",next:"পরের প্রশ্ন →",resultBtn:"আমার ফলাফল দেখান 🌿",alert:"অনুগ্রহ করে আপনার উত্তর লিখুন।",thinking:"ভাবছে...",waitQ:"আপনার উত্তরের ভিত্তিতে পরের প্রশ্ন আসবে...",good:"খুব ভালো! আপনার ভাবনা চালিয়ে যান।",errQ:"দুঃখিত, প্রশ্ন আনতে ভুল হয়েছে। আবার চাপুন।",done:"আপনার আত্মঅনুসন্ধান শেষ হয়েছে! 🌿",completed:"শেষ হয়েছে ✓",watching:"অন্তর্যামী আপনার উত্তরগুলো লক্ষ্য করছেন...",resultTitle:"🪔 আপনার আত্মঅনুসন্ধানের ফলাফল",wait:"একটু অপেক্ষা করুন...",remember:"আপনার উত্তরগুলো মনে রাখুন। আপনার যাত্রা এখানে শেষ নয়।",errR:"দুঃখিত, ফলাফল আনতে ভুল হয়েছে। আবার চেষ্টা করুন।",ai:"Bengali script only (বাংলা অক্ষর). Never use Roman letters."},
+mr:{brand:"अंतर्यामी",title:"🧘 आत्मचिंतन",sub:"स्वतःला ओळखण्याचा प्रवास",text:"तुमच्या आतले विचार पहा.<br>तुमचे खरे ध्येय शोधा.<br>स्वतःशी बोलायला सुरुवात करा.",q:"प्रश्न",first:"या जगात तुम्हाला खरोखर आनंद देणारे काय आहे?",ph:"तुमच्या मनातील गोष्ट इथे लिहा...",next:"पुढचा प्रश्न →",resultBtn:"माझा निकाल दाखवा 🌿",alert:"कृपया तुमचे उत्तर लिहा.",thinking:"विचार करत आहे...",waitQ:"तुमच्या उत्तरावर आधारित पुढचा प्रश्न येईल...",good:"खूप छान! तुमचे विचार सुरू ठेवा.",errQ:"माफ करा, प्रश्न आणण्यात चूक झाली. पुन्हा दाबा.",done:"तुमचे आत्मचिंतन पूर्ण झाले! 🌿",completed:"पूर्ण झाले ✓",watching:"अंतर्यामी तुमची उत्तरे पाहत आहेत...",resultTitle:"🪔 तुमचा आत्मचिंतन निकाल",wait:"थोडा वेळ थांबा...",remember:"तुमची उत्तरे लक्षात ठेवा. तुमचा प्रवास इथे संपत नाही.",errR:"माफ करा, निकाल आणण्यात चूक झाली. पुन्हा प्रयत्न करा.",ai:"Marathi script only (मराठी अक्षरे). Never use Roman letters."}
+};
+const t=T[lang]||T.te;
+document.documentElement.lang=lang;
+document.title=t.title.replace("🧘 ","")+" | "+t.brand;
+document.getElementById("brand").innerText=t.brand;
+document.getElementById("pageTitle").innerText=t.title;
+document.getElementById("pageSub").innerText=t.sub;
+document.getElementById("pageText").innerHTML=t.text;
+document.getElementById("progress").innerText=t.q+" 1 / 6";
+document.getElementById("question").innerText=t.first;
+document.getElementById("answer").placeholder=t.ph;
+document.getElementById("nextButton").innerText=t.next;
+
 let currentQuestion=0;
 let totalQuestions=6;
-let questionsAsked=["ఈ ప్రపంచంలో నిన్ను నిజంగా సంతోషపెట్టేది ఏమిటి?"];
+let questionsAsked=[t.first];
 let answers=[];
 
 async function askAI(prompt){
@@ -71,7 +94,7 @@ method:"POST",
 headers:{"Content-Type":"application/json"},
 body:JSON.stringify({
 history:[{role:"user",text:prompt}],
-language:"Telugu script only (తెలుగు అక్షరాలు). Never use Roman letters."
+language:t.ai
 })
 });
 const data=await res.json();
@@ -84,7 +107,7 @@ const answer=answerBox.value;
 const button=document.getElementById("nextButton");
 
 if(answer.trim()===""){
-alert("దయచేసి నీ సమాధానాన్ని రాయండి.");
+alert(t.alert);
 return;
 }
 
@@ -93,60 +116,60 @@ currentQuestion++;
 
 if(currentQuestion<totalQuestions){
 button.disabled=true;
-button.innerText="ఆలోచిస్తున్నాడు...";
-document.getElementById("message").innerText="నీ సమాధానాన్ని బట్టి తదుపరి ప్రశ్న వస్తుంది...";
+button.innerText=t.thinking;
+document.getElementById("message").innerText=t.waitQ;
 
 let qaText="";
 questionsAsked.forEach((q,i)=>{
-qaText+="ప్రశ్న: "+q+"\nసమాధానం: "+answers[i]+"\n\n";
+qaText+="Question: "+q+"\nAnswer: "+answers[i]+"\n\n";
 });
 
-const prompt="నువ్వు ఆత్మవిచారణలో స్నేహితుడిలా ప్రశ్నలు అడుగుతున్నావు. ఇప్పటివరకు అడిగిన ప్రశ్నలు, వచ్చిన సమాధానాలు:\n\n"+qaText+"\nచివరి సమాధానాన్ని బట్టి, దాని లోతుకు వెళ్ళేలా ఒక్క కొత్త ప్రశ్న మాత్రమే అడుగు. ఇది "+(currentQuestion+1)+"వ ప్రశ్న, మొత్తం "+totalQuestions+" ప్రశ్నలు. ముందు అడిగిన ప్రశ్న మళ్ళీ అడగకు. వివరణ, నంబరు, గుర్తులు ఏవీ వద్దు. ప్రశ్న ఒక్కటే ఇవ్వు.";
+const prompt="You are asking questions like a friend in self inquiry. Questions asked and answers received so far:\n\n"+qaText+"\nBased on the last answer, ask only one new question that goes deeper into it. This is question "+(currentQuestion+1)+" of "+totalQuestions+". Do not repeat earlier questions. No explanation, number or symbols. Give only the question. Reply in this language: "+t.ai;
 
 try{
 const nextQ=await askAI(prompt);
 questionsAsked.push(nextQ.trim());
 document.getElementById("question").innerText=nextQ.trim();
 answerBox.value="";
-document.getElementById("progress").innerText="ప్రశ్న "+(currentQuestion+1)+" / "+totalQuestions;
-document.getElementById("message").innerText="చాలా బాగుంది! నీ ఆలోచనలను కొనసాగించు.";
-button.innerText=(currentQuestion===totalQuestions-1)?"నా ఫలితం చూపించు 🌿":"తదుపరి ప్రశ్న →";
+document.getElementById("progress").innerText=t.q+" "+(currentQuestion+1)+" / "+totalQuestions;
+document.getElementById("message").innerText=t.good;
+button.innerText=(currentQuestion===totalQuestions-1)?t.resultBtn:t.next;
 }catch(err){
-document.getElementById("message").innerText="క్షమించండి, ప్రశ్న తీసుకురావడంలో తప్పు జరిగింది. మళ్ళీ నొక్కండి.";
+document.getElementById("message").innerText=t.errQ;
 answers.pop();
 currentQuestion--;
-button.innerText="తదుపరి ప్రశ్న →";
+button.innerText=t.next;
 }
 button.disabled=false;
 return;
 }
 
-document.getElementById("question").innerText="నీ ఆత్మవిచారణ పూర్తయింది! 🌿";
+document.getElementById("question").innerText=t.done;
 answerBox.style.display="none";
 button.style.display="none";
-document.getElementById("progress").innerText="పూర్తయింది ✓";
-document.getElementById("message").innerText="అంతర్యామి నీ సమాధానాలను గమనిస్తున్నాడు...";
+document.getElementById("progress").innerText=t.completed;
+document.getElementById("message").innerText=t.watching;
 
 const resultBox=document.getElementById("result");
 resultBox.style.display="block";
-resultBox.innerHTML="<h3>🪔 నీ ఆత్మవిచారణ ఫలితం</h3>కొంచెం వేచి ఉండు...";
+resultBox.innerHTML="<h3>"+t.resultTitle+"</h3>"+t.wait;
 
 let qaText="";
 questionsAsked.forEach((q,i)=>{
-qaText+="ప్రశ్న "+(i+1)+": "+q+"\nసమాధానం: "+answers[i]+"\n\n";
+qaText+="Question "+(i+1)+": "+q+"\nAnswer: "+answers[i]+"\n\n";
 });
 
-const prompt="కింద నా ఆత్మవిచారణ ప్రశ్నలు, నా సమాధానాలు ఉన్నాయి. వీటిని బట్టి నాకు స్నేహితుడిలా, ప్రేమగా వివరణ ఇవ్వు. ఈ headings తో ఇవ్వు:\n\n🌿 నీ మనసు ఇప్పుడు ఎలా ఉంది\n💭 నీ ఆలోచనల్లో కనిపించినది\n❤️ నీకు నిజంగా కావాల్సింది\n🌱 ఈ రోజు నువ్వు చేయగల చిన్న అడుగు\n🪔 నీ కోసం ఒక మాట\n\nవైద్యుడిలా diagnosis చెప్పకు. నా సమాధానాల్లో లేని విషయాలు ఊహించకు.\n\n"+qaText;
+const prompt="Below are my self inquiry questions and my answers. Based on them, explain to me lovingly like a friend. Use these headings, translated into the reply language:\n\n🌿 How your mind is now\n💭 What appeared in your thoughts\n❤️ What you truly need\n🌱 One small step you can take today\n🪔 One word for you\n\nDo not diagnose like a doctor. Do not imagine things not in my answers. Reply in this language: "+t.ai+"\n\n"+qaText;
 
 try{
 const reply=await askAI(prompt);
-document.getElementById("message").innerText="నీ సమాధానాలను గుర్తుచేసుకో. నీ ప్రయాణం ఇక్కడితో ముగియదు.";
-resultBox.innerHTML="<h3>🪔 నీ ఆత్మవిచారణ ఫలితం</h3>";
+document.getElementById("message").innerText=t.remember;
+resultBox.innerHTML="<h3>"+t.resultTitle+"</h3>";
 resultBox.appendChild(document.createTextNode(reply));
 resultBox.scrollIntoView({behavior:"smooth",block:"start"});
 }catch(err){
 document.getElementById("message").innerText="";
-resultBox.innerHTML="<h3>🪔 నీ ఆత్మవిచారణ ఫలితం</h3>క్షమించండి, ఫలితం తీసుకురావడంలో ఏదో తప్పు జరిగింది. మళ్ళీ ప్రయత్నించండి.";
+resultBox.innerHTML="<h3>"+t.resultTitle+"</h3>"+t.errR;
 }
 }
 </script>
