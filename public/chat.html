@@ -32,7 +32,7 @@ body.chat-page{background:#fff3d6;color:#4a1710;font-family:'Mandali',sans-serif
 </head>
 <body class="chat-page">
 
-<header>అంతర్యామి</header>
+<header id="siteTitle">అంతర్యామి</header>
 
 <section class="hero">
 <div class="top-bar">
@@ -40,18 +40,18 @@ body.chat-page{background:#fff3d6;color:#4a1710;font-family:'Mandali',sans-serif
 <button class="small-btn" onclick="logout()">Logout</button>
 </div>
 
-<h1>🪔 AI అంతర్మిత్రుడు</h1>
-<h2>మీ మనసులో ఏముంది?</h2>
-<p>నిర్భయంగా మీ ఆలోచనలను పంచుకోండి.<br>మనం కలిసి ఆత్మవిచారణ ప్రారంభిద్దాం.</p>
+<h1 id="mainTitle">🪔 AI అంతర్మిత్రుడు</h1>
+<h2 id="subTitle">మీ మనసులో ఏముంది?</h2>
+<p id="desc">నిర్భయంగా మీ ఆలోచనలను పంచుకోండి.<br>మనం కలిసి ఆత్మవిచారణ ప్రారంభిద్దాం.</p>
 
 <select id="language">
-<option value="Telugu script only (తెలుగు అక్షరాలు). Example: నీ మనసులో. Never use Roman letters.">తెలుగు</option>
-<option value="Roman Telugu only, Telugu words written in English letters. Example: Nee manasulo. Never use Telugu script.">Roman Telugu</option>
-<option value="English only. Example: In your mind.">English</option>
-<option value="Hindi in Devanagari script only (हिन्दी अक्षर). Example: तुम्हारे मन में. Never use Roman letters.">हिन्दी</option>
-<option value="Tamil script only (தமிழ் எழுத்துக்கள்). Example: உன் மனதில். Never use Roman letters.">தமிழ்</option>
-<option value="Kannada script only (ಕನ್ನಡ ಅಕ್ಷರಗಳು). Example: ನಿನ್ನ ಮನಸ್ಸಿನಲ್ಲಿ. Never use Roman letters.">ಕನ್ನಡ</option>
-<option value="Malayalam script only (മലയാളം അക്ഷരങ്ങൾ). Example: നിന്റെ മനസ്സിൽ. Never use Roman letters.">മലയാളം</option>
+<option data-lang="te" value="Telugu script only (తెలుగు అక్షరాలు). Example: నీ మనసులో. Never use Roman letters.">తెలుగు</option>
+<option data-lang="roman" value="Roman Telugu only, Telugu words written in English letters. Example: Nee manasulo. Never use Telugu script.">Roman Telugu</option>
+<option data-lang="en" value="English only. Example: In your mind.">English</option>
+<option data-lang="hi" value="Hindi in Devanagari script only (हिन्दी अक्षर). Example: तुम्हारे मन में. Never use Roman letters.">हिन्दी</option>
+<option data-lang="ta" value="Tamil script only (தமிழ் எழுத்துக்கள்). Example: உன் மனதில். Never use Roman letters.">தமிழ்</option>
+<option data-lang="kn" value="Kannada script only (ಕನ್ನಡ ಅಕ್ಷರಗಳು). Example: ನಿನ್ನ ಮನಸ್ಸಿನಲ್ಲಿ. Never use Roman letters.">ಕನ್ನಡ</option>
+<option data-lang="ml" value="Malayalam script only (മലയാളം അക്ഷരങ്ങൾ). Example: നിന്റെ മനസ്സിൽ. Never use Roman letters.">മലയാളം</option>
 </select>
 
 <div id="chatBox"></div>
@@ -59,9 +59,9 @@ body.chat-page{background:#fff3d6;color:#4a1710;font-family:'Mandali',sans-serif
 <textarea id="question" placeholder="మీ ప్రశ్నను ఇక్కడ టైప్ చేయండి..." rows="4"></textarea>
 
 <br><br>
-<button onclick="startInquiry()">ఆత్మవిచారణ ప్రారంభించు</button>
+<button id="startBtn" onclick="startInquiry()">ఆత్మవిచారణ ప్రారంభించు</button>
 <br><br>
-<button class="small-btn" onclick="location.href='index.html'">Home Page</button>
+<button class="small-btn" id="homeBtn" onclick="location.href='index.html'">Home Page</button>
 </section>
 
 <script>
@@ -72,7 +72,53 @@ if(!token){
 window.location.href="login.html";
 }
 
-document.getElementById("welcome").innerText="స్వాగతం, "+(userName||"");
+const texts={
+te:{site:"అంతర్యామి",welcome:"స్వాగతం, ",title:"🪔 AI అంతర్మిత్రుడు",sub:"మీ మనసులో ఏముంది?",desc:"నిర్భయంగా మీ ఆలోచనలను పంచుకోండి.<br>మనం కలిసి ఆత్మవిచారణ ప్రారంభిద్దాం.",ph:"మీ ప్రశ్నను ఇక్కడ టైప్ చేయండి...",start:"ఆత్మవిచారణ ప్రారంభించు",home:"Home Page",empty:"దయచేసి మీ ప్రశ్నను టైప్ చేయండి.",wait:"అంతర్యామి ఆలోచిస్తున్నాడు...",err:"క్షమించండి, ఏదో తప్పు జరిగింది. మళ్ళీ ప్రయత్నించండి."},
+roman:{site:"Antaryami",welcome:"Swagatham, ",title:"🪔 AI Antarmitrudu",sub:"Mee manasulo emundi?",desc:"Nirbhayamga mee alochalanu panchukondi.<br>Manam kalisi aatmavicharana prarambhiddam.",ph:"Mee prashnanu ikkada type cheyyandi...",start:"Aatmavicharana Prarambhinchu",home:"Home Page",empty:"Dayachesi mee prashnanu type cheyyandi.",wait:"Antaryami alochistunnadu...",err:"Kshaminchandi, edo tappu jarigindi. Malli prayatninchandi."},
+en:{site:"Antaryami",welcome:"Welcome, ",title:"🪔 AI Inner Friend",sub:"What is in your mind?",desc:"Share your thoughts without fear.<br>Let us begin self-inquiry together.",ph:"Type your question here...",start:"Begin Self-Inquiry",home:"Home Page",empty:"Please type your question.",wait:"Antaryami is thinking...",err:"Sorry, something went wrong. Please try again."},
+hi:{site:"अन्तर्यामी",welcome:"स्वागत है, ",title:"🪔 AI अन्तर्मित्र",sub:"तुम्हारे मन में क्या है?",desc:"बिना डर अपने विचार साझा करो।<br>आओ मिलकर आत्मविचार शुरू करें।",ph:"अपना प्रश्न यहाँ लिखो...",start:"आत्मविचार शुरू करो",home:"Home Page",empty:"कृपया अपना प्रश्न लिखो।",wait:"अन्तर्यामी सोच रहा है...",err:"क्षमा करो, कुछ गलत हो गया। फिर से कोशिश करो।"},
+ta:{site:"அந்தர்யாமி",welcome:"வரவேற்கிறோம், ",title:"🪔 AI அந்தர் நண்பன்",sub:"உன் மனதில் என்ன இருக்கிறது?",desc:"பயமின்றி உன் எண்ணங்களைப் பகிர்ந்து கொள்.<br>நாம் சேர்ந்து ஆத்ம விசாரணையைத் தொடங்குவோம்.",ph:"உன் கேள்வியை இங்கே தட்டச்சு செய்...",start:"ஆத்ம விசாரணையைத் தொடங்கு",home:"Home Page",empty:"தயவுசெய்து உன் கேள்வியைத் தட்டச்சு செய்.",wait:"அந்தர்யாமி யோசிக்கிறான்...",err:"மன்னிக்கவும், ஏதோ தவறு நடந்தது. மீண்டும் முயற்சி செய்."},
+kn:{site:"ಅಂತರ್ಯಾಮಿ",welcome:"ಸ್ವಾಗತ, ",title:"🪔 AI ಅಂತರ್ಮಿತ್ರ",sub:"ನಿನ್ನ ಮನಸ್ಸಿನಲ್ಲಿ ಏನಿದೆ?",desc:"ಭಯವಿಲ್ಲದೆ ನಿನ್ನ ಆಲೋಚನೆಗಳನ್ನು ಹಂಚಿಕೋ.<br>ನಾವು ಒಟ್ಟಿಗೆ ಆತ್ಮವಿಚಾರಣೆ ಪ್ರಾರಂಭಿಸೋಣ.",ph:"ನಿನ್ನ ಪ್ರಶ್ನೆಯನ್ನು ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡು...",start:"ಆತ್ಮವಿಚಾರಣೆ ಪ್ರಾರಂಭಿಸು",home:"Home Page",empty:"ದಯವಿಟ್ಟು ನಿನ್ನ ಪ್ರಶ್ನೆಯನ್ನು ಟೈಪ್ ಮಾಡು.",wait:"ಅಂತರ್ಯಾಮಿ ಯೋಚಿಸುತ್ತಿದ್ದಾನೆ...",err:"ಕ್ಷಮಿಸಿ, ಏನೋ ತಪ್ಪಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸು."},
+ml:{site:"അന്തര്യാമി",welcome:"സ്വാഗതം, ",title:"🪔 AI അന്തർമിത്രൻ",sub:"നിന്റെ മനസ്സിൽ എന്താണ്?",desc:"ഭയമില്ലാതെ നിന്റെ ചിന്തകൾ പങ്കുവെക്കൂ.<br>നമുക്ക് ഒരുമിച്ച് ആത്മവിചാരണ തുടങ്ങാം.",ph:"നിന്റെ ചോദ്യം ഇവിടെ ടൈപ്പ് ചെയ്യൂ...",start:"ആത്മവിചാരണ തുടങ്ങൂ",home:"Home Page",empty:"ദയവായി നിന്റെ ചോദ്യം ടൈപ്പ് ചെയ്യൂ.",wait:"അന്തര്യാമി ചിന്തിക്കുന്നു...",err:"ക്ഷമിക്കണം, എന്തോ തെറ്റ് സംഭവിച്ചു. വീണ്ടും ശ്രമിക്കൂ."}
+};
+
+function normalizeLang(v){
+v=(v||"te").toLowerCase();
+if(v.includes("roman"))return "roman";
+if(v==="hi"||v.includes("hindi"))return "hi";
+if(v==="en"||v.includes("english"))return "en";
+if(v==="ta"||v.includes("tamil"))return "ta";
+if(v==="kn"||v.includes("kannada"))return "kn";
+if(v==="ml"||v.includes("malayalam"))return "ml";
+return "te";
+}
+
+let currentLang=normalizeLang(localStorage.getItem("antaryami-lang"));
+const langSelect=document.getElementById("language");
+
+function applyLang(code){
+currentLang=code;
+const t=texts[code];
+document.getElementById("siteTitle").innerText=t.site;
+document.getElementById("welcome").innerText=t.welcome+(userName||"");
+document.getElementById("mainTitle").innerText=t.title;
+document.getElementById("subTitle").innerText=t.sub;
+document.getElementById("desc").innerHTML=t.desc;
+document.getElementById("question").placeholder=t.ph;
+document.getElementById("startBtn").innerText=t.start;
+document.getElementById("homeBtn").innerText=t.home;
+for(let i=0;i<langSelect.options.length;i++){
+if(langSelect.options[i].dataset.lang===code)langSelect.selectedIndex=i;
+}
+}
+
+applyLang(currentLang);
+
+langSelect.addEventListener("change",function(){
+const code=langSelect.options[langSelect.selectedIndex].dataset.lang;
+localStorage.setItem("antaryami-lang",code);
+applyLang(code);
+});
 
 function logout(){
 localStorage.removeItem("token");
@@ -95,7 +141,6 @@ bubble.style.maxWidth="85%";
 bubble.style.clear="both";
 bubble.style.fontWeight="bold";
 bubble.style.boxShadow="0 8px 20px #9a34121f";
-
 if(isUser){
 bubble.style.background="linear-gradient(135deg,#ea580c,#f59e0b)";
 bubble.style.color="#ffffff";
@@ -108,7 +153,6 @@ bubble.style.border="2px solid #fed7aa";
 bubble.style.float="left";
 bubble.style.borderBottomLeftRadius="4px";
 }
-
 chatBox.appendChild(bubble);
 bubble.scrollIntoView({behavior:"smooth",block:"end"});
 return bubble;
@@ -117,32 +161,28 @@ return bubble;
 async function startInquiry(){
 const questionBox=document.getElementById("question");
 const question=questionBox.value;
-const language=document.getElementById("language").value;
-
+const language=langSelect.value;
+const t=texts[currentLang];
 if(question.trim()===""){
-alert("దయచేసి మీ ప్రశ్నను టైప్ చేయండి.");
+alert(t.empty);
 return;
 }
-
 addMessage(question,true);
 history.push({role:"user",text:question});
 questionBox.value="";
-
-const waitingBubble=addMessage("అంతర్యామి ఆలోచిస్తున్నాడు...",false);
-
+const waitingBubble=addMessage(t.wait,false);
 try{
 const res=await fetch("/api/chat",{
 method:"POST",
 headers:{"Content-Type":"application/json"},
 body:JSON.stringify({history:history,language:language})
 });
-
 const data=await res.json();
 waitingBubble.innerText=data.reply;
 history.push({role:"model",text:data.reply});
 waitingBubble.scrollIntoView({behavior:"smooth",block:"end"});
 }catch(err){
-waitingBubble.innerText="క్షమించండి, ఏదో తప్పు జరిగింది. మళ్ళీ ప్రయత్నించండి.";
+waitingBubble.innerText=t.err;
 }
 }
 </script>
