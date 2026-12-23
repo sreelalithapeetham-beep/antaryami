@@ -68,10 +68,8 @@ body.mano-page::before{content:"✦ · ✦ · · ✦ · ✦ · · ✦ · ✦ · 
 <h1>మనో దర్శిని</h1>
 <h2>మనసును చూడు, మనసువి కాదని తెలుసుకో</h2>
 <p class="daily">🪔 ఈరోజు ప్రశ్న: <span id="dailyQuestion"></span></p>
-
 <div class="card">
 <div class="dots" id="dots"><b>●</b> ○ ○ ○</div>
-
 <div class="step active" id="step1">
 <h3>ఇప్పుడు నీ మనసు ఎలా ఉంది?</h3>
 <div class="mood-grid">
@@ -84,7 +82,6 @@ body.mano-page::before{content:"✦ · ✦ · · ✦ · ✦ · · ✦ · ✦ · 
 </div>
 <button class="mood-btn" style="width:100%" onclick="selectMood('ఖాళీగా')"><span>🌫️</span>ఖాళీగా, ఏమీ తెలియకుండా</button>
 </div>
-
 <div class="step" id="step2">
 <h3>మనసులో తిరుగుతున్న ఆలోచన ఏంటి?</h3>
 <textarea id="thought" placeholder="నిజాయితీగా రాయి..."></textarea>
@@ -92,25 +89,21 @@ body.mano-page::before{content:"✦ · ✦ · · ✦ · ✦ · · ✦ · ✦ · 
 <input type="range" id="power" min="1" max="10" value="5">
 <br><button onclick="submitThought()">ఈ ఆలోచనను చూడు 👁️</button>
 </div>
-
 <div class="step" id="step3">
 <p id="yourThought"></p>
 <div class="big-question">ఈ ఆలోచన<br>ఎవరికి వచ్చింది?</div>
 <p id="moodLine"></p>
 <button onclick="goStep(4)">నాకు వచ్చింది</button>
 </div>
-
 <div class="step" id="step4">
 <div class="big-question">ఈ "నేను"<br>ఎవరు?</div>
 <p>జవాబు వెతకకు. ఆ ప్రశ్న దగ్గరే నిలబడు.</p>
 <button onclick="startBreathing()">🌬️ శ్వాసతో కూర్చో</button>
 </div>
-
 <div class="step" id="step5">
 <div class="breath-circle" id="breathCircle">శ్వాస లోపలికి...</div>
 <p id="breathCount"></p>
 </div>
-
 <div class="step" id="step6">
 <div style="font-size:56px">🪔</div>
 <h3>ఇప్పుడు మనసు ఎలా ఉంది?</h3>
@@ -118,7 +111,6 @@ body.mano-page::before{content:"✦ · ✦ · · ✦ · ✦ · · ✦ · ✦ · 
 <button onclick="restart()">మళ్ళీ చూడు 👁️</button>
 </div>
 </div>
-
 <div class="tabs">
 <button class="tab-btn active" onclick="openPanel('dhyana',this)">🧘 ధ్యానం</button>
 <button class="tab-btn" onclick="openPanel('maharaj',this)">🪔 మహారాజ్</button>
@@ -126,7 +118,6 @@ body.mano-page::before{content:"✦ · ✦ · · ✦ · ✦ · · ✦ · ✦ · 
 <button class="tab-btn" onclick="openPanel('books',this)">📚 పుస్తకాలు</button>
 <button class="tab-btn" onclick="openPanel('journalPanel',this)">📖 నా జర్నల్</button>
 </div>
-
 <div class="card panel active" id="dhyana">
 <h3>🧘 ధ్యానం</h3>
 <p>వృత్తం పెరిగినప్పుడు శ్వాస లోపలికి, తగ్గినప్పుడు శ్వాస బయటికి. ఆలోచన వస్తే "ఎవరికి?" అని అడుగు.</p>
@@ -137,7 +128,6 @@ body.mano-page::before{content:"✦ · ✦ · · ✦ · ✦ · · ✦ · ✦ · 
 <button class="topicBtn" onclick="startTimer(20)">20 నిమిషాలు</button>
 <button class="topicBtn" onclick="stopTimer()">ఆపు</button>
 </div>
-
 <div class="card panel" id="maharaj">
 <h3>🪔 నిసర్గదత్త మహారాజ్</h3>
 <p>గురువు చెప్పిన ఒక్క మాటను పట్టుకున్నాడు: <b>"నువ్వు శరీరం కాదు, మనసు కాదు. 'నేను ఉన్నాను' అనే ఎరుకే నువ్వు."</b></p>
@@ -153,7 +143,6 @@ body.mano-page::before{content:"✦ · ✦ · · ✦ · ✦ · · ✦ · ✦ · 
 <button class="topicBtn" onclick="askMaharaj('nenuevaru')">🪞 నేను ఎవరు?</button>
 <div id="maharajAnswer"></div>
 </div>
-
 <div class="card panel" id="ramana">
 <h3>🪔 రమణ మహర్షి</h3>
 <p>16 ఏళ్ల వయసులో చావు భయంతో "శరీరం చచ్చింది, కానీ నేను ఉన్నాను" అని తెలుసుకున్నాడు. ఆయన దారి ఒక్కటే: <b>"నేను ఎవరు?"</b></p>
@@ -167,7 +156,6 @@ body.mano-page::before{content:"✦ · ✦ · · ✦ · ✦ · · ✦ · ✦ · 
 <button class="topicBtn" onclick="askRamana('nenuevaru')">🪞 నేను ఎవరు?</button>
 <div id="ramanaAnswer"></div>
 </div>
-
 <div class="card panel" id="books">
 <h3>📚 చదవాల్సిన పుస్తకాలు</h3>
 <div class="book"><b>I Am That — నిసర్గదత్త మహారాజ్</b><p>ప్రశ్న, జవాబుల రూపంలో మహారాజ్ బోధ. రోజుకో ప్రశ్న చదివితే చాలు.</p></div>
@@ -177,13 +165,11 @@ body.mano-page::before{content:"✦ · ✦ · · ✦ · ✦ · · ✦ · ✦ · 
 <div class="book"><b>ఉపనిషత్తులు</b><p>కఠ, కేన, ముండక, మాండూక్య. "తత్ త్వమ్ అసి — అదే నువ్వు" అనే మహావాక్యం ఇక్కడిదే.</p></div>
 <div class="book"><b>అవధూత గీత</b><p>దత్తాత్రేయుడి బోధ. నియమాలు, పద్ధతులు దాటి స్వేచ్ఛగా చెబుతుంది.</p></div>
 </div>
-
 <div class="card panel" id="journalPanel">
 <h3>📊 నా మనసు గ్రాఫ్</h3><div id="moodGraph"></div>
 <h3>📖 నా మనో జర్నల్</h3><div id="journal"></div>
 <button onclick="clearJournal()">Journal అంతా తుడిచెయ్</button>
 </div>
-
 <br><button class="home-btn" onclick="location.href='index.html'">Home Page</button>
 </section>
 <script>
@@ -196,87 +182,113 @@ const ramanaTeachings=["ఆలోచన వచ్చినప్పుడు అ
 document.getElementById("ramanaTeaching").textContent=ramanaTeachings[dayNumber%ramanaTeachings.length];
 const moodText={"ప్రశాంతంగా":"ప్రశాంతత వచ్చింది, పోతుంది. దాన్ని చూస్తున్న నువ్వు ఎప్పుడూ ఉన్నావు.","బాధగా":"బాధను చూస్తున్నవాడు బాధ కాదు.","కోపంగా":"కోపం వచ్చినప్పుడు మాట ఆపు, గమనించు.","భయంగా":"ఇప్పుడు ఈ క్షణంలో నీకు ఏమైంది?","ఆలోచనలతో నిండి":"ఆలోచనలు మేఘాలు, నువ్వు ఆకాశానివి.","సంతోషంగా":"సంతోషాన్ని అనుభవించు, పట్టుకోకు.","ఖాళీగా":"దాన్ని తెలుసుకుంటున్న ఎరుక ఉంది కదా."};
 let selectedMood="";
-function goStep(n){
-document.querySelectorAll(".step").forEach(s=>s.classList.remove("active"));
-document.getElementById("step"+n).classList.add("active");
-let shown=Math.min(n,4),dots="";
-for(let i=1;i<=4;i++)dots+=(i===shown?"<b>●</b> ":"○ ");
-document.getElementById("dots").innerHTML=dots;
-window.scrollTo({top:0,behavior:"smooth"});
-}
+function goStep(n){document.querySelectorAll(".step").forEach(s=>s.classList.remove("active"));document.getElementById("step"+n).classList.add("active");let shown=Math.min(n,4),dots="";for(let i=1;i<=4;i++)dots+=(i===shown?"<b>●</b> ":"○ ");document.getElementById("dots").innerHTML=dots;window.scrollTo({top:0,behavior:"smooth"});}
 function selectMood(m){selectedMood=m;goStep(2);}
 document.getElementById("power").addEventListener("input",function(){document.getElementById("powerText").textContent=this.value;});
-function submitThought(){
-let thought=document.getElementById("thought").value.trim();
-if(!thought){alert("నీ ఆలోచన రాయి.");return;}
-let power=document.getElementById("power").value;
-let entries=getJournal();
-entries.push({date:new Date().toLocaleString("te-IN"),mood:selectedMood,thought:thought,power:power});
-localStorage.setItem("manoJournal",JSON.stringify(entries));showJournal();
-document.getElementById("yourThought").textContent='"'+thought+'"  |  బలం '+power+'/10';
-document.getElementById("moodLine").textContent=moodText[selectedMood];
-goStep(3);
-}
+function submitThought(){let thought=document.getElementById("thought").value.trim();if(!thought){alert("నీ ఆలోచన రాయి.");return;}let power=document.getElementById("power").value;let entries=getJournal();entries.push({date:new Date().toLocaleString("te-IN"),mood:selectedMood,thought:thought,power:power});localStorage.setItem("manoJournal",JSON.stringify(entries));showJournal();document.getElementById("yourThought").textContent='"'+thought+'"  |  బలం '+power+'/10';document.getElementById("moodLine").textContent=moodText[selectedMood];goStep(3);}
 let breathTimer=null;
-function startBreathing(){
-goStep(5);
-let circle=document.getElementById("breathCircle"),count=document.getElementById("breathCount"),c=0;
-circle.textContent="శ్వాస లోపలికి...";
-requestAnimationFrame(()=>circle.classList.add("grow"));
-count.textContent="శ్వాస 1 / 7";
-clearInterval(breathTimer);
-breathTimer=setInterval(function(){
-c++;
-if(c>=14){clearInterval(breathTimer);circle.classList.remove("grow");goStep(6);return;}
-if(c%2===1){circle.textContent="శ్వాస బయటికి... వదిలెయ్";circle.classList.remove("grow");}
-else{circle.textContent="శ్వాస లోపలికి...";circle.classList.add("grow");count.textContent="శ్వాస "+(c/2+1)+" / 7";}
-},4000);
-}
-setInterval(function(){
-let c=document.getElementById("dhyanaCircle");
-c.textContent=c.textContent==="శ్వాస లోపలికి..."?"శ్వాస బయటికి...":"శ్వాస లోపలికి...";
-},4000);
+function startBreathing(){goStep(5);let circle=document.getElementById("breathCircle"),count=document.getElementById("breathCount"),c=0;circle.textContent="శ్వాస లోపలికి...";requestAnimationFrame(()=>circle.classList.add("grow"));count.textContent="శ్వాస 1 / 7";clearInterval(breathTimer);breathTimer=setInterval(function(){c++;if(c>=14){clearInterval(breathTimer);circle.classList.remove("grow");goStep(6);return;}if(c%2===1){circle.textContent="శ్వాస బయటికి... వదిలెయ్";circle.classList.remove("grow");}else{circle.textContent="శ్వాస లోపలికి...";circle.classList.add("grow");count.textContent="శ్వాస "+(c/2+1)+" / 7";}},4000);}
+setInterval(function(){let c=document.getElementById("dhyanaCircle");c.textContent=c.textContent==="శ్వాస లోపలికి..."?"శ్వాస బయటికి...":"శ్వాస లోపలికి...";},4000);
 function restart(){document.getElementById("thought").value="";goStep(1);}
-function openPanel(id,btn){
-document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
-document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
-document.getElementById(id).classList.add("active");btn.classList.add("active");
-}
-const maharajAnswers={
-bhayam:{q:"నాకు భయంగా ఉంది.",a:"భయం ఎవరికి? నువ్వు దాన్ని చూస్తున్నవాడివి. భయాన్ని తోయకు, చూడు."},
-kopam:{q:"కోపం ఆగట్లేదు.",a:"కోపం వచ్చింది, పోతుంది. అది నువ్వు కాదు."},
-badha:{q:"బాధ తట్టుకోలేకపోతున్నాను.",a:"బాధను తెలుసుకుంటున్న ఎరుక బాధలో లేదు."},
-korika:{q:"కోరికలు ఆగట్లేదు.",a:"నువ్వు వెతుకుతున్న సంతోషం నీలోనే ఉంది."},
-chavu:{q:"చావంటే భయం.",a:"పుట్టింది శరీరం, చచ్చేది శరీరమే. ఎరుకకు మొదలు, ముగింపు లేవు."},
-manasu:{q:"మనసు ఆగట్లేదు.",a:"ఆలోచన వచ్చిన ప్రతిసారీ 'నేను ఉన్నాను' దగ్గరకు తిరిగి రా."},
-devudu:{q:"దేవుడు ఎక్కడ?",a:"'నేను ఉన్నాను' అనే ఎరుకే దేవుడి ద్వారం."},
-nenuevaru:{q:"నేను ఎవరు?",a:"తెలుసుకుంటున్న ఎరుకే నువ్వు."}};
+function openPanel(id,btn){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));document.getElementById(id).classList.add("active");btn.classList.add("active");}
+const maharajAnswers={bhayam:{q:"నాకు భయంగా ఉంది.",a:"భయం ఎవరికి? నువ్వు దాన్ని చూస్తున్నవాడివి. భయాన్ని తోయకు, చూడు."},kopam:{q:"కోపం ఆగట్లేదు.",a:"కోపం వచ్చింది, పోతుంది. అది నువ్వు కాదు."},badha:{q:"బాధ తట్టుకోలేకపోతున్నాను.",a:"బాధను తెలుసుకుంటున్న ఎరుక బాధలో లేదు."},korika:{q:"కోరికలు ఆగట్లేదు.",a:"నువ్వు వెతుకుతున్న సంతోషం నీలోనే ఉంది."},chavu:{q:"చావంటే భయం.",a:"పుట్టింది శరీరం, చచ్చేది శరీరమే. ఎరుకకు మొదలు, ముగింపు లేవు."},manasu:{q:"మనసు ఆగట్లేదు.",a:"ఆలోచన వచ్చిన ప్రతిసారీ 'నేను ఉన్నాను' దగ్గరకు తిరిగి రా."},devudu:{q:"దేవుడు ఎక్కడ?",a:"'నేను ఉన్నాను' అనే ఎరుకే దేవుడి ద్వారం."},nenuevaru:{q:"నేను ఎవరు?",a:"తెలుసుకుంటున్న ఎరుకే నువ్వు."}};
 function askMaharaj(t){let i=maharajAnswers[t];document.getElementById("maharajAnswer").innerHTML=`<div class="question"><p><b>ప్రశ్న:</b> ${i.q}</p><p><b>మహారాజ్:</b> ${i.a}</p><p>బోధ సారాంశం, మన మాటల్లో.</p></div>`;}
-const ramanaAnswers={
-bhayam:{q:"భయం పోయేదెలా?",a:"భయం ఎవరికి వచ్చిందో చూడు, మూలానికి వెళ్లు."},
-badha:{q:"బాధ ఎందుకు?",a:"సంతోషాన్ని బయట వెతకడం వల్లే బాధ. లోపలికి తిరుగు."},
-manasu:{q:"మనసు నిలవట్లేదు.",a:"ఆలోచన వచ్చినప్పుడల్లా 'ఎవరికి?' అని అడుగు."},
-dhyana:{q:"ధ్యానం ఎలా?",a:"'నేను' అనే భావనను గమనించు. ఇదే విచారణ."},
-devudu:{q:"దేవుడు ఎక్కడ?",a:"ఆత్మే దేవుడు. నిన్ను నువ్వు తెలుసుకో."},
-nenuevaru:{q:"నేను ఎవరు?",a:"'నేను' అనే భావన పుట్టే చోటే ఆత్మ. అక్కడ నిలబడు."}};
+const ramanaAnswers={bhayam:{q:"భయం పోయేదెలా?",a:"భయం ఎవరికి వచ్చిందో చూడు, మూలానికి వెళ్లు."},badha:{q:"బాధ ఎందుకు?",a:"సంతోషాన్ని బయట వెతకడం వల్లే బాధ. లోపలికి తిరుగు."},manasu:{q:"మనసు నిలవట్లేదు.",a:"ఆలోచన వచ్చినప్పుడల్లా 'ఎవరికి?' అని అడుగు."},dhyana:{q:"ధ్యానం ఎలా?",a:"'నేను' అనే భావనను గమనించు. ఇదే విచారణ."},devudu:{q:"దేవుడు ఎక్కడ?",a:"ఆత్మే దేవుడు. నిన్ను నువ్వు తెలుసుకో."},nenuevaru:{q:"నేను ఎవరు?",a:"'నేను' అనే భావన పుట్టే చోటే ఆత్మ. అక్కడ నిలబడు."}};
 function askRamana(t){let i=ramanaAnswers[t];document.getElementById("ramanaAnswer").innerHTML=`<div class="question"><p><b>ప్రశ్న:</b> ${i.q}</p><p><b>రమణుడు:</b> ${i.a}</p><p>బోధ సారాంశం, మన మాటల్లో.</p></div>`;}
 let timerInterval=null;
 function bell(){try{let ctx=new (window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=528;g.gain.value=0.2;o.connect(g);g.connect(ctx.destination);o.start();g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+3);o.stop(ctx.currentTime+3);}catch(e){}}
-function startTimer(min){stopTimer();bell();let sec=min*60,box=document.getElementById("timerText");
-function show(){box.textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");}
-show();timerInterval=setInterval(function(){sec--;show();if(sec<=0){stopTimer();box.textContent="🪔";bell();}},1000);}
+function startTimer(min){stopTimer();bell();let sec=min*60,box=document.getElementById("timerText");function show(){box.textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");}show();timerInterval=setInterval(function(){sec--;show();if(sec<=0){stopTimer();box.textContent="🪔";bell();}},1000);}
 function stopTimer(){clearInterval(timerInterval);}
 function getJournal(){try{return JSON.parse(localStorage.getItem("manoJournal"))||[];}catch(e){return[];}}
-function showGraph(){let e=getJournal(),box=document.getElementById("moodGraph");
-if(!e.length){box.innerHTML="<p>Journal రాస్తే graph కనిపిస్తుంది.</p>";return;}
-let counts={};e.forEach(function(en){counts[en.mood]=(counts[en.mood]||0)+1;});
-let max=Math.max.apply(null,Object.values(counts));
-box.innerHTML=Object.keys(counts).map(function(m){return `<div class="barRow"><div class="barLabel">${m}</div><div class="bar" style="width:${Math.round(counts[m]/max*180)}px"></div><div>${counts[m]}</div></div>`;}).join("");}
-function showJournal(){let e=getJournal(),box=document.getElementById("journal");showGraph();
-if(!e.length){box.innerHTML="<p>ఇంకా ఏమీ రాయలేదు.</p>";return;}
-box.innerHTML=e.slice().reverse().map(function(en){return `<div class="entry"><small>${en.date}</small><p><b>${en.mood}</b> | బలం ${en.power}/10</p><p>"${en.thought}"</p></div>`;}).join("");}
+function showGraph(){let e=getJournal(),box=document.getElementById("moodGraph");if(!e.length){box.innerHTML="<p>Journal రాస్తే graph కనిపిస్తుంది.</p>";return;}let counts={};e.forEach(function(en){counts[en.mood]=(counts[en.mood]||0)+1;});let max=Math.max.apply(null,Object.values(counts));box.innerHTML=Object.keys(counts).map(function(m){return `<div class="barRow"><div class="barLabel">${m}</div><div class="bar" style="width:${Math.round(counts[m]/max*180)}px"></div><div>${counts[m]}</div></div>`;}).join("");}
+function showJournal(){let e=getJournal(),box=document.getElementById("journal");showGraph();if(!e.length){box.innerHTML="<p>ఇంకా ఏమీ రాయలేదు.</p>";return;}box.innerHTML=e.slice().reverse().map(function(en){return `<div class="entry"><small>${en.date}</small><p><b>${en.mood}</b> | బలం ${en.power}/10</p><p>"${en.thought}"</p></div>`;}).join("");}
 function clearJournal(){if(confirm("Journal అంతా తుడిచేయాలా?")){localStorage.removeItem("manoJournal");showJournal();}}
 showJournal();
+</script>
+<script>
+const manoLang=localStorage.getItem("antaryami-lang")||"te";
+const manoUI={
+"మనో దర్శిని":{en:"Mano Darshini",hi:"मनोदर्शिनी",ta:"மனோதர்ஷினி",kn:"ಮನೋದರ್ಶಿನಿ",ml:"മനോദർശിനി",bn:"মনোদর্শিনী",mr:"मनोदर्शिनी"},
+"మనసును చూడు, మనసువి కాదని తెలుసుకో":{en:"See the mind, know you are not the mind",hi:"मन को देखें, जानें आप मन नहीं हैं",ta:"மனதைப் பாருங்கள், நீங்கள் மனம் அல்ல என்று அறியுங்கள்",kn:"ಮನಸ್ಸನ್ನು ನೋಡಿ, ನೀವು ಮನಸ್ಸಲ್ಲ ಎಂದು ತಿಳಿಯಿರಿ",ml:"മനസ്സിനെ കാണുക, നിങ്ങൾ മനസ്സല്ലെന്ന് അറിയുക",bn:"মনকে দেখুন, জানুন আপনি মন নন",mr:"मन पहा, तुम्ही मन नाही हे जाणून घ्या"},
+"ఈరోజు ప్రశ్న:":{en:"Today's Question:",hi:"आज का प्रश्न:",ta:"இன்றைய கேள்வி:",kn:"ಇಂದಿನ ಪ್ರಶ್ನೆ:",ml:"ഇന്നത്തെ ചോദ്യം:",bn:"আজকের প্রশ্ন:",mr:"आजचा प्रश्न:"},
+"ఇప్పుడు నీ మనసు ఎలా ఉంది?":{en:"How is your mind now?",hi:"अभी आपका मन कैसा है?",ta:"இப்போது உங்கள் மனம் எப்படி உள்ளது?",kn:"ಈಗ ನಿಮ್ಮ ಮನಸ್ಸು ಹೇಗಿದೆ?",ml:"ഇപ്പോൾ നിങ്ങളുടെ മനസ്സ് എങ്ങനെയുണ്ട്?",bn:"এখন আপনার মন কেমন আছে?",mr:"आता तुमचे मन कसे आहे?"},
+"మనసులో తిరుగుతున్న ఆలోచన ఏంటి?":{en:"What thought is moving in your mind?",hi:"मन में घूम रहा विचार क्या है?",ta:"மனதில் சுற்றும் எண்ணம் என்ன?",kn:"ಮನಸ್ಸಿನಲ್ಲಿ ತಿರುಗುತ್ತಿರುವ ಆಲೋಚನೆ ಯಾವುದು?",ml:"മനസ്സിൽ കറങ്ങുന്ന ചിന്ത എന്താണ്?",bn:"মনে ঘুরতে থাকা ভাবনা কী?",mr:"मनात फिरणारा विचार काय आहे?"},
+"ఈ ఆలోచన బలం ఎంత?":{en:"How strong is this thought?",hi:"इस विचार की शक्ति कितनी है?",ta:"இந்த எண்ணத்தின் வலிமை எவ்வளவு?",kn:"ಈ ಆಲೋಚನೆಯ ಶಕ್ತಿ ಎಷ್ಟು?",ml:"ഈ ചിന്തയുടെ ശക്തി എത്രയാണ്?",bn:"এই ভাবনার শক্তি কত?",mr:"या विचाराची शक्ती किती आहे?"},
+"ఈ ఆలోచనను చూడు 👁️":{en:"See this thought 👁️",hi:"इस विचार को देखें 👁️",ta:"இந்த எண்ணத்தைப் பாருங்கள் 👁️",kn:"ಈ ಆಲೋಚನೆಯನ್ನು ನೋಡಿ 👁️",ml:"ഈ ചിന്തയെ കാണുക 👁️",bn:"এই ভাবনাটি দেখুন 👁️",mr:"हा विचार पहा 👁️"},
+"ఈ ఆలోచన":{en:"This thought",hi:"यह विचार",ta:"இந்த எண்ணம்",kn:"ಈ ಆಲೋಚನೆ",ml:"ഈ ചിന്ത",bn:"এই ভাবনা",mr:"हा विचार"},
+"ఎవరికి వచ్చింది?":{en:"came to whom?",hi:"किसको आया?",ta:"யாருக்கு வந்தது?",kn:"ಯಾರಿಗೆ ಬಂದಿತು?",ml:"ആർക്കാണ് വന്നത്?",bn:"কার কাছে এসেছে?",mr:"कोणाला आला?"},
+"నాకు వచ్చింది":{en:"It came to me",hi:"मुझे आया",ta:"எனக்கு வந்தது",kn:"ನನಗೆ ಬಂದಿತು",ml:"എനിക്ക് വന്നു",bn:"আমার কাছে এসেছে",mr:"मला आला"},
+"ఈ \"నేను\"":{en:"This \"I\"",hi:"यह \"मैं\"",ta:"இந்த \"நான்\"",kn:"ಈ \"ನಾನು\"",ml:"ഈ \"ഞാൻ\"",bn:"এই \"আমি\"",mr:"हा \"मी\""},
+"ఎవరు?":{en:"who is it?",hi:"कौन है?",ta:"யார்?",kn:"ಯಾರು?",ml:"ആരാണ്?",bn:"কে?",mr:"कोण आहे?"},
+"జవాబు వెతకకు. ఆ ప్రశ్న దగ్గరే నిలబడు.":{en:"Do not search for an answer. Stand with that question.",hi:"उत्तर मत खोजें। उस प्रश्न के पास ही खड़े रहें।",ta:"பதிலைத் தேடாதீர்கள். அந்த கேள்வியிடமே நில்லுங்கள்.",kn:"ಉತ್ತರ ಹುಡುಕಬೇಡಿ. ಆ ಪ್ರಶ್ನೆಯ ಬಳಿಯೇ ನಿಲ್ಲಿ.",ml:"ഉത്തരം തേടരുത്. ആ ചോദ്യത്തിനടുത്ത് തന്നെ നിൽക്കുക.",bn:"উত্তর খুঁজবেন না। সেই প্রশ্নের কাছেই দাঁড়ান।",mr:"उत्तर शोधू नका. त्या प्रश्नाजवळच उभे रहा."},
+"🌬️ శ్వాసతో కూర్చో":{en:"🌬️ Sit with the breath",hi:"🌬️ श्वास के साथ बैठें",ta:"🌬️ மூச்சுடன் அமருங்கள்",kn:"🌬️ ಉಸಿರಿನೊಂದಿಗೆ ಕುಳಿತುಕೊಳ್ಳಿ",ml:"🌬️ ശ്വാസത്തോടെ ഇരിക്കുക",bn:"🌬️ শ্বাসের সঙ্গে বসুন",mr:"🌬️ श्वासासोबत बसा"},
+"శ్వాస లోపలికి...":{en:"Breathe in...",hi:"श्वास अंदर...",ta:"மூச்சு உள்ளே...",kn:"ಉಸಿರು ಒಳಗೆ...",ml:"ശ്വാസം അകത്തേക്ക്...",bn:"শ্বাস ভেতরে...",mr:"श्वास आत..."},
+"శ్వాస బయటికి... వదిలెయ్":{en:"Breathe out... let go",hi:"श्वास बाहर... छोड़ दें",ta:"மூச்சு வெளியே... விடுங்கள்",kn:"ಉಸಿರು ಹೊರಗೆ... ಬಿಡಿ",ml:"ശ്വാസം പുറത്തേക്ക്... വിടുക",bn:"শ্বাস বাইরে... ছেড়ে দিন",mr:"श्वास बाहेर... सोडा"},
+"శ్వాస బయటికి...":{en:"Breathe out...",hi:"श्वास बाहर...",ta:"மூச்சு வெளியே...",kn:"ಉಸಿರು ಹೊರಗೆ...",ml:"ശ്വാസം പുറത്തേക്ക്...",bn:"শ্বাস বাইরে...",mr:"श्वास बाहेर..."},
+"శ్వాస":{en:"Breath",hi:"श्वास",ta:"மூச்சு",kn:"ಉಸಿರು",ml:"ശ്വാസം",bn:"শ্বাস",mr:"श्वास"},
+"ఇప్పుడు మనసు ఎలా ఉంది?":{en:"How is the mind now?",hi:"अब मन कैसा है?",ta:"இப்போது மனம் எப்படி உள்ளது?",kn:"ಈಗ ಮನಸ್ಸು ಹೇಗಿದೆ?",ml:"ഇപ്പോൾ മനസ്സ് എങ്ങനെയുണ്ട്?",bn:"এখন মন কেমন আছে?",mr:"आता मन कसे आहे?"},
+"ఆలోచన వచ్చింది, చూశావు, అది నువ్వు కాదని గమనించావు.":{en:"The thought came, you saw it, you noticed it is not you.",hi:"विचार आया, आपने देखा, आपने जाना वह आप नहीं हैं।",ta:"எண்ணம் வந்தது, நீங்கள் பார்த்தீர்கள், அது நீங்கள் அல்ல என்று கவனித்தீர்கள்.",kn:"ಆಲೋಚನೆ ಬಂದಿತು, ನೀವು ನೋಡಿದಿರಿ, ಅದು ನೀವಲ್ಲ ಎಂದು ಗಮನಿಸಿದಿರಿ.",ml:"ചിന്ത വന്നു, നിങ്ങൾ കണ്ടു, അത് നിങ്ങളല്ലെന്ന് ശ്രദ്ധിച്ചു.",bn:"ভাবনা এসেছে, আপনি দেখেছেন, লক্ষ্য করেছেন এটি আপনি নন।",mr:"विचार आला, तुम्ही पाहिला, तो तुम्ही नाही हे लक्षात आले."},
+"చూస్తున్న ఎరుకే నువ్వు.":{en:"The awareness that is seeing is you.",hi:"देख रही जागरूकता ही आप हैं।",ta:"பார்க்கும் விழிப்புணர்வே நீங்கள்.",kn:"ನೋಡುತ್ತಿರುವ ಅರಿವೇ ನೀವು.",ml:"കാണുന്ന അവബോധമാണ് നിങ്ങൾ.",bn:"দেখতে থাকা সচেতনতাই আপনি।",mr:"पाहणारी जाणीवच तुम्ही आहात."},
+"మళ్ళీ చూడు 👁️":{en:"See again 👁️",hi:"फिर देखें 👁️",ta:"மீண்டும் பாருங்கள் 👁️",kn:"ಮತ್ತೆ ನೋಡಿ 👁️",ml:"വീണ്ടും കാണുക 👁️",bn:"আবার দেখুন 👁️",mr:"पुन्हा पहा 👁️"},
+"ధ్యానం":{en:"Meditation",hi:"ध्यान",ta:"தியானம்",kn:"ಧ್ಯಾನ",ml:"ധ്യാനം",bn:"ধ্যান",mr:"ध्यान"},
+"మహారాజ్":{en:"Maharaj",hi:"महाराज",ta:"மகாராஜ்",kn:"ಮಹಾರಾಜ್",ml:"മഹാരാജ്",bn:"মহারাজ",mr:"महाराज"},
+"రమణుడు":{en:"Ramana",hi:"रमण",ta:"ரமணர்",kn:"ರಮಣ",ml:"രമണൻ",bn:"রমণ",mr:"रमण"},
+"పుస్తకాలు":{en:"Books",hi:"पुस्तकें",ta:"புத்தகங்கள்",kn:"ಪುಸ್ತಕಗಳು",ml:"പുസ്തകങ്ങൾ",bn:"বই",mr:"पुस्तके"},
+"నా జర్నల్":{en:"My Journal",hi:"मेरी जर्नल",ta:"என் நாட்குறிப்பு",kn:"ನನ್ನ ಜರ್ನಲ್",ml:"എന്റെ ജേണൽ",bn:"আমার জার্নাল",mr:"माझे जर्नल"},
+"నిమిషాలు":{en:"minutes",hi:"मिनट",ta:"நிமிடங்கள்",kn:"ನಿಮಿಷಗಳು",ml:"മിനിറ്റ്",bn:"মিনিট",mr:"मिनिटे"},
+"ఆపు":{en:"Stop",hi:"रोकें",ta:"நிறுத்து",kn:"ನಿಲ್ಲಿಸಿ",ml:"നിർത്തുക",bn:"থামান",mr:"थांबवा"}
+};
+const manoEn={
+"నేను ఎవరు?":"Who am I?","ఈ ఆలోచన ఎవరికి వచ్చింది?":"To whom did this thought come?","ఆలోచన లేనప్పుడు నేను ఉన్నానా?":"When there is no thought, am I there?","శరీరాన్ని చూస్తున్నది ఎవరు?":"Who is seeing the body?","మనసు మారుతుంది, దాన్ని చూస్తున్నది మారుతుందా?":"Mind changes, does the one seeing it change?","నిద్రలో నేను ఎక్కడ ఉన్నాను?":"Where am I in sleep?","భయం ఎవరికి? ఆ 'నేను' ఎవరు?":"Fear is for whom? Who is that 'I'?","సంతోషం బయట ఉందా, లోపల ఉందా?":"Is happiness outside or inside?","ఇప్పుడు, ఈ క్షణంలో లోటు ఏముంది?":"Now, in this moment, what is lacking?","పేరు, రూపం తీసేస్తే మిగిలేది ఏంటి?":"If name and form are removed, what remains?","చూస్తున్నవాడిని చూడగలమా?":"Can we see the seer?","మౌనంలో ఏముంది?":"What is there in silence?",
+"ప్రశాంతంగా":"Peaceful","బాధగా":"Sad","కోపంగా":"Angry","భయంగా":"Afraid","ఆలోచనలతో నిండి":"Full of thoughts","సంతోషంగా":"Happy","ఖాళీగా, ఏమీ తెలియకుండా":"Empty, knowing nothing","ఖాళీగా":"Empty",
+"ప్రశాంతత వచ్చింది, పోతుంది. దాన్ని చూస్తున్న నువ్వు ఎప్పుడూ ఉన్నావు.":"Peace comes and goes. You who see it are always there.","బాధను చూస్తున్నవాడు బాధ కాదు.":"The one seeing sadness is not sadness.","కోపం వచ్చినప్పుడు మాట ఆపు, గమనించు.":"When anger comes, stop speaking and observe.","ఇప్పుడు ఈ క్షణంలో నీకు ఏమైంది?":"Now in this moment, what has happened to you?","ఆలోచనలు మేఘాలు, నువ్వు ఆకాశానివి.":"Thoughts are clouds, you are the sky.","సంతోషాన్ని అనుభవించు, పట్టుకోకు.":"Experience happiness, do not hold it.","దాన్ని తెలుసుకుంటున్న ఎరుక ఉంది కదా.":"The awareness knowing that is there, isn't it?",
+"బలం":"Strength","నీ ఆలోచన రాయి.":"Write your thought.",
+"వృత్తం పెరిగినప్పుడు శ్వాస లోపలికి, తగ్గినప్పుడు శ్వాస బయటికి. ఆలోచన వస్తే \"ఎవరికి?\" అని అడుగు.":"When the circle grows, breathe in. When it shrinks, breathe out. If a thought comes, ask \"To whom?\"",
+"నిసర్గదత్త మహారాజ్":"Nisargadatta Maharaj","గురువు చెప్పిన ఒక్క మాటను పట్టుకున్నాడు:":"He held on to one word his guru said:","\"నువ్వు శరీరం కాదు, మనసు కాదు. 'నేను ఉన్నాను' అనే ఎరుకే నువ్వు.\"":"\"You are not the body, not the mind. The awareness 'I am' is you.\"",
+"ఈరోజు మహారాజ్ బోధ":"Today's Maharaj Teaching","మహారాజ్‌ని అడుగు":"Ask Maharaj",
+"శరీరం, మనసు నీవి కావు. వాటిని చూస్తున్న ఎరుకే నువ్వు.":"Body and mind are not yours. The awareness seeing them is you.","'నేను ఉన్నాను' అనే భావనను పట్టుకో.":"Hold on to the feeling 'I am'.","నువ్వు ప్రపంచంలో లేవు, ప్రపంచం నీలో ఉంది.":"You are not in the world, the world is in you.","కోరిక, భయం రెండూ మనసువే.":"Desire and fear both belong to the mind.","నువ్వు కానిదాన్ని వదిలేస్తే చాలు.":"Just leave what you are not.","మనసు చెప్పేది వినకు, మనసును చూడు.":"Do not listen to what the mind says, see the mind.","పుట్టుక, చావు శరీరానికే.":"Birth and death are only for the body.","సత్యం నీకంటే దగ్గరగా ఉంది.":"Truth is closer than you.","ఆలోచన వచ్చినప్పుడు అడుగు: ఇది ఎవరికి వచ్చింది?":"When a thought comes, ask: to whom did it come?","నువ్వు వెతుకుతున్నది, వెతుకుతున్నవాడే.":"What you seek is the seeker himself.",
+"రమణ మహర్షి":"Ramana Maharshi","16 ఏళ్ల వయసులో చావు భయంతో \"శరీరం చచ్చింది, కానీ నేను ఉన్నాను\" అని తెలుసుకున్నాడు. ఆయన దారి ఒక్కటే:":"At 16, with fear of death, he realised \"the body died, but I am\". His path is only one:","\"నేను ఎవరు?\"":"\"Who am I?\"",
+"ఈరోజు రమణ బోధ":"Today's Ramana Teaching","రమణుడిని అడుగు":"Ask Ramana",
+"ఆలోచన వచ్చినప్పుడు అడుగు: ఎవరికి వచ్చింది?":"When a thought comes, ask: to whom did it come?","మనసు అంటే ఆలోచనల గుంపే.":"Mind is only a bundle of thoughts.","సంతోషం నీ స్వభావమే.":"Happiness is your nature.","మౌనమే గొప్ప బోధ.":"Silence is the great teaching.","శరీరం నేను కాదు.":"Body is not I.","దేవుడు, గురువు, ఆత్మ వేరు కాదు.":"God, guru and Atma are not separate.","'నేను చేస్తున్నాను' అనే భావనను గమనించు.":"Observe the feeling 'I am doing'.","నిద్రలో మనసు లేదు, అయినా నువ్వు ఉన్నావు.":"In sleep there is no mind, yet you are there.","విచారణ అంటే ఆలోచన మూలంలో నిలబడటం.":"Inquiry means standing at the root of thought.","నువ్వు ఎప్పుడూ ఆత్మవే.":"You are always the Atma.",
+"భయం":"Fear","కోపం":"Anger","బాధ":"Sadness","కోరిక":"Desire","చావు భయం":"Fear of death","మనసు ఆగట్లేదు":"Mind won't stop","దేవుడు ఎక్కడ?":"Where is God?","ధ్యానం ఎలా?":"How to meditate?",
+"ప్రశ్న:":"Question:","మహారాజ్:":"Maharaj:","రమణుడు:":"Ramana:","బోధ సారాంశం, మన మాటల్లో.":"Summary of the teaching, in our words.",
+"నాకు భయంగా ఉంది.":"I feel afraid.","భయం ఎవరికి? నువ్వు దాన్ని చూస్తున్నవాడివి. భయాన్ని తోయకు, చూడు.":"Fear is for whom? You are the one seeing it. Do not push fear, see it.",
+"కోపం ఆగట్లేదు.":"Anger won't stop.","కోపం వచ్చింది, పోతుంది. అది నువ్వు కాదు.":"Anger came, it will go. It is not you.",
+"బాధ తట్టుకోలేకపోతున్నాను.":"I cannot bear the sadness.","బాధను తెలుసుకుంటున్న ఎరుక బాధలో లేదు.":"The awareness knowing sadness is not in sadness.",
+"కోరికలు ఆగట్లేదు.":"Desires won't stop.","నువ్వు వెతుకుతున్న సంతోషం నీలోనే ఉంది.":"The happiness you seek is within you.",
+"చావంటే భయం.":"I fear death.","పుట్టింది శరీరం, చచ్చేది శరీరమే. ఎరుకకు మొదలు, ముగింపు లేవు.":"The body was born, the body will die. Awareness has no beginning or end.",
+"ఆలోచన వచ్చిన ప్రతిసారీ 'నేను ఉన్నాను' దగ్గరకు తిరిగి రా.":"Every time a thought comes, return to 'I am'.",
+"'నేను ఉన్నాను' అనే ఎరుకే దేవుడి ద్వారం.":"The awareness 'I am' is the door to God.",
+"తెలుసుకుంటున్న ఎరుకే నువ్వు.":"The awareness that knows is you.",
+"భయం పోయేదెలా?":"How will fear go?","భయం ఎవరికి వచ్చిందో చూడు, మూలానికి వెళ్లు.":"See to whom fear came, go to the root.",
+"బాధ ఎందుకు?":"Why sadness?","సంతోషాన్ని బయట వెతకడం వల్లే బాధ. లోపలికి తిరుగు.":"Sadness is because happiness is sought outside. Turn inside.",
+"మనసు నిలవట్లేదు.":"Mind won't stay.","ఆలోచన వచ్చినప్పుడల్లా 'ఎవరికి?' అని అడుగు.":"Whenever a thought comes, ask 'To whom?'",
+"'నేను' అనే భావనను గమనించు. ఇదే విచారణ.":"Observe the feeling 'I'. This is inquiry.",
+"ఆత్మే దేవుడు. నిన్ను నువ్వు తెలుసుకో.":"Atma itself is God. Know yourself.",
+"'నేను' అనే భావన పుట్టే చోటే ఆత్మ. అక్కడ నిలబడు.":"Where the feeling 'I' is born is the Atma. Stand there.",
+"చదవాల్సిన పుస్తకాలు":"Books to Read",
+"I Am That — నిసర్గదత్త మహారాజ్":"I Am That — Nisargadatta Maharaj","ప్రశ్న, జవాబుల రూపంలో మహారాజ్ బోధ. రోజుకో ప్రశ్న చదివితే చాలు.":"Maharaj's teaching in question and answer form. Reading one question a day is enough.",
+"నేను ఎవరు? — రమణ మహర్షి":"Who Am I? — Ramana Maharshi","ఆత్మవిచారణ అంటే ఏంటో, ఎలా చేయాలో చెప్పే చిన్న పుస్తకం.":"A small book telling what self inquiry is and how to do it.",
+"అష్టావక్ర గీత":"Ashtavakra Gita","జనకుడికి అష్టావక్రుడు చెప్పిన బోధ. \"నువ్వు సాక్షివి, శరీరం కాదు\" అని నేరుగా చెబుతుంది.":"Ashtavakra's teaching to Janaka. It directly says \"You are the witness, not the body\".",
+"ఋభు గీత":"Ribhu Gita","అంతా బ్రహ్మమే అని మళ్ళీ మళ్ళీ చెప్పే గ్రంథం. మనసును కరిగించేస్తుంది.":"A text that says again and again everything is Brahman. It melts the mind.",
+"ఉపనిషత్తులు":"Upanishads","కఠ, కేన, ముండక, మాండూక్య. \"తత్ త్వమ్ అసి — అదే నువ్వు\" అనే మహావాక్యం ఇక్కడిదే.":"Katha, Kena, Mundaka, Mandukya. The great saying \"Tat Tvam Asi — That is you\" is from here.",
+"అవధూత గీత":"Avadhuta Gita","దత్తాత్రేయుడి బోధ. నియమాలు, పద్ధతులు దాటి స్వేచ్ఛగా చెబుతుంది.":"Dattatreya's teaching. It speaks freely beyond rules and methods.",
+"నా మనసు గ్రాఫ్":"My Mind Graph","నా మనో జర్నల్":"My Mind Journal","Journal అంతా తుడిచెయ్":"Clear all Journal","Journal రాస్తే graph కనిపిస్తుంది.":"Graph will appear if you write journal.","ఇంకా ఏమీ రాయలేదు.":"Nothing written yet.","Journal అంతా తుడిచేయాలా?":"Clear all journal?"
+};
+function translateMano(){
+if(manoLang==="te")return;
+let dict={};
+Object.keys(manoUI).forEach(k=>{if(manoUI[k][manoLang])dict[k]=manoUI[k][manoLang];});
+if(manoLang==="en")Object.assign(dict,manoEn);
+let th=document.getElementById("thought");
+if(th&&manoLang==="en")th.placeholder="Write honestly...";
+let walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+let keys=Object.keys(dict).sort((a,b)=>b.length-a.length);
+let texts=[];while(walker.nextNode())texts.push(walker.currentNode);
+texts.forEach(t=>{let v=t.nodeValue;keys.forEach(k=>{v=v.split(k).join(dict[k]);});t.nodeValue=v;});
+}
+new MutationObserver(()=>translateMano()).observe(document.body,{childList:true,subtree:true});
+translateMano();
 </script>
 </body>
 </html>
