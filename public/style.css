@@ -1,0 +1,212 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background:
+        radial-gradient(circle at top, #f5c76e33, transparent 35%),
+        linear-gradient(135deg, #0b1220, #101827 45%, #243b35);
+    color: #ffffff;
+    min-height: 100vh;
+    text-align: center;
+}
+
+header {
+    padding: 20px 30px;
+    color: #f5c76e;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.hero {
+    padding: 60px 20px 50px;
+}
+
+.hero h1 {
+    font-size: 65px;
+    color: #f5c76e;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    text-shadow: 0 0 25px #f5c76e55;
+}
+
+.hero h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #d8dfdc;
+    margin: 25px auto;
+    line-height: 1.7;
+    max-width: 700px;
+}
+
+button {
+    background: linear-gradient(135deg, #f5c76e, #e9b95d);
+    color: #18251f;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: bold;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    box-shadow: 0 8px 20px #00000055;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px #f5c76e44;
+}
+
+.sections {
+    display: grid;
+    grid-template-columns: repeat(3, 280px);
+    justify-content: center;
+    gap: 25px;
+    padding: 30px 30px 60px;
+}
+
+.card {
+    background: linear-gradient(160deg, #ffffff1f, #ffffff0d);
+    border: 1px solid #f5c76e44;
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: 0 15px 35px #00000044;
+    backdrop-filter: blur(8px);
+    transition: 0.3s;
+}
+
+.sections .card {
+    width: 280px;
+    cursor: pointer;
+}
+
+.sections .card:hover {
+    transform: translateY(-6px);
+    border-color: #f5c76e;
+    box-shadow: 0 20px 40px #00000066;
+}
+
+.card h3 {
+    color: #f5c76e;
+    margin-bottom: 15px;
+    font-size: 22px;
+    line-height: 1.5;
+}
+
+.card p {
+    color: #d8dfdc;
+    line-height: 1.7;
+}
+
+.card label {
+    cursor: pointer;
+    line-height: 1.7;
+}
+
+.icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="time"],
+textarea,
+select {
+    width: 100%;
+    max-width: 500px;
+    padding: 13px 15px;
+    margin: 8px auto;
+    border: 1px solid #f5c76e66;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #18251f;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    outline: none;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus,
+input[type="time"]:focus,
+textarea:focus,
+select:focus {
+    border-color: #f5c76e;
+    box-shadow: 0 0 0 3px #f5c76e33;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+select {
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #e9b95d;
+    margin-right: 8px;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+#message {
+    color: #f5c76e;
+    font-weight: bold;
+}
+
+@media (max-width: 950px) {
+    .sections {
+        grid-template-columns: repeat(2, 280px);
+    }
+}
+
+@media (max-width: 650px) {
+    .sections {
+        grid-template-columns: minmax(0, 320px);
+        padding: 20px 15px 50px;
+    }
+
+    .sections .card {
+        width: 100%;
+    }
+
+    .hero {
+        padding: 45px 15px 40px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero h2 {
+        font-size: 21px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .card {
+        padding: 24px 20px;
+    }
+
+    button {
+        padding: 14px 24px;
+        font-size: 16px;
+    }
+}

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>మనో దర్శిని | అంతర్యామి</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Suranna&family=Mandali&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body.mano-page{background:radial-gradient(circle at 85% 5%,#fde68a 0 45px,#fde68a33 46px 90px,transparent 91px),linear-gradient(180deg,#1e1b4b,#312e81 45%,#4c1d95);color:#fff;font-family:'Mandali',sans-serif;text-align:center;min-height:100vh}
+body.mano-page::before{content:"✦ · ✦ · · ✦ · ✦ · · ✦ · ✦ · · ✦";display:block;color:#fde68a;letter-spacing:18px;padding-top:14px;font-size:14px}
+.mano-page header{max-width:1100px;margin:auto;color:#fde68a;background:transparent;font-family:'Suranna',serif;font-size:36px;text-align:left}
+.mano-page .hero{max-width:850px;margin:5px auto 50px;padding:30px 24px;background:transparent;border:none;box-shadow:none}
+.mano-page .eye{font-size:64px;filter:drop-shadow(0 0 24px #a78bfa)}
+.mano-page h1{color:#fff;font-size:60px;line-height:1.35;margin:5px 0;text-shadow:0 0 30px #a78bfa;font-family:'Suranna',serif;font-weight:normal}
+.mano-page h2{color:#ddd6fe;font-family:'Suranna',serif;font-weight:normal;font-size:30px;line-height:1.4}
+.mano-page .daily{color:#fde68a;font-weight:bold;font-size:18px;line-height:1.8}
+.mano-page .card{max-width:700px;width:100%;margin:25px auto;padding:34px 28px;background:#ffffff14;border:2px solid #a78bfa66;border-radius:28px;box-shadow:0 20px 50px #00000055;backdrop-filter:blur(8px);color:#fff}
+.dots{font-size:20px;letter-spacing:10px;color:#a78bfa;margin-bottom:20px}
+.dots b{color:#fde68a}
+.step{display:none}.step.active{display:block;animation:fade .6s}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mano-page h3{color:#fde68a;font-family:'Suranna',serif;font-weight:normal;font-size:29px;line-height:1.5}
+.mano-page p{color:#ede9fe!important;font-weight:bold;font-size:17px;line-height:1.9}
+.mood-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0}
+.mood-btn{background:#ffffff14!important;border:2px solid #a78bfa66;border-radius:22px;padding:18px 6px;color:#fff!important;box-shadow:none!important;font-size:15px}
+.mood-btn span{display:block;font-size:42px;margin-bottom:6px}
+.mood-btn:hover{background:#7c3aed66!important;transform:translateY(-3px)}
+.mano-page textarea{width:100%;padding:16px;margin:12px 0;border:2px solid #a78bfa;border-radius:16px;background:#1e1b4b99;color:#fff;font-size:17px;font-family:'Mandali',sans-serif;font-weight:bold;min-height:110px;line-height:1.7}
+.mano-page input[type=range]{width:100%;margin:16px 0;accent-color:#f59e0b}
+.mano-page button{background:linear-gradient(135deg,#7c3aed,#c026d3);color:#fff;box-shadow:0 8px 24px #7c3aed66;font-family:'Mandali',sans-serif}
+.big-question{font-size:38px;color:#fff;font-family:'Suranna',serif;line-height:1.6;margin:45px 0;text-shadow:0 0 26px #a78bfa}
+.breath-circle{width:190px;height:190px;margin:40px auto;border-radius:50%;background:radial-gradient(circle,#ddd6fe,#7c3aed 70%);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:19px;padding:20px;box-shadow:0 0 60px #a78bfa;transition:transform 4s ease-in-out}
+.breath-circle.grow{transform:scale(1.35)}
+.breath-auto{animation:breathe 4s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.35)}}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:30px auto 0;max-width:760px}
+.tab-btn{padding:12px 20px;border-radius:24px;background:#ffffff14!important;border:2px solid #a78bfa66;box-shadow:none!important}
+.tab-btn.active{background:linear-gradient(135deg,#b45309,#ea580c)!important}
+.panel{display:none;text-align:left}.panel.active{display:block;animation:fade .5s}
+.topicBtn{margin:5px;padding:10px 16px;border-radius:20px;font-size:15px}
+.question{border:2px solid #a78bfa66;border-radius:18px;padding:18px;margin:16px 0;background:#ffffff10;text-align:center}
+.book{border:2px solid #a78bfa44;border-left:8px solid #f59e0b;border-radius:14px;padding:16px;margin:12px 0;background:#ffffff10}
+.book b{color:#fde68a;font-size:17px}
+.entry{border:2px solid #a78bfa44;border-radius:14px;padding:14px;margin:10px 0;background:#ffffff10}
+.entry small{color:#fde68a;font-weight:bold}
+.barRow{display:flex;align-items:center;gap:8px;margin:10px 0;font-weight:bold;color:#ede9fe}
+.barLabel{width:150px;font-size:14px}
+.bar{height:18px;background:linear-gradient(90deg,#f59e0b,#ec4899);border-radius:9px;min-width:4px}
+.timer{font-size:56px;color:#fde68a;font-weight:bold;margin:16px 0;text-align:center}
+.mano-page .home-btn{background:linear-gradient(135deg,#b91c1c,#ea580c);padding:10px 22px;font-size:14px}
+@media(max-width:650px){
+.mano-page .hero{margin:5px;padding:24px 14px}
+.mano-page h1{font-size:46px}
+.mano-page header{font-size:30px}
+.mano-page .card{padding:28px 16px}
+.mood-grid{grid-template-columns:repeat(2,1fr)}
+.big-question{font-size:31px}
+.barLabel{width:110px}
+}
+</style>
+</head>
+<body class="mano-page">
+<header>అంతర్యామి</header>
+<section class="hero">
+<div class="eye">👁️</div>
+<h1>మనో దర్శిని</h1>
+<h2>మనసును చూడు, మనసువి కాదని తెలుసుకో</h2>
+<p class="daily">🪔 ఈరోజు ప్రశ్న: <span id="dailyQuestion"></span></p>
+
+<div class="card">
+<div class="dots" id="dots"><b>●</b> ○ ○ ○</div>
+
+<div class="step active" id="step1">
+<h3>ఇప్పుడు నీ మనసు ఎలా ఉంది?</h3>
+<div class="mood-grid">
+<button class="mood-btn" onclick="selectMood('ప్రశాంతంగా')"><span>😌</span>ప్రశాంతంగా</button>
+<button class="mood-btn" onclick="selectMood('బాధగా')"><span>😢</span>బాధగా</button>
+<button class="mood-btn" onclick="selectMood('కోపంగా')"><span>😡</span>కోపంగా</button>
+<button class="mood-btn" onclick="selectMood('భయంగా')"><span>😨</span>భయంగా</button>
+<button class="mood-btn" onclick="selectMood('ఆలోచనలతో నిండి')"><span>🌀</span>ఆలోచనలతో నిండి</button>
+<button class="mood-btn" onclick="selectMood('సంతోషంగా')"><span>😊</span>సంతోషంగా</button>
+</div>
+<button class="mood-btn" style="width:100%" onclick="selectMood('ఖాళీగా')"><span>🌫️</span>ఖాళీగా, ఏమీ తెలియకుండా</button>
+</div>
+
+<div class="step" id="step2">
+<h3>మనసులో తిరుగుతున్న ఆలోచన ఏంటి?</h3>
+<textarea id="thought" placeholder="నిజాయితీగా రాయి..."></textarea>
+<p>ఈ ఆలోచన బలం ఎంత? <span id="powerText">5</span>/10</p>
+<input type="range" id="power" min="1" max="10" value="5">
+<br><button onclick="submitThought()">ఈ ఆలోచనను చూడు 👁️</button>
+</div>
+
+<div class="step" id="step3">
+<p id="yourThought"></p>
+<div class="big-question">ఈ ఆలోచన<br>ఎవరికి వచ్చింది?</div>
+<p id="moodLine"></p>
+<button onclick="goStep(4)">నాకు వచ్చింది</button>
+</div>
+
+<div class="step" id="step4">
+<div class="big-question">ఈ "నేను"<br>ఎవరు?</div>
+<p>జవాబు వెతకకు. ఆ ప్రశ్న దగ్గరే నిలబడు.</p>
+<button onclick="startBreathing()">🌬️ శ్వాసతో కూర్చో</button>
+</div>
+
+<div class="step" id="step5">
+<div class="breath-circle" id="breathCircle">శ్వాస లోపలికి...</div>
+<p id="breathCount"></p>
+</div>
+
+<div class="step" id="step6">
+<div style="font-size:56px">🪔</div>
+<h3>ఇప్పుడు మనసు ఎలా ఉంది?</h3>
+<p>ఆలోచన వచ్చింది, చూశావు, అది నువ్వు కాదని గమనించావు.<br>చూస్తున్న ఎరుకే నువ్వు.</p>
+<button onclick="restart()">మళ్ళీ చూడు 👁️</button>
+</div>
+</div>
+
+<div class="tabs">
+<button class="tab-btn active" onclick="openPanel('dhyana',this)">🧘 ధ్యానం</button>
+<button class="tab-btn" onclick="openPanel('maharaj',this)">🪔 మహారాజ్</button>
+<button class="tab-btn" onclick="openPanel('ramana',this)">🪔 రమణుడు</button>
+<button class="tab-btn" onclick="openPanel('books',this)">📚 పుస్తకాలు</button>
+<button class="tab-btn" onclick="openPanel('journalPanel',this)">📖 నా జర్నల్</button>
+</div>
+
+<div class="card panel active" id="dhyana">
+<h3>🧘 ధ్యానం</h3>
+<p>వృత్తం పెరిగినప్పుడు శ్వాస లోపలికి, తగ్గినప్పుడు శ్వాస బయటికి. ఆలోచన వస్తే "ఎవరికి?" అని అడుగు.</p>
+<div class="breath-circle breath-auto" id="dhyanaCircle">శ్వాస...</div>
+<div class="timer" id="timerText">00:00</div>
+<button class="topicBtn" onclick="startTimer(5)">5 నిమిషాలు</button>
+<button class="topicBtn" onclick="startTimer(10)">10 నిమిషాలు</button>
+<button class="topicBtn" onclick="startTimer(20)">20 నిమిషాలు</button>
+<button class="topicBtn" onclick="stopTimer()">ఆపు</button>
+</div>
+
+<div class="card panel" id="maharaj">
+<h3>🪔 నిసర్గదత్త మహారాజ్</h3>
+<p>గురువు చెప్పిన ఒక్క మాటను పట్టుకున్నాడు: <b>"నువ్వు శరీరం కాదు, మనసు కాదు. 'నేను ఉన్నాను' అనే ఎరుకే నువ్వు."</b></p>
+<div class="question"><h3>ఈరోజు మహారాజ్ బోధ</h3><p id="nisargaTeaching"></p></div>
+<h3>❓ మహారాజ్‌ని అడుగు</h3>
+<button class="topicBtn" onclick="askMaharaj('bhayam')">😨 భయం</button>
+<button class="topicBtn" onclick="askMaharaj('kopam')">😡 కోపం</button>
+<button class="topicBtn" onclick="askMaharaj('badha')">😢 బాధ</button>
+<button class="topicBtn" onclick="askMaharaj('korika')">🤑 కోరిక</button>
+<button class="topicBtn" onclick="askMaharaj('chavu')">💀 చావు భయం</button>
+<button class="topicBtn" onclick="askMaharaj('manasu')">🌀 మనసు ఆగట్లేదు</button>
+<button class="topicBtn" onclick="askMaharaj('devudu')">🙏 దేవుడు ఎక్కడ?</button>
+<button class="topicBtn" onclick="askMaharaj('nenuevaru')">🪞 నేను ఎవరు?</button>
+<div id="maharajAnswer"></div>
+</div>
+
+<div class="card panel" id="ramana">
+<h3>🪔 రమణ మహర్షి</h3>
+<p>16 ఏళ్ల వయసులో చావు భయంతో "శరీరం చచ్చింది, కానీ నేను ఉన్నాను" అని తెలుసుకున్నాడు. ఆయన దారి ఒక్కటే: <b>"నేను ఎవరు?"</b></p>
+<div class="question"><h3>ఈరోజు రమణ బోధ</h3><p id="ramanaTeaching"></p></div>
+<h3>❓ రమణుడిని అడుగు</h3>
+<button class="topicBtn" onclick="askRamana('bhayam')">😨 భయం</button>
+<button class="topicBtn" onclick="askRamana('badha')">😢 బాధ</button>
+<button class="topicBtn" onclick="askRamana('manasu')">🌀 మనసు ఆగట్లేదు</button>
+<button class="topicBtn" onclick="askRamana('dhyana')">🧘 ధ్యానం ఎలా?</button>
+<button class="topicBtn" onclick="askRamana('devudu')">🙏 దేవుడు ఎక్కడ?</button>
+<button class="topicBtn" onclick="askRamana('nenuevaru')">🪞 నేను ఎవరు?</button>
+<div id="ramanaAnswer"></div>
+</div>
+
+<div class="card panel" id="books">
+<h3>📚 చదవాల్సిన పుస్తకాలు</h3>
+<div class="book"><b>I Am That — నిసర్గదత్త మహారాజ్</b><p>ప్రశ్న, జవాబుల రూపంలో మహారాజ్ బోధ. రోజుకో ప్రశ్న చదివితే చాలు.</p></div>
+<div class="book"><b>నేను ఎవరు? — రమణ మహర్షి</b><p>ఆత్మవిచారణ అంటే ఏంటో, ఎలా చేయాలో చెప్పే చిన్న పుస్తకం.</p></div>
+<div class="book"><b>అష్టావక్ర గీత</b><p>జనకుడికి అష్టావక్రుడు చెప్పిన బోధ. "నువ్వు సాక్షివి, శరీరం కాదు" అని నేరుగా చెబుతుంది.</p></div>
+<div class="book"><b>ఋభు గీత</b><p>అంతా బ్రహ్మమే అని మళ్ళీ మళ్ళీ చెప్పే గ్రంథం. మనసును కరిగించేస్తుంది.</p></div>
+<div class="book"><b>ఉపనిషత్తులు</b><p>కఠ, కేన, ముండక, మాండూక్య. "తత్ త్వమ్ అసి — అదే నువ్వు" అనే మహావాక్యం ఇక్కడిదే.</p></div>
+<div class="book"><b>అవధూత గీత</b><p>దత్తాత్రేయుడి బోధ. నియమాలు, పద్ధతులు దాటి స్వేచ్ఛగా చెబుతుంది.</p></div>
+</div>
+
+<div class="card panel" id="journalPanel">
+<h3>📊 నా మనసు గ్రాఫ్</h3><div id="moodGraph"></div>
+<h3>📖 నా మనో జర్నల్</h3><div id="journal"></div>
+<button onclick="clearJournal()">Journal అంతా తుడిచెయ్</button>
+</div>
+
+<br><button class="home-btn" onclick="location.href='index.html'">Home Page</button>
+</section>
+<script>
+const questions=["నేను ఎవరు?","ఈ ఆలోచన ఎవరికి వచ్చింది?","ఆలోచన లేనప్పుడు నేను ఉన్నానా?","శరీరాన్ని చూస్తున్నది ఎవరు?","మనసు మారుతుంది, దాన్ని చూస్తున్నది మారుతుందా?","నిద్రలో నేను ఎక్కడ ఉన్నాను?","భయం ఎవరికి? ఆ 'నేను' ఎవరు?","సంతోషం బయట ఉందా, లోపల ఉందా?","ఇప్పుడు, ఈ క్షణంలో లోటు ఏముంది?","పేరు, రూపం తీసేస్తే మిగిలేది ఏంటి?","చూస్తున్నవాడిని చూడగలమా?","మౌనంలో ఏముంది?"];
+let dayNumber=Math.floor(Date.now()/(24*60*60*1000));
+document.getElementById("dailyQuestion").textContent=questions[dayNumber%questions.length];
+const nisargaTeachings=["శరీరం, మనసు నీవి కావు. వాటిని చూస్తున్న ఎరుకే నువ్వు.","'నేను ఉన్నాను' అనే భావనను పట్టుకో.","నువ్వు ప్రపంచంలో లేవు, ప్రపంచం నీలో ఉంది.","కోరిక, భయం రెండూ మనసువే.","నువ్వు కానిదాన్ని వదిలేస్తే చాలు.","మనసు చెప్పేది వినకు, మనసును చూడు.","పుట్టుక, చావు శరీరానికే.","సత్యం నీకంటే దగ్గరగా ఉంది.","ఆలోచన వచ్చినప్పుడు అడుగు: ఇది ఎవరికి వచ్చింది?","నువ్వు వెతుకుతున్నది, వెతుకుతున్నవాడే."];
+document.getElementById("nisargaTeaching").textContent=nisargaTeachings[dayNumber%nisargaTeachings.length];
+const ramanaTeachings=["ఆలోచన వచ్చినప్పుడు అడుగు: ఎవరికి వచ్చింది?","మనసు అంటే ఆలోచనల గుంపే.","సంతోషం నీ స్వభావమే.","మౌనమే గొప్ప బోధ.","శరీరం నేను కాదు.","దేవుడు, గురువు, ఆత్మ వేరు కాదు.","'నేను చేస్తున్నాను' అనే భావనను గమనించు.","నిద్రలో మనసు లేదు, అయినా నువ్వు ఉన్నావు.","విచారణ అంటే ఆలోచన మూలంలో నిలబడటం.","నువ్వు ఎప్పుడూ ఆత్మవే."];
+document.getElementById("ramanaTeaching").textContent=ramanaTeachings[dayNumber%ramanaTeachings.length];
+const moodText={"ప్రశాంతంగా":"ప్రశాంతత వచ్చింది, పోతుంది. దాన్ని చూస్తున్న నువ్వు ఎప్పుడూ ఉన్నావు.","బాధగా":"బాధను చూస్తున్నవాడు బాధ కాదు.","కోపంగా":"కోపం వచ్చినప్పుడు మాట ఆపు, గమనించు.","భయంగా":"ఇప్పుడు ఈ క్షణంలో నీకు ఏమైంది?","ఆలోచనలతో నిండి":"ఆలోచనలు మేఘాలు, నువ్వు ఆకాశానివి.","సంతోషంగా":"సంతోషాన్ని అనుభవించు, పట్టుకోకు.","ఖాళీగా":"దాన్ని తెలుసుకుంటున్న ఎరుక ఉంది కదా."};
+let selectedMood="";
+function goStep(n){
+document.querySelectorAll(".step").forEach(s=>s.classList.remove("active"));
+document.getElementById("step"+n).classList.add("active");
+let shown=Math.min(n,4),dots="";
+for(let i=1;i<=4;i++)dots+=(i===shown?"<b>●</b> ":"○ ");
+document.getElementById("dots").innerHTML=dots;
+window.scrollTo({top:0,behavior:"smooth"});
+}
+function selectMood(m){selectedMood=m;goStep(2);}
+document.getElementById("power").addEventListener("input",function(){document.getElementById("powerText").textContent=this.value;});
+function submitThought(){
+let thought=document.getElementById("thought").value.trim();
+if(!thought){alert("నీ ఆలోచన రాయి.");return;}
+let power=document.getElementById("power").value;
+let entries=getJournal();
+entries.push({date:new Date().toLocaleString("te-IN"),mood:selectedMood,thought:thought,power:power});
+localStorage.setItem("manoJournal",JSON.stringify(entries));showJournal();
+document.getElementById("yourThought").textContent='"'+thought+'"  |  బలం '+power+'/10';
+document.getElementById("moodLine").textContent=moodText[selectedMood];
+goStep(3);
+}
+let breathTimer=null;
+function startBreathing(){
+goStep(5);
+let circle=document.getElementById("breathCircle"),count=document.getElementById("breathCount"),c=0;
+circle.textContent="శ్వాస లోపలికి...";
+requestAnimationFrame(()=>circle.classList.add("grow"));
+count.textContent="శ్వాస 1 / 7";
+clearInterval(breathTimer);
+breathTimer=setInterval(function(){
+c++;
+if(c>=14){clearInterval(breathTimer);circle.classList.remove("grow");goStep(6);return;}
+if(c%2===1){circle.textContent="శ్వాస బయటికి... వదిలెయ్";circle.classList.remove("grow");}
+else{circle.textContent="శ్వాస లోపలికి...";circle.classList.add("grow");count.textContent="శ్వాస "+(c/2+1)+" / 7";}
+},4000);
+}
+setInterval(function(){
+let c=document.getElementById("dhyanaCircle");
+c.textContent=c.textContent==="శ్వాస లోపలికి..."?"శ్వాస బయటికి...":"శ్వాస లోపలికి...";
+},4000);
+function restart(){document.getElementById("thought").value="";goStep(1);}
+function openPanel(id,btn){
+document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+document.getElementById(id).classList.add("active");btn.classList.add("active");
+}
+const maharajAnswers={
+bhayam:{q:"నాకు భయంగా ఉంది.",a:"భయం ఎవరికి? నువ్వు దాన్ని చూస్తున్నవాడివి. భయాన్ని తోయకు, చూడు."},
+kopam:{q:"కోపం ఆగట్లేదు.",a:"కోపం వచ్చింది, పోతుంది. అది నువ్వు కాదు."},
+badha:{q:"బాధ తట్టుకోలేకపోతున్నాను.",a:"బాధను తెలుసుకుంటున్న ఎరుక బాధలో లేదు."},
+korika:{q:"కోరికలు ఆగట్లేదు.",a:"నువ్వు వెతుకుతున్న సంతోషం నీలోనే ఉంది."},
+chavu:{q:"చావంటే భయం.",a:"పుట్టింది శరీరం, చచ్చేది శరీరమే. ఎరుకకు మొదలు, ముగింపు లేవు."},
+manasu:{q:"మనసు ఆగట్లేదు.",a:"ఆలోచన వచ్చిన ప్రతిసారీ 'నేను ఉన్నాను' దగ్గరకు తిరిగి రా."},
+devudu:{q:"దేవుడు ఎక్కడ?",a:"'నేను ఉన్నాను' అనే ఎరుకే దేవుడి ద్వారం."},
+nenuevaru:{q:"నేను ఎవరు?",a:"తెలుసుకుంటున్న ఎరుకే నువ్వు."}};
+function askMaharaj(t){let i=maharajAnswers[t];document.getElementById("maharajAnswer").innerHTML=`<div class="question"><p><b>ప్రశ్న:</b> ${i.q}</p><p><b>మహారాజ్:</b> ${i.a}</p><p>బోధ సారాంశం, మన మాటల్లో.</p></div>`;}
+const ramanaAnswers={
+bhayam:{q:"భయం పోయేదెలా?",a:"భయం ఎవరికి వచ్చిందో చూడు, మూలానికి వెళ్లు."},
+badha:{q:"బాధ ఎందుకు?",a:"సంతోషాన్ని బయట వెతకడం వల్లే బాధ. లోపలికి తిరుగు."},
+manasu:{q:"మనసు నిలవట్లేదు.",a:"ఆలోచన వచ్చినప్పుడల్లా 'ఎవరికి?' అని అడుగు."},
+dhyana:{q:"ధ్యానం ఎలా?",a:"'నేను' అనే భావనను గమనించు. ఇదే విచారణ."},
+devudu:{q:"దేవుడు ఎక్కడ?",a:"ఆత్మే దేవుడు. నిన్ను నువ్వు తెలుసుకో."},
+nenuevaru:{q:"నేను ఎవరు?",a:"'నేను' అనే భావన పుట్టే చోటే ఆత్మ. అక్కడ నిలబడు."}};
+function askRamana(t){let i=ramanaAnswers[t];document.getElementById("ramanaAnswer").innerHTML=`<div class="question"><p><b>ప్రశ్న:</b> ${i.q}</p><p><b>రమణుడు:</b> ${i.a}</p><p>బోధ సారాంశం, మన మాటల్లో.</p></div>`;}
+let timerInterval=null;
+function bell(){try{let ctx=new (window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=528;g.gain.value=0.2;o.connect(g);g.connect(ctx.destination);o.start();g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+3);o.stop(ctx.currentTime+3);}catch(e){}}
+function startTimer(min){stopTimer();bell();let sec=min*60,box=document.getElementById("timerText");
+function show(){box.textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");}
+show();timerInterval=setInterval(function(){sec--;show();if(sec<=0){stopTimer();box.textContent="🪔";bell();}},1000);}
+function stopTimer(){clearInterval(timerInterval);}
+function getJournal(){try{return JSON.parse(localStorage.getItem("manoJournal"))||[];}catch(e){return[];}}
+function showGraph(){let e=getJournal(),box=document.getElementById("moodGraph");
+if(!e.length){box.innerHTML="<p>Journal రాస్తే graph కనిపిస్తుంది.</p>";return;}
+let counts={};e.forEach(function(en){counts[en.mood]=(counts[en.mood]||0)+1;});
+let max=Math.max.apply(null,Object.values(counts));
+box.innerHTML=Object.keys(counts).map(function(m){return `<div class="barRow"><div class="barLabel">${m}</div><div class="bar" style="width:${Math.round(counts[m]/max*180)}px"></div><div>${counts[m]}</div></div>`;}).join("");}
+function showJournal(){let e=getJournal(),box=document.getElementById("journal");showGraph();
+if(!e.length){box.innerHTML="<p>ఇంకా ఏమీ రాయలేదు.</p>";return;}
+box.innerHTML=e.slice().reverse().map(function(en){return `<div class="entry"><small>${en.date}</small><p><b>${en.mood}</b> | బలం ${en.power}/10</p><p>"${en.thought}"</p></div>`;}).join("");}
+function clearJournal(){if(confirm("Journal అంతా తుడిచేయాలా?")){localStorage.removeItem("manoJournal");showJournal();}}
+showJournal();
+</script>
+</body>
+</html>
