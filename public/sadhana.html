@@ -54,12 +54,10 @@ body.sadhana-page::before{content:"🌿 🌼 🌿 🌼 🌿 🌼 🌿 🌼 🌿"
 <h1>సాధనా పథం</h1>
 <h2>రోజూ కొంచెం, నీలోకి నువ్వు</h2>
 <p>ఈ రోజు సాధన పూర్తి చేసి, కింద గుర్తు పెట్టు.<br>చిన్న అడుగులే పెద్ద మార్పును తెస్తాయి.</p>
-
 <div class="streak-box">
 <span id="streakText"></span>
 <div class="week" id="week"></div>
 </div>
-
 <div class="card timer-card">
 <h3>⏱️ శ్వాస సాధన</h3>
 <p>Circle పెద్దదైతే శ్వాస తీసుకో, చిన్నదైతే వదులు</p>
@@ -67,7 +65,6 @@ body.sadhana-page::before{content:"🌿 🌼 🌿 🌼 🌿 🌼 🌿 🌼 🌿"
 <p id="timerText">10:00</p>
 <button id="timerBtn" onclick="toggleTimer()">▶ మొదలుపెట్టు</button>
 </div>
-
 <div class="card">
 <h3>🌿 ఈ రోజు సాధన</h3>
 <div class="progress"><div id="taskBar" style="width:0%"></div></div>
@@ -78,136 +75,86 @@ body.sadhana-page::before{content:"🌿 🌼 🌿 🌼 🌿 🌼 🌿 🌼 🌿"
 <p id="message"></p>
 </div>
 </div>
-
 <br><button class="home-btn" onclick="location.href='index.html'">Home Page</button>
 </section>
-
 <script>
 const taskSets=[
-["10 నిమిషాలు ప్రశాంతంగా కూర్చుని నీ శ్వాసను గమనించు",
-"\"నేను ఎవరు?\" అని నిన్ను నువ్వు ప్రశ్నించుకో",
-"ఈ రోజు నీ మనసులో వచ్చిన ఒక ఆలోచనను గమనించు",
-"ఎవరికైనా ఒక చిన్న సేవ చెయ్యి, ఫలితం ఆశించకుండా",
-"రాత్రి పడుకునే ముందు ఈ రోజు గురించి నీతో నువ్వు మాట్లాడుకో"],
-["ఉదయం లేవగానే 2 నిమిషాలు కళ్ళు మూసుకుని కూర్చో",
-"ఈరోజు కోపం వస్తే, మాట్లాడే ముందు 10 వరకు లెక్కపెట్టు",
-"ఫోన్ లేకుండా 30 నిమిషాలు గడుపు",
-"నీకు కృతజ్ఞత ఉన్న 3 విషయాలు మనసులో అనుకో",
-"పడుకునే ముందు ఈరోజు నేర్చుకున్నది ఒక్కటి గుర్తుచేసుకో"],
-["నడుస్తూ నీ అడుగులను గమనించు, 5 నిమిషాలు",
-"ఎవరినైనా మనస్ఫూర్తిగా మెచ్చుకో",
-"ఒక పని ఫలితం గురించి ఆలోచించకుండా చెయ్యి",
-"నీ భయం ఒకటి రాసి, అది నిజమా అని ప్రశ్నించుకో",
-"రాత్రి అందరినీ క్షమించి పడుకో"]
+["10 నిమిషాలు ప్రశాంతంగా కూర్చుని నీ శ్వాసను గమనించు","\"నేను ఎవరు?\" అని నిన్ను నువ్వు ప్రశ్నించుకో","ఈ రోజు నీ మనసులో వచ్చిన ఒక ఆలోచనను గమనించు","ఎవరికైనా ఒక చిన్న సేవ చెయ్యి, ఫలితం ఆశించకుండా","రాత్రి పడుకునే ముందు ఈ రోజు గురించి నీతో నువ్వు మాట్లాడుకో"],
+["ఉదయం లేవగానే 2 నిమిషాలు కళ్ళు మూసుకుని కూర్చో","ఈరోజు కోపం వస్తే, మాట్లాడే ముందు 10 వరకు లెక్కపెట్టు","ఫోన్ లేకుండా 30 నిమిషాలు గడుపు","నీకు కృతజ్ఞత ఉన్న 3 విషయాలు మనసులో అనుకో","పడుకునే ముందు ఈరోజు నేర్చుకున్నది ఒక్కటి గుర్తుచేసుకో"],
+["నడుస్తూ నీ అడుగులను గమనించు, 5 నిమిషాలు","ఎవరినైనా మనస్ఫూర్తిగా మెచ్చుకో","ఒక పని ఫలితం గురించి ఆలోచించకుండా చెయ్యి","నీ భయం ఒకటి రాసి, అది నిజమా అని ప్రశ్నించుకో","రాత్రి అందరినీ క్షమించి పడుకో"]
 ];
 function dateKey(d){return "sadhana-"+d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
 const todayDate=new Date();
 const saveKey=dateKey(todayDate);
 let dayNumber=Math.floor(Date.now()/(24*60*60*1000));
 const todayTasks=taskSets[dayNumber%taskSets.length];
-
-function loadChecked(){
-try{return JSON.parse(localStorage.getItem(saveKey))||[];}catch(e){return[];}
-}
-function renderTasks(){
-let checked=loadChecked();
-document.getElementById("taskList").innerHTML=todayTasks.map((t,i)=>
-`<label class="task-row ${checked[i]?"done":""}">
-<input type="checkbox" class="task" ${checked[i]?"checked":""} onchange="toggleTask(${i},this)">
-<span class="task-text">${t}</span></label>`).join("");
-updateProgress();
-}
-function toggleTask(i,box){
-let checked=loadChecked();
-checked[i]=box.checked;
-localStorage.setItem(saveKey,JSON.stringify(checked));
-renderTasks();showStreak();
-}
+function loadChecked(){try{return JSON.parse(localStorage.getItem(saveKey))||[];}catch(e){return[];}}
+function renderTasks(){let checked=loadChecked();document.getElementById("taskList").innerHTML=todayTasks.map((t,i)=>`<label class="task-row ${checked[i]?"done":""}"><input type="checkbox" class="task" ${checked[i]?"checked":""} onchange="toggleTask(${i},this)"><span class="task-text">${t}</span></label>`).join("");updateProgress();}
+function toggleTask(i,box){let checked=loadChecked();checked[i]=box.checked;localStorage.setItem(saveKey,JSON.stringify(checked));renderTasks();showStreak();}
 function doneCount(){return loadChecked().filter(Boolean).length;}
-function updateProgress(){
-let done=doneCount();
-document.getElementById("taskBar").style.width=(done/todayTasks.length*100)+"%";
-document.getElementById("taskCount").textContent=done+" / "+todayTasks.length+" పూర్తయ్యాయి";
-}
-function isDayDone(d){
-try{
-let c=JSON.parse(localStorage.getItem(dateKey(d)))||[];
-return c.filter(Boolean).length>=3;
-}catch(e){return false;}
-}
-function showStreak(){
-let streak=0,d=new Date();
-if(!isDayDone(d))d.setDate(d.getDate()-1);
-while(isDayDone(d)){streak++;d.setDate(d.getDate()-1);}
-document.getElementById("streakText").textContent=
-streak>0?"🔥 "+streak+" రోజుల streak! కొనసాగించు":"🌱 ఈరోజు మొదలుపెట్టు, streak మొదలవుతుంది";
-const names=["ఆ","సో","మం","బు","గు","శు","శ"];
-let html="";
-for(let i=6;i>=0;i--){
-let day=new Date();day.setDate(day.getDate()-i);
-html+=`<div class="day ${isDayDone(day)?"done":""} ${i===0?"today":""}">${isDayDone(day)?"✓":names[day.getDay()]}</div>`;
-}
-document.getElementById("week").innerHTML=html;
-}
-function petals(){
-for(let i=0;i<30;i++){
-let p=document.createElement("div");
-p.className="petal";
-p.textContent=["🌼","🌸","🌿","🪔"][i%4];
-p.style.left=Math.random()*100+"vw";
-p.style.animationDelay=(Math.random()*1.2)+"s";
-document.body.appendChild(p);
-setTimeout(()=>p.remove(),5200);
-}
-}
-function completeSadhana(){
-let done=doneCount();
-if(done===0){alert("ముందు ఒక్క సాధన అయినా పూర్తి చేసి గుర్తు పెట్టు.");return;}
-if(done<todayTasks.length){
-document.getElementById("message").textContent=
-"చాలా బాగుంది! "+done+" సాధనలు పూర్తి చేశావు. మిగిలినవి కూడా ప్రయత్నించు 🌿";
-}else{
-document.getElementById("message").textContent=
-"అద్భుతం! ఈ రోజు సాధన మొత్తం పూర్తయింది 🪔 +20 XP";
-if(!localStorage.getItem(saveKey+"-xp")){
-localStorage.setItem(saveKey+"-xp","1");
-localStorage.setItem("gyanaXP",(Number(localStorage.getItem("gyanaXP"))||0)+20);
-}
-petals();
-}
-showStreak();
-}
+function updateProgress(){let done=doneCount();document.getElementById("taskBar").style.width=(done/todayTasks.length*100)+"%";document.getElementById("taskCount").textContent=done+" / "+todayTasks.length+" పూర్తయ్యాయి";}
+function isDayDone(d){try{let c=JSON.parse(localStorage.getItem(dateKey(d)))||[];return c.filter(Boolean).length>=3;}catch(e){return false;}}
+function showStreak(){let streak=0,d=new Date();if(!isDayDone(d))d.setDate(d.getDate()-1);while(isDayDone(d)){streak++;d.setDate(d.getDate()-1);}document.getElementById("streakText").textContent=streak>0?"🔥 "+streak+" రోజుల streak! కొనసాగించు":"🌱 ఈరోజు మొదలుపెట్టు, streak మొదలవుతుంది";const names=["ఆ","సో","మం","బు","గు","శు","శ"];let html="";for(let i=6;i>=0;i--){let day=new Date();day.setDate(day.getDate()-i);html+=`<div class="day ${isDayDone(day)?"done":""} ${i===0?"today":""}">${isDayDone(day)?"✓":names[day.getDay()]}</div>`;}document.getElementById("week").innerHTML=html;}
+function petals(){for(let i=0;i<30;i++){let p=document.createElement("div");p.className="petal";p.textContent=["🌼","🌸","🌿","🪔"][i%4];p.style.left=Math.random()*100+"vw";p.style.animationDelay=(Math.random()*1.2)+"s";document.body.appendChild(p);setTimeout(()=>p.remove(),5200);}}
+function completeSadhana(){let done=doneCount();if(done===0){alert("ముందు ఒక్క సాధన అయినా పూర్తి చేసి గుర్తు పెట్టు.");return;}if(done<todayTasks.length){document.getElementById("message").textContent="చాలా బాగుంది! "+done+" సాధనలు పూర్తి చేశావు. మిగిలినవి కూడా ప్రయత్నించు 🌿";}else{document.getElementById("message").textContent="అద్భుతం! ఈ రోజు సాధన మొత్తం పూర్తయింది 🪔 +20 XP";if(!localStorage.getItem(saveKey+"-xp")){localStorage.setItem(saveKey+"-xp","1");localStorage.setItem("gyanaXP",(Number(localStorage.getItem("gyanaXP"))||0)+20);}petals();}showStreak();}
 renderTasks();showStreak();
-
 let secondsLeft=600,timerId=null,breathId=null;
-function showTime(){
-let m=Math.floor(secondsLeft/60),s=secondsLeft%60;
-document.getElementById("timerText").textContent=m+":"+(s<10?"0":"")+s;
-}
-function toggleTimer(){
-let btn=document.getElementById("timerBtn"),circle=document.getElementById("breath");
-if(timerId){
-clearInterval(timerId);clearInterval(breathId);timerId=null;
-circle.classList.remove("in");circle.textContent="🪔";
-btn.textContent="▶ మళ్ళీ మొదలుపెట్టు";return;
-}
-btn.textContent="⏸ ఆపు";
-circle.classList.add("in");circle.textContent="శ్వాస తీసుకో";
-breathId=setInterval(()=>{
-circle.classList.toggle("in");
-circle.textContent=circle.classList.contains("in")?"శ్వాస తీసుకో":"వదులు";
-},4000);
-timerId=setInterval(()=>{
-secondsLeft--;showTime();
-if(secondsLeft<=0){
-clearInterval(timerId);clearInterval(breathId);timerId=null;
-circle.classList.remove("in");circle.textContent="🪔";
-document.getElementById("timerText").textContent="పూర్తయింది 🪔 మొదటి సాధనకు గుర్తు పెట్టు";
-btn.textContent="▶ మళ్ళీ మొదలుపెట్టు";secondsLeft=600;petals();
-}
-},1000);
-}
+function showTime(){let m=Math.floor(secondsLeft/60),s=secondsLeft%60;document.getElementById("timerText").textContent=m+":"+(s<10?"0":"")+s;}
+function toggleTimer(){let btn=document.getElementById("timerBtn"),circle=document.getElementById("breath");if(timerId){clearInterval(timerId);clearInterval(breathId);timerId=null;circle.classList.remove("in");circle.textContent="🪔";btn.textContent="▶ మళ్ళీ మొదలుపెట్టు";return;}btn.textContent="⏸ ఆపు";circle.classList.add("in");circle.textContent="శ్వాస తీసుకో";breathId=setInterval(()=>{circle.classList.toggle("in");circle.textContent=circle.classList.contains("in")?"శ్వాస తీసుకో":"వదులు";},4000);timerId=setInterval(()=>{secondsLeft--;showTime();if(secondsLeft<=0){clearInterval(timerId);clearInterval(breathId);timerId=null;circle.classList.remove("in");circle.textContent="🪔";document.getElementById("timerText").textContent="పూర్తయింది 🪔 మొదటి సాధనకు గుర్తు పెట్టు";btn.textContent="▶ మళ్ళీ మొదలుపెట్టు";secondsLeft=600;petals();}},1000);}
 showTime();
+</script>
+<script>
+const sadhanaLang=localStorage.getItem("antaryami-lang")||"te";
+const sadhanaUI={
+"సాధనా పథం":{en:"Sadhana Patham",hi:"साधना पथ",ta:"சாதனா பாதை",kn:"ಸಾಧನಾ ಪಥಂ",ml:"സാധനാ പഥം",bn:"সাধনা পথ",mr:"साधना पथ"},
+"రోజూ కొంచెం, నీలోకి నువ్వు":{en:"A little every day, into yourself",hi:"रोज़ थोड़ा, अपने अंदर",ta:"தினமும் கொஞ்சம், உங்களுக்குள்",kn:"ಪ್ರತಿದಿನ ಸ್ವಲ್ಪ, ನಿಮ್ಮೊಳಗೆ",ml:"എല്ലാ ദിവസവും കുറച്ച്, നിങ്ങളിലേക്ക്",bn:"প্রতিদিন একটু, নিজের ভেতরে",mr:"रोज थोडे, स्वतःमध्ये"},
+"ఈ రోజు సాధన పూర్తి చేసి, కింద గుర్తు పెట్టు.":{en:"Complete today's practice and mark it below.",hi:"आज की साधना पूरी करके नीचे निशान लगाएँ।",ta:"இன்றைய சாதனையை முடித்து கீழே குறியிடுங்கள்.",kn:"ಇಂದಿನ ಸಾಧನೆಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ ಕೆಳಗೆ ಗುರುತು ಹಾಕಿ.",ml:"ഇന്നത്തെ സാധന പൂർത്തിയാക്കി താഴെ അടയാളപ്പെടുത്തുക.",bn:"আজকের সাধনা শেষ করে নিচে চিহ্ন দিন।",mr:"आजची साधना पूर्ण करून खाली खूण करा."},
+"చిన్న అడుగులే పెద్ద మార్పును తెస్తాయి.":{en:"Small steps bring big change.",hi:"छोटे कदम ही बड़ा बदलाव लाते हैं।",ta:"சிறிய அடிகளே பெரிய மாற்றத்தைத் தரும்.",kn:"ಸಣ್ಣ ಹೆಜ್ಜೆಗಳೇ ದೊಡ್ಡ ಬದಲಾವಣೆ ತರುತ್ತವೆ.",ml:"ചെറിയ ചുവടുകളാണ് വലിയ മാറ്റം കൊണ്ടുവരുന്നത്.",bn:"ছোট পদক্ষেপই বড় পরিবর্তন আনে।",mr:"लहान पावलेच मोठा बदल घडवतात."},
+"శ్వాస సాధన":{en:"Breathing Practice",hi:"श्वास साधना",ta:"மூச்சு சாதனை",kn:"ಉಸಿರು ಸಾಧನೆ",ml:"ശ്വാസ സാധന",bn:"শ্বাস সাধনা",mr:"श्वास साधना"},
+"Circle పెద్దదైతే శ్వాస తీసుకో, చిన్నదైతే వదులు":{en:"When the circle grows, breathe in. When it shrinks, breathe out",hi:"Circle बड़ा हो तो श्वास लें, छोटा हो तो छोड़ें",ta:"Circle பெரிதாகும்போது மூச்சை உள்ளிழுங்கள், சிறிதாகும்போது விடுங்கள்",kn:"Circle ದೊಡ್ಡದಾದಾಗ ಉಸಿರು ತೆಗೆದುಕೊಳ್ಳಿ, ಸಣ್ಣದಾದಾಗ ಬಿಡಿ",ml:"Circle വലുതാകുമ്പോൾ ശ്വാസം എടുക്കുക, ചെറുതാകുമ്പോൾ വിടുക",bn:"Circle বড় হলে শ্বাস নিন, ছোট হলে ছাড়ুন",mr:"Circle मोठे झाले की श्वास घ्या, लहान झाले की सोडा"},
+"మొదలుపెట్టు":{en:"Start",hi:"शुरू करें",ta:"தொடங்கு",kn:"ಪ್ರಾರಂಭಿಸಿ",ml:"തുടങ്ങുക",bn:"শুরু করুন",mr:"सुरू करा"},
+"మళ్ళీ మొదలుపెట్టు":{en:"Start again",hi:"फिर शुरू करें",ta:"மீண்டும் தொடங்கு",kn:"ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ",ml:"വീണ്ടും തുടങ്ങുക",bn:"আবার শুরু করুন",mr:"पुन्हा सुरू करा"},
+"ఆపు":{en:"Stop",hi:"रोकें",ta:"நிறுத்து",kn:"ನಿಲ್ಲಿಸಿ",ml:"നിർത്തുക",bn:"থামান",mr:"थांबवा"},
+"ఈ రోజు సాధన":{en:"Today's Practice",hi:"आज की साधना",ta:"இன்றைய சாதனை",kn:"ಇಂದಿನ ಸಾಧನೆ",ml:"ഇന്നത്തെ സാധന",bn:"আজকের সাধনা",mr:"आजची साधना"},
+"ఈ రోజు పూర్తి చేశాను ✅":{en:"I completed today ✅",hi:"मैंने आज पूरा किया ✅",ta:"இன்று முடித்தேன் ✅",kn:"ಇಂದು ಪೂರ್ಣಗೊಳಿಸಿದೆ ✅",ml:"ഇന്ന് പൂർത്തിയാക്കി ✅",bn:"আজ শেষ করেছি ✅",mr:"आज पूर्ण केले ✅"},
+"పూర్తయ్యాయి":{en:"completed",hi:"पूरे हुए",ta:"முடிந்தது",kn:"ಪೂರ್ಣಗೊಂಡಿವೆ",ml:"പൂർത്തിയായി",bn:"শেষ হয়েছে",mr:"पूर्ण झाले"},
+"శ్వాస తీసుకో":{en:"Breathe in",hi:"श्वास लें",ta:"மூச்சை உள்ளிழுங்கள்",kn:"ಉಸಿರು ತೆಗೆದುಕೊಳ್ಳಿ",ml:"ശ്വാസം എടുക്കുക",bn:"শ্বাস নিন",mr:"श्वास घ्या"},
+"వదులు":{en:"Breathe out",hi:"छोड़ें",ta:"விடுங்கள்",kn:"ಬಿಡಿ",ml:"വിടുക",bn:"ছাড়ুন",mr:"सोडा"}
+};
+const sadhanaEn={
+"రోజుల streak! కొనసాగించు":"day streak! Continue","ఈరోజు మొదలుపెట్టు, streak మొదలవుతుంది":"Start today, streak will begin",
+"10 నిమిషాలు ప్రశాంతంగా కూర్చుని నీ శ్వాసను గమనించు":"Sit peacefully for 10 minutes and observe your breath",
+"\"నేను ఎవరు?\" అని నిన్ను నువ్వు ప్రశ్నించుకో":"Ask yourself \"Who am I?\"",
+"ఈ రోజు నీ మనసులో వచ్చిన ఒక ఆలోచనను గమనించు":"Observe one thought that came in your mind today",
+"ఎవరికైనా ఒక చిన్న సేవ చెయ్యి, ఫలితం ఆశించకుండా":"Do a small service for someone, without expecting result",
+"రాత్రి పడుకునే ముందు ఈ రోజు గురించి నీతో నువ్వు మాట్లాడుకో":"Before sleeping at night, talk to yourself about today",
+"ఉదయం లేవగానే 2 నిమిషాలు కళ్ళు మూసుకుని కూర్చో":"As soon as you wake up in the morning, sit with eyes closed for 2 minutes",
+"ఈరోజు కోపం వస్తే, మాట్లాడే ముందు 10 వరకు లెక్కపెట్టు":"If anger comes today, count to 10 before speaking",
+"ఫోన్ లేకుండా 30 నిమిషాలు గడుపు":"Spend 30 minutes without phone",
+"నీకు కృతజ్ఞత ఉన్న 3 విషయాలు మనసులో అనుకో":"Think in your mind of 3 things you are grateful for",
+"పడుకునే ముందు ఈరోజు నేర్చుకున్నది ఒక్కటి గుర్తుచేసుకో":"Before sleeping, remember one thing you learnt today",
+"నడుస్తూ నీ అడుగులను గమనించు, 5 నిమిషాలు":"While walking, observe your steps for 5 minutes",
+"ఎవరినైనా మనస్ఫూర్తిగా మెచ్చుకో":"Appreciate someone wholeheartedly",
+"ఒక పని ఫలితం గురించి ఆలోచించకుండా చెయ్యి":"Do one work without thinking about the result",
+"నీ భయం ఒకటి రాసి, అది నిజమా అని ప్రశ్నించుకో":"Write one fear of yours and question if it is true",
+"రాత్రి అందరినీ క్షమించి పడుకో":"At night, forgive everyone and sleep",
+"ముందు ఒక్క సాధన అయినా పూర్తి చేసి గుర్తు పెట్టు.":"First complete at least one practice and mark it.",
+"చాలా బాగుంది!":"Very good!","సాధనలు పూర్తి చేశావు. మిగిలినవి కూడా ప్రయత్నించు 🌿":"practices completed. Try the remaining also 🌿",
+"అద్భుతం! ఈ రోజు సాధన మొత్తం పూర్తయింది 🪔 +20 XP":"Wonderful! Today's practice is fully completed 🪔 +20 XP",
+"పూర్తయింది 🪔 మొదటి సాధనకు గుర్తు పెట్టు":"Completed 🪔 Mark the first practice"
+};
+function translateSadhana(){
+if(sadhanaLang==="te")return;
+let dict={};
+Object.keys(sadhanaUI).forEach(k=>{if(sadhanaUI[k][sadhanaLang])dict[k]=sadhanaUI[k][sadhanaLang];});
+if(sadhanaLang==="en")Object.assign(dict,sadhanaEn);
+let walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+let keys=Object.keys(dict).sort((a,b)=>b.length-a.length);
+let texts=[];while(walker.nextNode())texts.push(walker.currentNode);
+texts.forEach(t=>{let v=t.nodeValue;keys.forEach(k=>{v=v.split(k).join(dict[k]);});t.nodeValue=v;});
+}
+new MutationObserver(()=>translateSadhana()).observe(document.body,{childList:true,subtree:true});
+translateSadhana();
 </script>
 </body>
 </html>
