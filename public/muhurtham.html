@@ -33,12 +33,15 @@ details.vivaranam p{font-size:15px;margin:6px 0}
 .scroll-closed h2{color:#fbbf24;font-size:40px}
 .scroll-open{display:none;overflow:hidden}
 .scroll-open.show{display:block;animation:unroll 1.4s ease both;transform-origin:top}
-@keyframes unroll{from{max-height:0;opacity:0;transform:scaleY(.2)}to{max-height:4000px;opacity:1;transform:scaleY(1)}}
+@keyframes unroll{from{max-height:0;opacity:0;transform:scaleY(.2)}to{max-height:5000px;opacity:1;transform:scaleY(1)}}
 .roller{height:34px;background:linear-gradient(180deg,#92400e,#f59e0b,#92400e);border-radius:20px;border:3px solid #78350f;box-shadow:0 6px 14px #00000066}
-.patram{padding:34px 28px;background:linear-gradient(160deg,#fff8ec,#fef3c7);border-left:10px solid #7f1d1d;border-right:10px solid #7f1d1d;color:#4a1710;text-align:center}
-.patram h2{color:#7f1d1d;font-size:38px}
+.patram{padding:30px 26px;background:linear-gradient(160deg,#fff8ec,#fef3c7);border-left:10px solid #7f1d1d;border-right:10px solid #7f1d1d;color:#4a1710;text-align:center}
+.patram h2{color:#7f1d1d;font-size:38px;margin:8px 0}
 .patram p{color:#4a1710;font-size:19px;line-height:2.05}
-.patram .left{text-align:left}
+.patram .srirastu{color:#b91c1c;font-family:'Suranna',serif;font-size:27px}
+.patram .shlokam{color:#7c2d12;font-size:18px;line-height:1.9}
+.patram .mangalam{color:#b91c1c;font-family:'Suranna',serif;font-size:26px;line-height:1.8}
+.vinayaka{width:92px;height:92px;object-fit:contain;margin:4px auto;display:block;filter:drop-shadow(0 4px 8px #b4530966)}
 .patram details.vivaranam{background:#7f1d1d11;border-color:#b45309}
 .patram details.vivaranam summary{color:#7f1d1d}
 .patram details.vivaranam p{font-size:16px}
@@ -48,7 +51,7 @@ details.vivaranam p{font-size:15px;margin:6px 0}
 .chakram .center{grid-column:span 2;grid-row:span 2;display:grid;place-items:center;background:#fef3c7;color:#7f1d1d;font-family:'Suranna',serif;font-size:24px}
 .chakram .lagna-box{background:linear-gradient(160deg,#fde68a,#f59e0b)}
 @media(max-width:700px){h1{font-size:42px}.grid{grid-template-columns:1fr}.chakram div{min-height:68px;font-size:12px}}
-@media print{header,form,button,.muh-cards,.scroll-closed{display:none!important}.scroll-open{display:block!important}body{background:#fff}.hero{background:#fff;border:none;box-shadow:none}h1,h2{display:none}.patram h2{display:block}}
+@media print{header,form,button,.muh-cards,.scroll-closed{display:none!important}.scroll-open{display:block!important}body{background:#fff}.hero{background:#fff;border:none;box-shadow:none}h1{display:none}}
 </style>
 </head>
 <body>
@@ -61,7 +64,7 @@ details.vivaranam p{font-size:15px;margin:6px 0}
 
 <form id="muhForm">
 <label>శుభకార్యం ఎంచుకోండి లేదా type చేయండి</label>
-<select id="karyam" onchange="document.getElementById('customKaryam').style.display=this.value==='custom'?'block':'none'">
+<select id="karyam" onchange="karyamChanged()">
 <option value="vivaham">💍 వివాహం</option>
 <option value="nischitartham">💐 వివాహ నిశ్చితార్థం</option>
 <option value="gruham">🏠 గృహప్రవేశం</option>
@@ -70,7 +73,7 @@ details.vivaranam p{font-size:15px;margin:6px 0}
 <option value="vyaparam">🏪 నూతన వ్యాపార ప్రారంభం</option>
 <option value="annaprasana">🍚 అన్నప్రాశన</option>
 <option value="namakaranam">👶 నామకరణం</option>
-<option value="upanayanam">🧵 ఉపనయనం</option>
+<option value="upanayanam">🧵 ఉపనయనం (ఓడుగు)</option>
 <option value="puriti">🤰 పురిటికి వెళ్ళుటకు</option>
 <option value="attavaru">🏡 బిడ్డ పుట్టాక అత్తవారింటికి వచ్చుటకు</option>
 <option value="vahanam">🚗 నూతన వాహన ప్రారంభం</option>
@@ -79,16 +82,23 @@ details.vivaranam p{font-size:15px;margin:6px 0}
 </select>
 <input id="customKaryam" placeholder="కార్యం పేరు type చేయండి, ఉదా: సత్యనారాయణ వ్రతం" style="display:none">
 <div class="grid">
-<div><label>🤵 అబ్బాయి / భర్త పేరు</label><input id="boyName" required>
+<div><label id="boyLabel">🤵 అబ్బాయి / భర్త పేరు</label><input id="boyName" required>
 <label>నక్షత్రం తెలుసా?</label>
 <select id="boyMode" onchange="toggleMode('boy')"><option value="janma">జన్మ నక్షత్రం తెలుసు</option><option value="nama">తెలియదు, పేరు బట్టి నామ నక్షత్రం</option></select>
-<div id="boyJanma"><label>అబ్బాయి నక్షత్రం</label><select id="boyNak"></select>
+<div id="boyJanma"><label>నక్షత్రం</label><select id="boyNak"></select>
 <label>పాదం</label><select id="boyPada"><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
-<div><label>👰 అమ్మాయి / భార్య పేరు</label><input id="girlName" required>
+<div><label id="girlLabel">👰 అమ్మాయి / భార్య పేరు</label><input id="girlName" required>
 <label>నక్షత్రం తెలుసా?</label>
 <select id="girlMode" onchange="toggleMode('girl')"><option value="janma">జన్మ నక్షత్రం తెలుసు</option><option value="nama">తెలియదు, పేరు బట్టి నామ నక్షత్రం</option></select>
-<div id="girlJanma"><label>అమ్మాయి నక్షత్రం</label><select id="girlNak"></select>
+<div id="girlJanma"><label>నక్షత్రం</label><select id="girlNak"></select>
 <label>పాదం</label><select id="girlPada"><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
+</div>
+<div id="childBox" style="display:none">
+<label>🧒 కుమారుడి పేరు (ఓడుగు కొడుకు)</label><input id="childName">
+<label>కుమారుడి నక్షత్రం తెలుసా?</label>
+<select id="childMode" onchange="toggleMode('child')"><option value="janma">జన్మ నక్షత్రం తెలుసు</option><option value="nama">తెలియదు, పేరు బట్టి నామ నక్షత్రం</option></select>
+<div id="childJanma"><label>కుమారుడి నక్షత్రం</label><select id="childNak"></select>
+<label>పాదం</label><select id="childPada"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
 </div>
 <label>ముహూర్తం కావాల్సిన నెల</label><input type="month" id="month" required>
 <label>ప్రదేశం (ఇంగ్లీషులో)</label><input id="place" placeholder="Visakhapatnam" required>
@@ -107,23 +117,39 @@ const masaNames=["చైత్ర","వైశాఖ","జ్యేష్ఠ","�
 const varaNames=["ఆదివారం","సోమవారం","మంగళవారం","బుధవారం","గురువారం","శుక్రవారం","శనివారం"];
 const taraNames=["","జన్మ తార","సంపత్ తార","విపత్ తార","క్షేమ తార","ప్రత్యరి తార","సాధక తార","వధ తార","మిత్ర తార","పరమ మిత్ర తార"];
 const karyamNames={vivaham:"వివాహం",nischitartham:"వివాహ నిశ్చితార్థం",gruham:"గృహప్రవేశం",shanku:"శంకుస్థాపన",bhoomi:"భూమి పూజ",vyaparam:"నూతన వ్యాపార ప్రారంభం",annaprasana:"అన్నప్రాశన",namakaranam:"నామకరణం",upanayanam:"ఉపనయనం",puriti:"పురిటికి వెళ్ళుటకు",attavaru:"బిడ్డ పుట్టాక అత్తవారింటికి వచ్చుటకు",vahanam:"నూతన వాహన ప్రారంభం",panta:"కొత్తగా పంట వేయుటకు"};
+const shlokas={
+vivaham:"మాంగల్యం తంతునానేన మమ జీవన హేతునా ।<br>కంఠే బధ్నామి సుభగే త్వం జీవ శరదాం శతమ్ ॥",
+nischitartham:"శుభం కరోతు కల్యాణం ఆరోగ్యం ధన సంపదా ।<br>శత్రు బుద్ధి వినాశాయ దీప జ్యోతిర్నమోస్తుతే ॥",
+gruham:"వాస్తు పురుషాయ నమస్తుభ్యం భూశయ్యాభిరత ప్రభో ।<br>మద్గృహం ధన ధాన్యాది సమృద్ధం కురు సర్వదా ॥",
+shanku:"వాస్తు పురుషాయ నమస్తుభ్యం భూశయ్యాభిరత ప్రభో ।<br>మద్గృహం ధన ధాన్యాది సమృద్ధం కురు సర్వదా ॥",
+bhoomi:"సముద్ర వసనే దేవి పర్వత స్తన మండలే ।<br>విష్ణు పత్ని నమస్తుభ్యం పాద స్పర్శం క్షమస్వ మే ॥",
+vyaparam:"లక్ష్మీ కరోతు కల్యాణం ఆరోగ్యం ధన సంపదా ।<br>శత్రు బుద్ధి వినాశాయ దీప జ్యోతిర్నమోస్తుతే ॥",
+annaprasana:"అన్నపూర్ణే సదాపూర్ణే శంకర ప్రాణ వల్లభే ।<br>జ్ఞాన వైరాగ్య సిద్ధ్యర్థం భిక్షాం దేహి చ పార్వతి ॥",
+namakaranam:"శుభం కరోతు కల్యాణం ఆరోగ్యం ధన సంపదా ।<br>శత్రు బుద్ధి వినాశాయ దీప జ్యోతిర్నమోస్తుతే ॥",
+upanayanam:"ఓం భూర్భువస్సువః తత్సవితుర్వరేణ్యం ।<br>భర్గో దేవస్య ధీమహి ధియో యో నః ప్రచోదయాత్ ॥",
+puriti:"శుభం కరోతు కల్యాణం ఆరోగ్యం ధన సంపదా ।<br>శత్రు బుద్ధి వినాశాయ దీప జ్యోతిర్నమోస్తుతే ॥",
+attavaru:"శుభం కరోతు కల్యాణం ఆరోగ్యం ధన సంపదా ।<br>శత్రు బుద్ధి వినాశాయ దీప జ్యోతిర్నమోస్తుతే ॥",
+vahanam:"శుభం కరోతు కల్యాణం ఆరోగ్యం ధన సంపదా ।<br>శత్రు బుద్ధి వినాశాయ దీప జ్యోతిర్నమోస్తుతే ॥",
+panta:"సముద్ర వసనే దేవి పర్వత స్తన మండలే ।<br>విష్ణు పత్ని నమస్తుభ్యం పాద స్పర్శం క్షమస్వ మే ॥",
+custom:"శుభం కరోతు కల్యాణం ఆరోగ్యం ధన సంపదా ।<br>శత్రు బుద్ధి వినాశాయ దీప జ్యోతిర్నమోస్తుతే ॥"};
 const defaultNak=[3,4,6,11,12,13,14,16,20,21,25,26];
 const shubhaNak={vivaham:defaultNak,nischitartham:defaultNak,gruham:defaultNak,shanku:defaultNak,bhoomi:defaultNak,vyaparam:[0,3,6,7,11,12,13,14,16,20,21,25,26],annaprasana:[0,3,4,6,7,11,12,13,14,16,20,21,25,26],namakaranam:[0,3,4,6,7,11,12,13,14,16,20,21,25,26],upanayanam:[0,3,4,6,7,11,12,13,14,20,21,25,26],puriti:[0,3,4,6,7,11,12,14,20,21,25,26],attavaru:[0,3,4,6,7,11,12,14,20,21,25,26],vahanam:[0,3,4,6,7,11,12,13,14,16,20,21,25,26],panta:[3,4,6,11,12,14,16,20,21,25,26],custom:defaultNak};
 const lagnaType=[0,1,2,0,1,2,0,1,2,0,1,2];
 const lagnaTypeName=["చర","స్థిర","ద్విస్వభావ"];
 const karyamLagna={vivaham:[1,2],nischitartham:[1,2],gruham:[1],shanku:[1,2],bhoomi:[1,2],vyaparam:[0,2],annaprasana:[0,1,2],namakaranam:[0,1,2],upanayanam:[0,1,2],puriti:[0,2],attavaru:[0,2],vahanam:[0,2],panta:[1,2],custom:[0,1,2]};
-/* nama nakshatra syllables, English prefix -> [nak index, pada] */
-const namaMap=[["chu",0,1],["che",0,2],["cho",0,3],["la",0,4],["li",1,1],["lu",1,2],["le",1,3],["lo",1,4],["ee",2,2],["oo",2,3],["ae",2,4],["a",2,1],["o",3,1],["va",3,2],["vi",3,3],["vu",3,4],["ve",4,1],["vo",4,2],["ka",4,3],["ki",4,4],["ku",5,1],["gha",5,2],["nga",5,3],["chha",5,4],["ke",6,1],["ko",6,2],["ha",6,3],["hi",6,4],["hu",7,1],["he",7,2],["ho",7,3],["da",7,4],["di",8,1],["du",8,2],["de",8,3],["do",8,4],["ma",9,1],["mi",9,2],["mu",9,3],["me",9,4],["mo",10,1],["ta",10,2],["ti",10,3],["tu",10,4],["te",11,1],["to",11,2],["pa",11,3],["pi",11,4],["pu",12,1],["sha",12,2],["na",12,3],["tha",12,4],["pe",13,1],["po",13,2],["ra",13,3],["ri",13,4],["ru",14,1],["re",14,2],["ro",14,3],["thi",15,1],["thu",15,2],["the",15,3],["tho",15,4],["naa",16,1],["ni",16,2],["nu",16,3],["ne",16,4],["no",17,1],["ya",17,2],["yi",17,3],["yu",17,4],["ye",18,1],["yo",18,2],["bha",18,3],["bhi",18,4],["bhu",19,1],["dha",19,2],["pha",19,3],["dhaa",19,4],["bhe",20,1],["bho",20,2],["ja",20,3],["ji",20,4],["khi",21,1],["khu",21,2],["khe",21,3],["kho",21,4],["ga",22,1],["gi",22,2],["gu",22,3],["ge",22,4],["go",23,1],["sa",23,2],["si",23,3],["su",23,4],["se",24,1],["so",24,2],["daa",24,3],["di",24,4],["duu",25,1],["tha",25,2],["jha",25,3],["gna",25,4],["de",26,1],["doo",26,2],["cha",26,3],["chi",26,4]];
-function namaNakshatra(name){
-let n=name.trim().toLowerCase();
-let best=null;
-for(let m of namaMap){if(n.startsWith(m[0])&&(!best||m[0].length>best[0].length))best=m;}
-return best?{nak:best[1],pada:best[2]}:{nak:0,pada:1};
+const nightKaryam=["vivaham","gruham","shanku"];
+const namaMap=[["chu",0,1],["che",0,2],["cho",0,3],["la",0,4],["li",1,1],["lu",1,2],["le",1,3],["lo",1,4],["ee",2,2],["oo",2,3],["ae",2,4],["a",2,1],["o",3,1],["va",3,2],["vi",3,3],["vu",3,4],["ve",4,1],["vo",4,2],["ka",4,3],["ki",4,4],["ku",5,1],["gha",5,2],["nga",5,3],["chha",5,4],["ke",6,1],["ko",6,2],["ha",6,3],["hi",6,4],["hu",7,1],["he",7,2],["ho",7,3],["da",7,4],["di",8,1],["du",8,2],["de",8,3],["do",8,4],["ma",9,1],["mi",9,2],["mu",9,3],["me",9,4],["mo",10,1],["ta",10,2],["ti",10,3],["tu",10,4],["te",11,1],["to",11,2],["pa",11,3],["pi",11,4],["pu",12,1],["sha",12,2],["na",12,3],["tha",12,4],["pe",13,1],["po",13,2],["ra",13,3],["ri",13,4],["ru",14,1],["re",14,2],["ro",14,3],["thi",15,1],["thu",15,2],["the",15,3],["tho",15,4],["naa",16,1],["ni",16,2],["nu",16,3],["ne",16,4],["no",17,1],["ya",17,2],["yi",17,3],["yu",17,4],["ye",18,1],["yo",18,2],["bha",18,3],["bhi",18,4],["bhu",19,1],["dha",19,2],["pha",19,3],["bhe",20,1],["bho",20,2],["ja",20,3],["ji",20,4],["khi",21,1],["khu",21,2],["khe",21,3],["kho",21,4],["ga",22,1],["gi",22,2],["gu",22,3],["ge",22,4],["go",23,1],["sa",23,2],["si",23,3],["su",23,4],["se",24,1],["so",24,2],["daa",24,3],["duu",25,1],["jha",25,3],["gna",25,4],["de",26,1],["doo",26,2],["cha",26,3],["chi",26,4]];
+function namaNakshatra(name){let n=name.trim().toLowerCase();let best=null;for(let m of namaMap){if(n.startsWith(m[0])&&(!best||m[0].length>best[0].length))best=m;}return best?{nak:best[1],pada:best[2]}:{nak:0,pada:1};}
+function toggleMode(who){document.getElementById(who+"Janma").style.display=document.getElementById(who+"Mode").value==="nama"?"none":"block";}
+function karyamChanged(){
+let k=document.getElementById("karyam").value;
+document.getElementById("customKaryam").style.display=k==="custom"?"block":"none";
+document.getElementById("childBox").style.display=k==="upanayanam"?"block":"none";
+document.getElementById("childName").required=k==="upanayanam";
+document.getElementById("boyLabel").textContent=k==="upanayanam"?"🤵 భర్త పేరు":"🤵 అబ్బాయి / భర్త పేరు";
+document.getElementById("girlLabel").textContent=k==="upanayanam"?"👰 భార్య పేరు":"👰 అమ్మాయి / భార్య పేరు";
 }
-function toggleMode(who){
-document.getElementById(who+"Janma").style.display=document.getElementById(who+"Mode").value==="nama"?"none":"block";
-}
-["boyNak","girlNak"].forEach(id=>{document.getElementById(id).innerHTML=nakNames.map((n,i)=>`<option value="${i}">${n}</option>`).join("");});
+["boyNak","girlNak","childNak"].forEach(id=>{document.getElementById(id).innerHTML=nakNames.map((n,i)=>`<option value="${i}">${n}</option>`).join("");});
 const contactHTML=`<div class="contact">🪔 మరిన్ని వివరాల కోసం సంప్రదించండి<br>Contact for More Details | अधिक जानकारी के लिए संपर्क करें<br>లలితా పీఠం / Lalitha Peetam<br><a href="tel:9640153693">📞 9640153693</a><br><a class="wa-btn" href="https://wa.me/919640153693?text=Namaskaram%2C%20naaku%20shubha%20muhurtham%20gurinchi%20telusukovalani%20undi" target="_blank">💬 WhatsApp Chat</a></div>`;
 function rad(d){return d*Math.PI/180;}
 function norm(d){return ((d%360)+360)%360;}
@@ -140,13 +166,10 @@ function samvatsara(date){const list=["ప్రభవ","విభవ","శు�
 let found=[],userInfo={},placeLat=0,placeLon=0;
 function personInfo(who){
 let name=document.getElementById(who+"Name").value;
-if(document.getElementById(who+"Mode").value==="nama"){
-let nn=namaNakshatra(name);
-return{name,nak:nn.nak,pada:nn.pada,mode:"నామ నక్షత్రం"};
-}
+if(document.getElementById(who+"Mode").value==="nama"){let nn=namaNakshatra(name);return{name,nak:nn.nak,pada:nn.pada,mode:"నామ నక్షత్రం"};}
 return{name,nak:+document.getElementById(who+"Nak").value,pada:+document.getElementById(who+"Pada").value,mode:"జన్మ నక్షత్రం"};
 }
-function scoreAt(date,karyam,boy,girl){
+function scoreAt(date,karyam,persons){
 let pl=planetLons(date);
 let tithi=Math.floor(norm(pl.Moon-pl.Sun)/12)+1;
 if(tithi===8||tithi===23||tithi===30)return null;
@@ -155,30 +178,29 @@ if(!shubhaNak[karyam].includes(nak))return null;
 let lagna=Math.floor(lagnaLon(date,placeLat,placeLon)/30)%12;
 if(!karyamLagna[karyam].includes(lagnaType[lagna]))return null;
 let moonSign=Math.floor(pl.Moon/30)%12;
-let bt=tara(boy.nak,nak),gt=tara(girl.nak,nak);
-let bc=chandra(janmaRashi(boy.nak,boy.pada),moonSign),gc=chandra(janmaRashi(girl.nak,girl.pada),moonSign);
+let checks=persons.map(p=>({person:p,tara:tara(p.nak,nak),chandra:chandra(janmaRashi(p.nak,p.pada),moonSign)}));
 let papa=["Sun","Mars","Saturn","Rahu","Ketu"].map(p=>Math.floor(pl[p]/30)%12);
 let saptama=!papa.includes((lagna+6)%12),ashtama=!papa.includes((lagna+7)%12);
 let panchakaGood=![0,3,5,7].includes((tithi+(date.getDay()+1)+(nak+1)+(lagna+1))%9);
 let moodhamGood=Math.abs(norm(pl.Venus-pl.Sun+180)-180)>=11&&Math.abs(norm(pl.Jupiter-pl.Sun+180)-180)>=10;
-let score=(bt.good?20:0)+(gt.good?20:0)+(bc.good?15:0)+(gc.good?15:0)+(saptama?10:0)+(ashtama?10:0)+(panchakaGood?10:0)+(moodhamGood?5:0);
-return{date,tithi,nak,moonSign,lagna,bt,gt,bc,gc,saptama,ashtama,panchakaGood,moodhamGood,score,pl,sunSign:Math.floor(pl.Sun/30)%12};
+let score=checks.reduce((s,c)=>s+(c.tara.good?20:0)+(c.chandra.good?15:0),0)+(saptama?10:0)+(ashtama?10:0)+(panchakaGood?10:0)+(moodhamGood?5:0);
+let hour=date.getHours();
+if(nightKaryam.includes(karyam)&&(hour>=18||hour<4))score+=40;
+return{date,tithi,nak,moonSign,lagna,checks,saptama,ashtama,panchakaGood,moodhamGood,score,pl,sunSign:Math.floor(pl.Sun/30)%12};
 }
-function bestInRange(start,end,hourFrom,hourTo,karyam,boy,girl){
+function bestInRange(start,end,hourFrom,hourTo,karyam,persons){
 let best=null;
 for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
 for(let mins=hourFrom*60;mins<=hourTo*60;mins+=10){
 let date=new Date(d.getFullYear(),d.getMonth(),d.getDate(),Math.floor(mins/60),mins%60);
-let item=scoreAt(date,karyam,boy,girl);
+let item=scoreAt(date,karyam,persons);
 if(item&&(!best||item.score>best.score))best=item;
 }}
 return best;
 }
 function vivaranamHTML(f){
 return `<details class="vivaranam"><summary>📜 ముహూర్తం వివరణ, click చేయండి</summary>
-<p>${f.bt.good?"✅":"⚠️"} అబ్బాయికి తారాబలం: ${f.bt.name}</p>
-<p>${f.gt.good?"✅":"⚠️"} అమ్మాయికి తారాబలం: ${f.gt.name}</p>
-<p>${f.bc.good&&f.gc.good?"✅":"⚠️"} చంద్రబలం: అబ్బాయి ${f.bc.house}వ, అమ్మాయి ${f.gc.house}వ స్థానం</p>
+${f.checks.map(c=>`<p>${c.tara.good?"✅":"⚠️"} ${c.person.name} తారాబలం: ${c.tara.name}</p><p>${c.chandra.good?"✅":"⚠️"} ${c.person.name} చంద్రబలం: ${c.chandra.house}వ స్థానం</p>`).join("")}
 <p>${f.saptama?"✅":"⚠️"} సప్తమ శుద్ధి | ${f.ashtama?"✅":"⚠️"} అష్టమ శుద్ధి</p>
 <p>${f.panchakaGood?"✅ పంచకరహితం":"⚠️ పంచకం ఉంది"}</p>
 <p>${f.moodhamGood?"✅ మూఢం లేదు":"⚠️ మూఢం ఉంది"}</p>
@@ -196,18 +218,19 @@ if(!geo.length)throw"place";
 placeLat=parseFloat(geo[0].lat);placeLon=parseFloat(geo[0].lon);
 let karyam=document.getElementById("karyam").value;
 let karyamName=karyam==="custom"?document.getElementById("customKaryam").value:karyamNames[karyam];
-let boy=personInfo("boy"),girl=personInfo("girl");
-userInfo={karyam,karyamName,boy,girl};
+let persons=[personInfo("boy"),personInfo("girl")];
+if(karyam==="upanayanam")persons.push(personInfo("child"));
+userInfo={karyam,karyamName,persons};
 let [yy,mm]=document.getElementById("month").value.split("-").map(Number);
 let days=new Date(yy,mm,0).getDate();
 let bestPerDay={};
 for(let d=1;d<=days;d++){
-let item=bestInRange(new Date(yy,mm-1,d),new Date(yy,mm-1,d),4,22,karyam,boy,girl);
+let item=bestInRange(new Date(yy,mm-1,d),new Date(yy,mm-1,d),0,23,karyam,persons);
 if(item)bestPerDay[d]=item;
 }
 found=Object.values(bestPerDay).sort((a,b)=>b.score-a.score).slice(0,4).sort((a,b)=>a.date-b.date);
 if(!found.length){result.innerHTML="<p>ఈ నెలలో ముహూర్తం దొరకలేదు.</p>"+contactHTML;return;}
-result.innerHTML=`<p>🤵 ${boy.name}: ${boy.mode} ${nakNames[boy.nak]} ${boy.pada}వ పాదం<br>👰 ${girl.name}: ${girl.mode} ${nakNames[girl.nak]} ${girl.pada}వ పాదం</p><h3>🪔 మంచి ముహూర్తాలు</h3><div class='muh-cards'>`+
+result.innerHTML=persons.map(p=>`<p>${p.name}: ${p.mode} ${nakNames[p.nak]} ${p.pada}వ పాదం</p>`).join("")+"<h3>🪔 మంచి ముహూర్తాలు</h3><div class='muh-cards'>"+
 found.map((f,i)=>`<div class="muh-card">
 <div class="date">${f.date.getDate()}-${String(f.date.getMonth()+1).padStart(2,"0")}-${f.date.getFullYear()}</div>
 <p>${varaNames[f.date.getDay()]} | ${f.date.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})}</p>
@@ -219,7 +242,7 @@ result.scrollIntoView({behavior:"smooth"});
 }catch(err){result.innerHTML="<p>ప్రదేశం దొరకలేదు, ఊరి పేరు ఇంగ్లీషులో ప్రయత్నించండి.</p>";}
 });
 function chakramHTML(f){
-const order=[11,0,1,2,10,"center",3,9,"center2",4,8,7,6,5];
+const order=[11,0,1,2,10,"center",3,9,4,8,7,6,5];
 const planetNames={Sun:"రవి",Moon:"చంద్ర",Mars:"కుజ",Mercury:"బుధ",Jupiter:"గురు",Venus:"శుక్ర",Saturn:"శని",Rahu:"రాహు",Ketu:"కేతు"};
 let boxes={};
 for(let s=0;s<12;s++)boxes[s]=[];
@@ -228,48 +251,55 @@ for(let p in planetNames){boxes[Math.floor(f.pl[p]/30)%12].push(planetNames[p]);
 let html="<div class='chakram'>";
 for(let cell of order){
 if(cell==="center"){html+="<div class='center'>ముహూర్త<br>లగ్న చక్రం</div>";}
-else if(cell==="center2"){continue;}
 else{html+=`<div class="${cell===f.lagna?"lagna-box":""}">${rasiNames[cell]}<br>${boxes[cell].join(", ")}</div>`;}
 }
 return html+"</div>";
 }
 function fmtDate(d){return d.getDate()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear()+" "+varaNames[d.getDay()]+" "+d.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"});}
 function selectMuhurtham(i){
-let f=found[i],{karyam,karyamName,boy,girl}=userInfo;
+let f=found[i],{karyam,karyamName,persons}=userInfo;
+let boy=persons[0],girl=persons[1],child=persons[2];
 let paksha=f.tithi<=15?"శుక్ల":"బహుళ";
 let extra="";
-if(karyam==="vivaham"){
+if(karyam==="vivaham"||karyam==="upanayanam"){
 let rataDay=new Date(f.date);rataDay.setDate(rataDay.getDate()-3);
-let rata=bestInRange(rataDay,rataDay,6,12,karyam,boy,girl);
+let rata=bestInRange(rataDay,rataDay,6,12,karyam,persons);
 let godStart=new Date(f.date);godStart.setDate(godStart.getDate()-90);
 let godEnd=new Date(f.date);godEnd.setDate(godEnd.getDate()-30);
-let godhuma=bestInRange(godStart,godEnd,6,12,karyam,boy,girl);
-extra=`<details class="vivaranam"><summary>🌾 పెళ్ళికి ముందు ముహూర్తాలు, click చేయండి</summary>
-<p>🪔 <b>రాట వేసుకొనుటకు, పెళ్ళికొడుకుని, పెళ్ళికూతురుని చేసుకొనుటకు:</b><br>${rata?fmtDate(rata.date):fmtDate(rataDay)}<br>వివాహానికి మూడు రోజులు ముందర, ఉదయం శుభ ఘడియలలో.</p>
-<p>🌾 <b>గోధుమరాయికి, వివాహ పనులు ప్రారంభించడానికి:</b><br>${godhuma?fmtDate(godhuma.date):"దొరకలేదు"}<br>పెళ్ళికి నెల, రెండు నెలలు, మూడు నెలల లోపు, ఉదయం 6 నుండి 12 గంటల లోపు, తారాబలం, చంద్రబలం, సప్తమ శుద్ధి, అష్టమ శుద్ధి చూసి ఇచ్చినది.</p></details>`;
+let godhuma=bestInRange(godStart,godEnd,6,12,karyam,persons);
+let rataText=karyam==="vivaham"?"రాట వేసుకొనుటకు, పెళ్ళికొడుకుని, పెళ్ళికూతురుని చేసుకొనుటకు":"ఓడుగు కొడుకుని పెళ్ళికొడుకుని చేయడానికి, ఉపనయనం రాట వేయడానికి";
+let godText=karyam==="vivaham"?"గోధుమరాయికి, వివాహ పనులు ప్రారంభించడానికి":"గోధుమరాయి వేయడానికి";
+extra=`<details class="vivaranam"><summary>🌾 ముందు ముహూర్తాలు, click చేయండి</summary>
+<p>🪔 <b>${rataText}:</b><br>${rata?fmtDate(rata.date):fmtDate(rataDay)}<br>ముహూర్తానికి మూడు రోజులు ముందర, ఉదయం శుభ ఘడియలలో.</p>
+<p>🌾 <b>${godText}:</b><br>${godhuma?fmtDate(godhuma.date):"దొరకలేదు"}<br>ఒక నెల, రెండు నెలలు, మూడు నెలల లోపు, ఉదయం 6 నుండి 12 గంటల లోపు, తారాబలం, చంద్రబలం, సప్తమ శుద్ధి, అష్టమ శుద్ధి చూసి ఇచ్చినది.</p></details>`;
 }
+let namesHTML=karyam==="upanayanam"
+?`<p>భర్త <b>${boy.name}</b> గారి, భార్య <b>${girl.name}</b> గారి కుమారుడు చిరంజీవి <b>${child.name}</b> గారికి</p>`
+:`<p>చిరంజీవి <b>${boy.name}</b> గారికి, చిరంజీవి లక్ష్మీ సౌభాగ్యవతి <b>${girl.name}</b> గారికి</p>`;
 document.getElementById("patram").innerHTML=`
 <div class="scroll-wrap">
 <div class="scroll-closed" id="scrollClosed">
 <div style="font-size:54px">📜👑</div>
 <h2>శుభ ముహూర్త పత్రం</h2>
-<p>చిరంజీవి ${boy.name}<br>చిరంజీవి లక్ష్మీ సౌభాగ్యవతి ${girl.name}</p>
+<p>${persons.map(p=>p.name).join("<br>")}</p>
 <button onclick="document.getElementById('scrollClosed').style.display='none';document.getElementById('scrollOpen').classList.add('show');">📜 పత్రం తెరవండి</button>
 </div>
 <div class="scroll-open" id="scrollOpen">
 <div class="roller"></div>
 <div class="patram">
-<div style="font-size:44px">🕉️</div>
+<p class="srirastu">శ్రీరస్తు &nbsp; శుభమస్తు &nbsp; అవిఘ్నమస్తు</p>
+<img class="vinayaka" src="vinayaka.jpg" alt="వినాయకుడు"><p class="shlokam">${shlokas[karyam]||shlokas.custom}</p>
 <h2>శుభ ముహూర్త పత్రం</h2>
 <p><b>స్వస్తిశ్రీ చాంద్రమాన శ్రీ ${samvatsara(f.date)} నామ సంవత్సర ${masaNames[f.sunSign]} ${paksha} ${tithiNames[(f.tithi-1)%15]} ${nakNames[f.nak]} నక్షత్ర యుక్త ${rasiNames[f.lagna]} లగ్నమందు</b></p>
 <p>అనగా తేదీ <b>${fmtDate(f.date)}</b> గంటలకు</p>
-<p>చిరంజీవి <b>${boy.name}</b> గారికి, చిరంజీవి లక్ష్మీ సౌభాగ్యవతి <b>${girl.name}</b> గారికి</p>
+${namesHTML}
 <p><b>${karyamName}</b> శుభకార్యమునకు ఈ ముహూర్తము నిర్ణయించడమైనది.</p>
-<p>🤵 అబ్బాయి ${boy.mode}: ${nakNames[boy.nak]} ${boy.pada}వ పాదం<br>👰 అమ్మాయి ${girl.mode}: ${nakNames[girl.nak]} ${girl.pada}వ పాదం</p>
+<p>${persons.map(p=>`${p.name} ${p.mode}: ${nakNames[p.nak]} ${p.pada}వ పాదం`).join("<br>")}</p>
 <h3 style="color:#7f1d1d">ముహూర్త లగ్న చక్రం</h3>
 ${chakramHTML(f)}
 ${vivaranamHTML(f)}
 ${extra}
+<p class="mangalam">శుభమస్తు<br>మంగళ మహత్<br>శ్రీ శ్రీ శ్రీ శ్రీ శ్రీ</p>
 ${contactHTML}
 </div>
 <div class="roller"></div>
