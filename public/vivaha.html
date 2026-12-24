@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>వివాహ పొంతన | అంతర్యామి</title>
+<link href="https://fonts.googleapis.com/css2?family=Suranna&family=Mandali&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{background:#0b0618;color:#fde68a;font-family:'Mandali',sans-serif;text-align:center;margin:0;padding:15px}
+header{max-width:1100px;margin:auto;color:#fbbf24;font-family:'Suranna',serif;font-size:36px;text-align:left}
+.langbar{max-width:1100px;margin:10px auto;text-align:right}
+.langbar select{width:auto;padding:10px 18px;border-radius:24px;background:#7f1d1d;color:#fff;border:2px solid #fbbf24;font-size:17px;font-weight:bold}
+.hero{max-width:900px;margin:10px auto 50px;padding:35px 22px;background:linear-gradient(160deg,#2a0a2e,#1e1033);border:3px solid #be185d;border-radius:28px;box-shadow:0 18px 40px #00000099}
+.icon{font-size:52px}
+h1{color:#fbbf24;font-size:54px;line-height:1.35;margin:5px 0;font-family:'Suranna',serif;font-weight:normal;text-shadow:0 0 18px #f59e0b}
+h2{color:#f9a8d4;font-family:'Suranna',serif;font-weight:normal;font-size:30px}
+h3{color:#fbbf24;font-family:'Suranna',serif;font-weight:normal;font-size:27px}
+p{font-weight:bold;font-size:17px;line-height:1.9;color:#fef3c7}
+label{display:block;text-align:left;color:#fcd34d;font-weight:bold;margin-top:14px;font-size:17px}
+input{width:100%;padding:14px;margin:8px 0;border:2px solid #be185d;border-radius:14px;background:#241243;color:#fff7ed;font-size:16px;font-family:'Mandali',sans-serif;font-weight:bold}
+button{background:linear-gradient(135deg,#be185d,#e11d48,#f59e0b);color:#fff;font-family:'Mandali',sans-serif;padding:15px 30px;border:none;border-radius:14px;font-size:18px;font-weight:bold;cursor:pointer}
+.contact{margin:18px auto;padding:18px;background:linear-gradient(135deg,#7f1d1d,#b91c1c,#ea580c);border:3px solid #fbbf24;border-radius:20px;color:#fff;font-size:20px;font-weight:bold;line-height:1.7;box-shadow:0 0 25px #f59e0b}
+.contact a{color:#fff;text-decoration:none;font-size:28px}
+.wa-btn{display:inline-block;margin-top:10px;padding:13px 26px;background:#25D366;color:#fff!important;border-radius:30px;font-size:20px!important;font-weight:bold;text-decoration:none;box-shadow:0 0 16px #25D366}
+.match-grid{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;gap:6px}
+.person-card{padding:24px 20px;border-radius:24px;background:#160b2b;text-align:left}
+.boy-card{border:3px solid #22c55e}.girl-card{border:3px solid #e11d48}
+.ring{font-size:46px}
+.score-card{margin:20px 0;padding:28px 18px;background:linear-gradient(160deg,#3b0764,#1e1033);border:3px solid #fbbf24;border-radius:24px;box-shadow:0 0 28px #7c3aed}
+.score-num{font-size:76px;line-height:1;color:#fbbf24;font-weight:bold;text-shadow:0 0 22px #f59e0b}
+.score-num span{color:#fff;font-size:52px}
+.progress{height:16px;background:#241243;border:2px solid #fbbf24;border-radius:20px;overflow:hidden;margin:18px auto;max-width:520px}
+.progress-fill{height:100%;background:linear-gradient(90deg,#f59e0b,#fbbf24,#fde68a);border-radius:20px}
+.match-charts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.person-chart{border-radius:20px;background:#160b2b;overflow:hidden;padding-bottom:14px}
+.boy-chart{border:3px solid #22c55e;box-shadow:0 0 18px #22c55e66}
+.girl-chart{border:3px solid #ec4899;box-shadow:0 0 18px #ec489966}
+.person-head{padding:13px 8px;color:#fff;font-size:21px;font-weight:bold}
+.boy-head{background:linear-gradient(135deg,#15803d,#22c55e)}
+.girl-head{background:linear-gradient(135deg,#be185d,#ec4899)}
+.chart{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:12px}
+.cell{border:2px solid #b45309;min-height:56px;padding:4px;font-size:11px;background:#1c0f38;border-radius:6px;font-weight:bold;color:#fef3c7}
+.cell b{color:#fbbf24;display:block}
+.center{grid-column:2/4;grid-row:2/4;display:flex;align-items:center;justify-content:center;color:#fbbf24;background:#3b0764;font-size:16px;font-weight:bold}
+.detail-box{margin:10px 12px;padding:10px;border:2px solid #7c3aed;border-radius:14px;background:#1c0f38;text-align:left}
+.detail-box p{margin:5px 0;font-size:15px}
+.koota-box{margin:20px 0;padding:20px 16px;background:linear-gradient(160deg,#241243,#160b2b);border:3px solid #7c3aed;border-radius:24px;text-align:left}
+.koota-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 4px;border-bottom:1px solid #7c3aed66}
+.koota-row:last-child{border-bottom:none}
+.koota-name{font-size:18px;font-weight:bold;color:#fef3c7}
+.koota-sub{font-size:14px;color:#fcd34d;font-weight:bold}
+.pill{min-width:82px;text-align:center;padding:7px 12px;border-radius:12px;font-weight:bold;font-size:17px}
+.pill-green{background:#14532d;color:#86efac;border:2px solid #22c55e}
+.pill-red{background:#450a0a;color:#fca5a5;border:2px solid #ef4444}
+.pill-yellow{background:#451a03;color:#fcd34d;border:2px solid #f59e0b}
+.left{text-align:left;margin-top:20px}
+@media(max-width:700px){h1{font-size:42px}.match-grid{grid-template-columns:1fr}.cell{min-height:46px;font-size:10px}.score-num{font-size:62px}.person-head{font-size:17px}}
+@media print{header,form,button,.langbar{display:none!important}body{background:#fff;color:#000}p,.cell{color:#000;background:#fff}.contact{color:#000;background:#fff;box-shadow:none}.contact a{color:#000}}
+</style>
+</head>
+<body>
+<header>అంతర్యామి</header>
+<div class="langbar">
+<select id="langSelect" onchange="setLang(this.value)">
+<option value="te">తెలుగు</option>
+<option value="en">English</option>
+<option value="hi">हिन्दी</option>
+<option value="ta">தமிழ்</option>
+<option value="kn">ಕನ್ನಡ</option>
+<option value="ml">മലയാളം</option>
+<option value="bn">বাংলা</option>
+<option value="mr">मराठी</option>
+</select>
+</div>
+
+<section class="hero">
+<div class="icon">💍</div>
+<h1>వివాహ పొంతన</h1>
+<h2>గుణ మిలాన ఫలితం</h2>
+
+<div class="contact">🪔 మరిన్ని వివరాల కోసం సంప్రదించండి<br>Contact for More Details | अधिक जानकारी के लिए संपर्क करें<br>లలితా పీఠం / Lalitha Peetam<br><a href="tel:9640153693">📞 9640153693</a><br><a class="wa-btn" href="https://wa.me/919640153693?text=Namaskaram%2C%20naaku%20vivaha%20ponthana%20gurinchi%20telusukovalani%20undi" target="_blank">💬 WhatsApp Chat</a></div>
+
+<form id="matchForm"><div class="match-grid">
+<div class="person-card boy-card"><h3>🤵 వరుడు</h3>
+<label>పేరు</label><input id="boyName" required>
+<label>పుట్టిన తేదీ</label><input type="date" id="boyDob" required>
+<label>పుట్టిన సమయం</label><input type="time" id="boyTime" required>
+<label>పుట్టిన ప్రదేశం</label><input id="boyPlace" required></div>
+<div class="ring">💍</div>
+<div class="person-card girl-card"><h3>👰 వధువు</h3>
+<label>పేరు</label><input id="girlName" required>
+<label>పుట్టిన తేదీ</label><input type="date" id="girlDob" required>
+<label>పుట్టిన సమయం</label><input type="time" id="girlTime" required>
+<label>పుట్టిన ప్రదేశం</label><input id="girlPlace" required></div>
+</div><br><button type="submit">పొంతన చూపించు 💍</button></form>
+
+<div id="matchResult"></div>
+<br><button onclick="location.href='index.html'">హోమ్ పేజీ</button>
+</section>
+
+<script>
+const signs=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
+const order=["Pisces","Aries","Taurus","Gemini","Aquarius","Cancer","Capricorn","Leo","Sagittarius","Scorpio","Libra","Virgo"];
+const pos={Pisces:[1,1],Aries:[1,2],Taurus:[1,3],Gemini:[1,4],Aquarius:[2,1],Cancer:[2,4],Capricorn:[3,1],Leo:[3,4],Sagittarius:[4,1],Scorpio:[4,2],Libra:[4,3],Virgo:[4,4]};
+const lordOf={Aries:"Mars",Taurus:"Venus",Gemini:"Mercury",Cancer:"Moon",Leo:"Sun",Virgo:"Mercury",Libra:"Venus",Scorpio:"Mars",Sagittarius:"Jupiter",Capricorn:"Saturn",Aquarius:"Saturn",Pisces:"Jupiter"};
+const exalt={Sun:"Aries",Moon:"Taurus",Mars:"Capricorn",Mercury:"Virgo",Jupiter:"Cancer",Venus:"Pisces",Saturn:"Libra",Rahu:"Taurus",Ketu:"Scorpio"};
+const debil={Sun:"Libra",Moon:"Scorpio",Mars:"Cancer",Mercury:"Pisces",Jupiter:"Capricorn",Venus:"Virgo",Saturn:"Aries",Rahu:"Scorpio",Ketu:"Taurus"};
+const own={Sun:["Leo"],Moon:["Cancer"],Mars:["Aries","Scorpio"],Mercury:["Gemini","Virgo"],Jupiter:["Sagittarius","Pisces"],Venus:["Taurus","Libra"],Saturn:["Capricorn","Aquarius"],Rahu:[],Ketu:[]};
+const friends={Sun:["Moon","Mars","Jupiter"],Moon:["Sun","Mercury"],Mars:["Sun","Moon","Jupiter"],Mercury:["Sun","Venus"],Jupiter:["Sun","Moon","Mars"],Venus:["Mercury","Saturn"],Saturn:["Mercury","Venus"],Rahu:["Venus","Saturn"],Ketu:["Mars","Venus"]};
+const enemies={Sun:["Venus","Saturn"],Moon:[],Mars:["Mercury"],Mercury:["Moon"],Jupiter:["Mercury","Venus"],Venus:["Sun","Moon"],Saturn:["Sun","Moon","Mars"],Rahu:["Sun","Moon","Mars"],Ketu:["Sun","Moon"]};
+const grahaNames={Sun:"సూర్యుడు",Moon:"చంద్రుడు",Mars:"కుజుడు",Mercury:"బుధుడు",Jupiter:"గురువు",Venus:"శుక్రుడు",Saturn:"శని",Rahu:"రాహువు",Ketu:"కేతువు"};
+const rasiNames={Aries:"మేషం",Taurus:"వృషభం",Gemini:"మిథునం",Cancer:"కర్కాటకం",Leo:"సింహం",Virgo:"కన్య",Libra:"తుల",Scorpio:"వృశ్చికం",Sagittarius:"ధనుస్సు",Capricorn:"మకరం",Aquarius:"కుంభం",Pisces:"మీనం"};
+const nakNames={Ashwini:"అశ్విని",Bharani:"భరణి",Krittika:"కృత్తిక",Rohini:"రోహిణి",Mrigashira:"మృగశిర",Ardra:"ఆరుద్ర",Punarvasu:"పునర్వసు",Pushya:"పుష్యమి",Ashlesha:"ఆశ్లేష",Magha:"మఖ","Purva Phalguni":"పుబ్బ","Uttara Phalguni":"ఉత్తర",Hasta:"హస్త",Chitra:"చిత్త",Swati:"స్వాతి",Vishakha:"విశాఖ",Anuradha:"అనూరాధ",Jyeshtha:"జ్యేష్ఠ",Mula:"మూల","Purva Ashadha":"పూర్వాషాఢ","Uttara Ashadha":"ఉత్తరాషాఢ",Shravana:"శ్రవణం",Dhanishta:"ధనిష్ఠ",Shatabhisha:"శతభిషం","Purva Bhadrapada":"పూర్వాభాద్ర","Uttara Bhadrapada":"ఉత్తరాభాద్ర",Revati:"రేవతి"};
+function G(n){return grahaNames[n];}
+function R(s){return rasiNames[s];}
+function N(n){return nakNames[n]||n;}
+const contactHTML=`<div class="contact">🪔 మరిన్ని వివరాల కోసం సంప్రదించండి<br>Contact for More Details | अधिक जानकारी के लिए संपर्क करें<br>లలితా పీఠం / Lalitha Peetam<br><a href="tel:9640153693">📞 9640153693</a><br><a class="wa-btn" href="https://wa.me/919640153693?text=Namaskaram%2C%20naaku%20vivaha%20ponthana%20gurinchi%20telusukovalani%20undi" target="_blank">💬 WhatsApp Chat</a></div>`;
+
+function dignity(p){
+  if(exalt[p.name]===p.sign)return{t:"ఉచ్ఛ స్థితి ⭐",s:3};
+  if(debil[p.name]===p.sign)return{t:"నీచ స్థితి ⚠️",s:-3};
+  if(own[p.name].includes(p.sign))return{t:"స్వక్షేత్రం ✅",s:2};
+  let lord=lordOf[p.sign];
+  if(friends[p.name].includes(lord))return{t:"మిత్ర క్షేత్రం 🌿",s:1};
+  if(enemies[p.name].includes(lord))return{t:"శత్రు క్షేత్రం 🔸",s:-1};
+  return{t:"సమ క్షేత్రం",s:0};
+}
+function chartHTML(d){
+  let cells={};order.forEach(s=>cells[s]=[]);
+  d.planets.forEach(p=>cells[p.sign].push(G(p.name)));
+  cells[d.lagna.sign].unshift("లగ్నం");
+  let c='<div class="chart"><div class="cell center">🪔 రాశి చక్రం</div>';
+  order.forEach(s=>{c+=`<div class="cell" style="grid-row:${pos[s][0]};grid-column:${pos[s][1]}"><b>${R(s)}</b>${cells[s].join("<br>")}</div>`;});
+  return c+"</div>";
+}
+async function getKundli(dob,time,place){
+  let geo=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(place)).then(r=>r.json());
+  if(!geo.length)throw"place";
+  return await fetch(`https://navagraha.app/api/v1/kundli?dob=${dob}&tob=${time}&lat=${geo[0].lat}&lon=${geo[0].lon}&tz=Asia/Kolkata`).then(r=>r.json());
+}
+function kujaInfo(d){
+  let P={};d.planets.forEach(p=>P[p.name]=p);
+  let fromLagna=P.Mars.house;
+  let fromRashi=((signs.indexOf(P.Mars.sign)-signs.indexOf(d.moon.sign)+12)%12)+1;
+  let doshaHouses=[1,2,4,7,8,12];
+  return {P,fromLagna,fromRashi,lagnaDosha:doshaHouses.includes(fromLagna),rashiDosha:doshaHouses.includes(fromRashi)};
+}
+function bhavaInfo(d,h){
+  let P={};d.planets.forEach(p=>P[p.name]=p);
+  let lagnaIndex=signs.indexOf(d.lagna.sign);
+  let sign=signs[(lagnaIndex+h-1)%12];
+  let lord=lordOf[sign],lordP=P[lord];
+  let inBhava=d.planets.filter(p=>p.house===h);
+  let score=dignity(lordP).s;
+  if([1,4,5,7,9,10,11].includes(lordP.house))score+=1;
+  if([6,8,12].includes(lordP.house))score-=1;
+  inBhava.forEach(p=>score+=dignity(p).s>0?1:dignity(p).s<0?-1:0);
+  return {sign,lord,lordP,inBhava,score,balam:score>=2?"✅ బలంగా ఉంది":score<=-2?"⚠️ బలహీనంగా ఉంది":"🌿 మధ్యస్థంగా ఉంది"};
+}
+const bhavaNames={2:"2వ భావం, కుటుంబం, ధనం, వాక్కు",5:"5వ భావం, సంతానం, ప్రేమ, పూర్వపుణ్యం",6:"6వ భావం, గొడవలు, అప్పులు, రోగం",7:"7వ భావం, దాంపత్యం, భాగస్వామి",11:"11వ భావం, లాభం, ఆదాయం, కోరికలు"};
+function bhavaHTML(d){
+  return [7,5,2,11,6].map(h=>{
+    let b=bhavaInfo(d,h);
+    return `<p><b>${bhavaNames[h]}:</b> ${R(b.sign)} ${b.balam}<br>
+    భావాధిపతి ${G(b.lord)} ${b.lordP.house}వ భావంలో, ${R(b.lordP.sign)}లో, ${dignity(b.lordP).t}.<br>
+    ఈ భావంలో గ్రహాలు: ${b.inBhava.length?b.inBhava.map(p=>G(p.name)).join(", "):"గ్రహం లేదు"}.</p>`;
+  }).join("");
+}
+function personDetailHTML(d){
+  let k=kujaInfo(d);
+  return `<p>${k.lagnaDosha?"❌":"✅"} <b>లగ్నం నుంచి కుజ దోషం:</b> కుజుడు లగ్నం నుంచి ${k.fromLagna}వ భావంలో, ${k.lagnaDosha?"దోషం ఉంది":"దోషం లేదు"}.</p>
+  <p>${k.rashiDosha?"❌":"✅"} <b>రాశి నుంచి కుజ దోషం:</b> కుజుడు చంద్రుడి నుంచి ${k.fromRashi}వ భావంలో, ${k.rashiDosha?"దోషం ఉంది":"దోషం లేదు"}.</p>
+  ${bhavaHTML(d)}`;
+}
+function summaryHTML(d){
+  return `<div class="detail-box">
+  <p>⭐ నక్షత్రం : <b>${N(d.moon.nakshatra)}</b> ${d.moon.pada}వ పాదం</p>
+  <p>🌙 రాశి : <b>${R(d.moon.sign)}</b></p>
+  <p>☀️ లగ్నం : <b>${R(d.lagna.sign)} లగ్నం</b></p>
+  </div>`;
+}
+
+document.getElementById("matchForm").addEventListener("submit",async function(e){
+  e.preventDefault();
+  const result=document.getElementById("matchResult");
+  result.innerHTML="<p>💍 పొంతన లెక్కిస్తున్నాను...</p>";
+  try{
+    let boy=await getKundli(document.getElementById("boyDob").value,document.getElementById("boyTime").value,document.getElementById("boyPlace").value);
+    let girl=await getKundli(document.getElementById("girlDob").value,document.getElementById("girlTime").value,document.getElementById("girlPlace").value);
+    let m=await fetch("https://navagraha.app/api/v1/match?boy_nakshatra="+encodeURIComponent(boy.moon.nakshatra)+"&girl_nakshatra="+encodeURIComponent(girl.moon.nakshatra)+"&boy_rashi="+encodeURIComponent(boy.moon.sign)+"&girl_rashi="+encodeURIComponent(girl.moon.sign)+"&boy_pada="+boy.moon.pada+"&girl_pada="+girl.moon.pada).then(r=>r.json());
+    let score=m.total??m.total_score??m.score??m.guna_score??0;
+    const kootaNames={Varna:"వర్ణ కూటం",Vashya:"వశ్య కూటం",Tara:"తారా కూటం",Yoni:"యోని కూటం","Graha Maitri":"గ్రహ మైత్రి కూటం",Gana:"గణ కూటం",Bhakoot:"భకూటం",Nadi:"నాడీ కూటం"};
+    const valueNames={Vaishya:"వైశ్యం",Brahmin:"బ్రాహ్మణం",Kshatriya:"క్షత్రియం",Shudra:"శూద్రం",Human:"మానవం",Quadruped:"చతుష్పాదం",Water:"జలచరం",Wild:"వనచరం",Insect:"కీటకం",Sampat:"సంపత్",Vipat:"విపత్",Kshema:"క్షేమం",Pratyari:"ప్రత్యరి",Sadhaka:"సాధకం","Ati-Mitra":"అతి మిత్రం",Mitra:"మిత్రం",ParamaMitra:"పరమ మిత్రం",Buffalo:"గేదె",Goat:"మేక",Horse:"గుర్రం",Elephant:"ఏనుగు",Sheep:"గొర్రె",Serpent:"పాము",Dog:"కుక్క",Cat:"పిల్లి",Rat:"ఎలుక",Cow:"ఆవు",Tiger:"పులి",Deer:"జింక",Monkey:"కోతి",Mongoose:"ముంగిస",Lion:"సింహం",Deva:"దేవ గణం",Manushya:"మనుష్య గణం",Rakshasa:"రాక్షస గణం",Aadi:"ఆది నాడి",Madhya:"మధ్య నాడి",Antya:"అంత్య నాడి",Mercury:"బుధుడు",Venus:"శుక్రుడు",Sun:"సూర్యుడు",Moon:"చంద్రుడు",Mars:"కుజుడు",Jupiter:"గురువు",Saturn:"శని"};
+    function valName(v){return valueNames[v]||v;}
+
+    let boyK=kujaInfo(boy),girlK=kujaInfo(girl);
+    let boyDosha=boyK.lagnaDosha||boyK.rashiDosha;
+    let girlDosha=girlK.lagnaDosha||girlK.rashiDosha;
+    let kujaBothNote=boyDosha&&girlDosha?"సరిపోతుంది":!boyDosha&&!girlDosha?"లేదు":"ఒకరికే ఉంది";
+    let kujaNote=boyDosha&&girlDosha?"✅ ఇద్దరికీ కుజ దోషం ఉంది, కాబట్టి దోషం సరిపోతుంది, అన్యోన్యత బాగుంటుంది.":
+      !boyDosha&&!girlDosha?"✅ ఇద్దరికీ కుజ దోషం లేదు, దాంపత్యం ప్రశాంతంగా ఉంటుంది.":
+      "⚠️ ఒకరికే కుజ దోషం ఉంది, కోపం, తొందరపాటు గమనించాలి, పెద్దలను సంప్రదించండి.";
+
+    let kootaHTML=m.error?"<p>పొంతన లెక్కించడంలో ఇబ్బంది వచ్చింది, వివరాలు సరిచూసి మళ్ళీ ప్రయత్నించండి.</p>":
+      `<div class="koota-box"><h3 style="text-align:center">కూటాల వివరాలు</h3>`+
+      (m.kootas||[]).map(k=>{
+        let max=k.maxScore||k.max||0;
+        let tick=k.score>=max?"✅":k.score>0?"✅":"❌";
+        let pill=k.score>=max?"pill-green":k.score>0?"pill-yellow":"pill-red";
+        return `<div class="koota-row"><div><div class="koota-name">${tick} ${kootaNames[k.name]||k.name}</div><div class="koota-sub">🤵 ${valName(k.boyValue)} | 👰 ${valName(k.girlValue)}</div></div><div class="pill ${pill}">${k.score}/${max}</div></div>`;
+      }).join("")+
+      `<div class="koota-row"><div class="koota-name">${m.has_nadi_dosha?"❌":"✅"} నాడీ దోషం</div><div class="pill ${m.has_nadi_dosha?"pill-red":"pill-green"}">${m.has_nadi_dosha?"ఉంది":"లేదు"}</div></div>
+       <div class="koota-row"><div class="koota-name">${m.has_bhakoot_dosha?"❌":"✅"} భకూట దోషం</div><div class="pill ${m.has_bhakoot_dosha?"pill-red":"pill-green"}">${m.has_bhakoot_dosha?"ఉంది":"లేదు"}</div></div>
+       <div class="koota-row"><div class="koota-name">${boyDosha!==girlDosha?"⚠️":"✅"} కుజ దోషం 🛡️</div><div class="pill ${boyDosha!==girlDosha?"pill-yellow":"pill-green"}">${kujaBothNote}</div></div>
+       </div>`;
+
+    function pairNote(a,b,good,bad){
+      return (a.score>=0&&b.score>=0)?"✅ "+good:(a.score<0&&b.score<0)?"⚠️ "+bad:"🌿 "+good+" కానీ ఒకరి విషయంలో ఓపిక అవసరం.";
+    }
+    let boy7=bhavaInfo(boy,7),girl7=bhavaInfo(girl,7);
+    let boy5=bhavaInfo(boy,5),girl5=bhavaInfo(girl,5);
+    let boy2=bhavaInfo(boy,2),girl2=bhavaInfo(girl,2);
+    let boy11=bhavaInfo(boy,11),girl11=bhavaInfo(girl,11);
+    let boy6=bhavaInfo(boy,6),girl6=bhavaInfo(girl,6);
+    let anyonyataHTML=`
+      <p><b>దాంపత్యం, 7వ భావం:</b> ${pairNote(boy7,girl7,"ఇద్దరి 7వ భావాలు బాగున్నాయి, భార్యాభర్తల అన్యోన్యత, ప్రేమ బాగుంటుంది.","ఇద్దరి 7వ భావాలు బలహీనంగా ఉన్నాయి, మాటల్లో ఓపిక, అర్థం చేసుకోవడం అవసరం.")}</p>
+      <p><b>సంతానం, 5వ భావం:</b> ${pairNote(boy5,girl5,"ఇద్దరి 5వ భావాలు బాగున్నాయి, సంతానం, ప్రేమ విషయంలో మంచి సూచన ఉంది.","ఇద్దరి 5వ భావాలు బలహీనంగా ఉన్నాయి, సంతానం విషయంలో ఆలస్యం రావచ్చు, పెద్దలను సంప్రదించండి.")}</p>
+      <p><b>కుటుంబం, ధనం, 2వ భావం:</b> ${pairNote(boy2,girl2,"ఇద్దరి 2వ భావాలు బాగున్నాయి, కుటుంబం కలిసి ఉంటుంది, ధనం నిలుస్తుంది.","ఇద్దరి 2వ భావాలు బలహీనంగా ఉన్నాయి, కుటుంబ గొడవలు, ఖర్చులు గమనించాలి.")}</p>
+      <p><b>లాభం, 11వ భావం:</b> ${pairNote(boy11,girl11,"ఇద్దరి 11వ భావాలు బాగున్నాయి, కలిసి సంపాదించే అవకాశం, కోరికలు నెరవేరుతాయి.","ఇద్దరి 11వ భావాలు బలహీనంగా ఉన్నాయి, ఆదాయం విషయంలో కష్టపడాలి.")}</p>
+      <p><b>గొడవలు, 6వ భావం:</b> ${(boy6.score<0||girl6.score<0)?"⚠️ ఒకరి 6వ భావం బలహీనంగా ఉంది, చిన్న గొడవలు, అప్పులు గమనించాలి, కోపం తగ్గించుకోవాలి.":"✅ ఇద్దరి 6వ భావాలు బాగున్నాయి, గొడవలు తక్కువ, శత్రువుల మీద గెలుపు ఉంటుంది."}</p>
+      <p><b>7వ, 6వ భావాలు కలిపి:</b> దాంపత్యం బాగుండాలంటే 7వ భావం బలం, 6వ భావం నియంత్రణ రెండూ కావాలి. ${boy7.score>=0&&girl7.score>=0?"ఇద్దరికీ 7వ భావం బాగుంది, అదే పెద్ద బలం.":"7వ భావం విషయంలో ఇద్దరూ ఓపికగా ఉండాలి."}</p>`;
+
+    result.innerHTML=`
+    <div class="score-card">
+      <div class="score-num">${score} <span>/ 36</span></div>
+      <p>మొత్తం పొంతన స్కోరు</p>
+      <div class="progress"><div class="progress-fill" style="width:${Math.round(score/36*100)}%"></div></div>
+      <p>${score>=24?"🌟 చాలా మంచి పొంతన":score>=18?"🌿 మంచి పొంతన":"⚠️ తక్కువగా ఉంది, పెద్దలను సంప్రదించండి"}</p>
+      <p>💍 ${document.getElementById("boyName").value} ❤️ ${document.getElementById("girlName").value}</p>
+    </div>
+    <div class="match-charts">
+      <div class="person-chart boy-chart"><div class="person-head boy-head">🤵 వరుడు - ${document.getElementById("boyName").value}</div>${chartHTML(boy)}${summaryHTML(boy)}</div>
+      <div class="person-chart girl-chart"><div class="person-head girl-head">👰 వధువు - ${document.getElementById("girlName").value}</div>${chartHTML(girl)}${summaryHTML(girl)}</div>
+    </div>
+    ${kootaHTML}
+    <div class="left">
+    <h3>🤵 ${document.getElementById("boyName").value} వివరాలు</h3>${personDetailHTML(boy)}
+    <h3>👰 ${document.getElementById("girlName").value} వివరాలు</h3>${personDetailHTML(girl)}
+    <h3>🔴 కుజ దోష పరిశీలన</h3><p>${kujaNote}</p>
+    <h3>❤️ దాంపత్య అన్యోన్యత వివరణ</h3>${anyonyataHTML}
+    </div>
+    ${contactHTML}
+    <button onclick="window.print()">📄 పిడిఎఫ్ డౌన్‌లోడ్</button>`;
+    result.scrollIntoView({behavior:"smooth"});
+  }catch(err){result.innerHTML="<p>ప్రదేశం దొరకలేదు, ఊరి పేరు ఇంగ్లీషులో ప్రయత్నించండి.</p>";}
+});
+</script>
+
+<script>
+let curLang="te", translating=false;
+const origText=new Map();
+const transCache=JSON.parse(localStorage.getItem("antaryami-trans")||"{}");
+async function translateOne(text,lang){
+  let key=lang+"|"+text;
+  if(transCache[key])return transCache[key];
+  try{
+    let r=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(text.slice(0,450))+"&langpair=te|"+lang).then(x=>x.json());
+    let out=r.responseData.translatedText||text;
+    transCache[key]=out;
+    localStorage.setItem("antaryami-trans",JSON.stringify(transCache));
+    return out;
+  }catch(e){return text;}
+}
+function textNodes(){
+  let walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+    if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+    if(["SCRIPT","STYLE","OPTION"].includes(n.parentNode.tagName))return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;}});
+  let nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  return nodes;
+}
+async function translateAll(lang){
+  if(translating)return;translating=true;
+  let nodes=textNodes();
+  nodes.forEach(n=>{if(!origText.has(n))origText.set(n,n.nodeValue);});
+  let texts=[...new Set(nodes.map(n=>origText.get(n).trim()))];
+  let map={};
+  for(let tx of texts){map[tx]=await translateOne(tx,lang);}
+  nodes.forEach(n=>{let o=origText.get(n);n.nodeValue=o.replace(o.trim(),map[o.trim()]||o.trim());});
+  translating=false;
+}
+function restoreOrig(){origText.forEach((v,n)=>{n.nodeValue=v;});origText.clear();}
+window.setLang=async function(l){
+  curLang=l;
+  document.getElementById("langSelect").value=l;
+  restoreOrig();
+  if(l!=="te")await translateAll(l);
+};
+let obsTimer;
+new MutationObserver(()=>{
+  if(curLang==="te"||translating)return;
+  clearTimeout(obsTimer);
+  obsTimer=setTimeout(()=>translateAll(curLang),600);
+}).observe(document.body,{childList:true,subtree:true});
+</script>
+</body>
+</html>
