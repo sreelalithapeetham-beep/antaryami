@@ -8,214 +8,351 @@
 <link href="https://fonts.googleapis.com/css2?family=Suranna&family=Mandali&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body.astro-page{background:#fff3d6;color:#2b0d05;font-family:'Mandali',sans-serif;text-align:center}
-.astro-page header{max-width:1100px;margin:auto;color:#8b1e12;background:#fff3d6;font-family:'Suranna',serif;font-size:36px;text-align:left}
-.astro-page .hero{max-width:900px;margin:10px auto 50px;padding:45px 30px;background:linear-gradient(160deg,#fff8ec,#fef3c7);border:2px solid #fff;border-radius:28px;box-shadow:0 18px 40px #92400e26}
+body.astro-page{background:#0b0618;color:#fde68a;font-family:'Mandali',sans-serif;text-align:center}
+.astro-page header{max-width:1100px;margin:auto;color:#fbbf24;font-family:'Suranna',serif;font-size:36px;text-align:left}
+.langbar{max-width:1100px;margin:10px auto;text-align:right}
+.astro-page .hero{max-width:900px;margin:10px auto 50px;padding:45px 30px;background:linear-gradient(160deg,#1e1033,#2a0a2e);border:2px solid #7c3aed;border-radius:28px;box-shadow:0 18px 40px #00000099}
 .astro-page .icon{font-size:48px}
-.astro-page h1{color:#7c2d12;font-size:58px;line-height:1.35;margin:5px 0;text-shadow:none;font-family:'Suranna',serif;font-weight:normal}
-.astro-page h2{color:#92400e;font-family:'Suranna',serif;font-weight:normal;font-size:32px;line-height:1.4}
-.astro-page .hero>p{color:#451a03;font-weight:bold;font-size:17px}
-.astro-page .card{max-width:680px;width:100%;margin:auto;padding:32px 28px;background:#fff;border:2px solid #fcd34d;border-radius:24px;box-shadow:0 14px 32px #92400e1f;backdrop-filter:none;color:#2b0d05}
-.astro-page label{display:block;text-align:left;color:#451a03;font-weight:bold;margin-top:14px;font-size:17px}
-.astro-page input,.astro-page select{width:100%;padding:14px;margin:8px 0;border:2px solid #fbbf24;border-radius:14px;background:#fffbeb;color:#2b0d05;font-size:16px;font-family:'Mandali',sans-serif;font-weight:bold}
-.astro-page input:focus,.astro-page select:focus{border-color:#d97706;box-shadow:0 0 0 4px #f59e0b22;outline:none}
-.astro-page button{background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;box-shadow:0 8px 20px #b91c1c44;font-family:'Mandali',sans-serif}
-.astro-page .home-btn{padding:10px 22px;font-size:14px}
-.astro-page #result{margin-top:25px;color:#2b0d05;line-height:1.8}
-.astro-page #result h3,.astro-page #matchResult h3{color:#7c2d12;font-family:'Suranna',serif;font-weight:normal;font-size:27px;line-height:1.5}
-.astro-page #result p,.astro-page .left p,.astro-page #matchResult p{color:#2b0d05!important;font-weight:bold;font-size:17px;line-height:1.9}
-.astro-page #result b,.astro-page #matchResult b{color:#7c2d12}
+.astro-page h1{color:#fbbf24;font-size:58px;line-height:1.35;margin:5px 0;font-family:'Suranna',serif;font-weight:normal}
+.astro-page h2{color:#f59e0b;font-family:'Suranna',serif;font-weight:normal;font-size:32px}
+.astro-page .card{max-width:680px;margin:auto;padding:32px 28px;background:#160b2b;border:2px solid #7c3aed;border-radius:24px;color:#fde68a}
+.astro-page label{display:block;text-align:left;color:#fcd34d;font-weight:bold;margin-top:14px;font-size:17px}
+.astro-page input,.astro-page select{width:100%;padding:14px;margin:8px 0;border:2px solid #7c3aed;border-radius:14px;background:#241243;color:#fff7ed;font-size:16px;font-family:'Mandali',sans-serif;font-weight:bold}
+.astro-page button{background:linear-gradient(135deg,#7c2d12,#b91c1c,#ea580c);color:#fff;font-family:'Mandali',sans-serif;padding:14px 28px;border:none;border-radius:14px;font-size:17px;cursor:pointer}
+.astro-page #result,.astro-page #matchResult{margin-top:25px;line-height:1.8;color:#fde68a}
+.astro-page #result h3,.astro-page #matchResult h3{color:#fbbf24;font-family:'Suranna',serif;font-weight:normal;font-size:27px}
+.astro-page #result p,.astro-page #matchResult p{font-weight:bold;font-size:17px;line-height:1.9;color:#fef3c7}
+.contact{margin:18px auto;padding:16px;background:linear-gradient(135deg,#b91c1c,#ea580c);border:3px solid #fbbf24;border-radius:16px;color:#fff;font-size:20px;font-weight:bold;line-height:1.7;box-shadow:0 0 22px #f59e0b}
+.contact a{color:#fff;text-decoration:none;font-size:26px}
+.wa-btn{display:inline-block;margin-top:10px;padding:12px 24px;background:#25D366;color:#fff!important;border-radius:30px;font-size:20px!important;font-weight:bold;text-decoration:none;box-shadow:0 0 16px #25D366}
 .chart{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:520px;margin:20px auto}
-.cell{border:2px solid #b45309;min-height:82px;padding:7px;font-size:14px;background:#fff7e0;border-radius:8px;color:#2b0d05;line-height:1.5;font-weight:bold}
-.cell b{color:#991b1b;display:block;margin-bottom:4px;font-size:15px}
-.center{grid-column:2/4;grid-row:2/4;display:flex;align-items:center;justify-content:center;color:#7c2d12;background:#fde68a;font-size:18px;font-weight:bold}
-.left{text-align:left;margin-top:20px}.left p{margin:8px 0}
-details{margin:10px 0;border:2px solid #d97706;border-radius:12px;padding:10px;background:#fff7e0}
-summary{color:#7c2d12;cursor:pointer;font-weight:bold;font-size:16px}
-.match-section{max-width:820px;margin:45px auto 10px;padding:38px 26px;background:linear-gradient(160deg,#fff7ed,#ffe4e6);border:3px solid #fda4af;border-radius:28px;box-shadow:0 18px 40px #9f123926}
-.match-flowers{font-size:22px;letter-spacing:4px}
-.match-section h2{color:#881337;font-size:44px;margin:8px 0}
-.match-section>p{color:#4c0519;font-weight:bold;font-size:17px}
-.match-grid{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;gap:6px;margin-top:25px}
-.person-card{padding:24px 20px;border-radius:24px;background:#fff;text-align:left}
-.boy-card{border:3px solid #22c55e;box-shadow:0 14px 30px #15803d26}
-.girl-card{border:3px solid #e11d48;box-shadow:0 14px 30px #be123c26}
-.person-card h3{text-align:center;font-family:'Suranna',serif;font-weight:normal;font-size:30px;margin:0 0 8px}
-.boy-card h3{color:#14532d}.girl-card h3{color:#881337}
-.boy-card input{border-color:#86efac;background:#f0fdf4}
-.girl-card input{border-color:#fda4af;background:#fff1f2}
-.ring{font-size:46px;filter:drop-shadow(0 8px 12px #d9770666)}
-.match-btn{margin-top:28px;padding:16px 34px;font-size:19px;background:linear-gradient(135deg,#be123c,#ea580c)!important}
-#matchResult{margin-top:28px}
-.heart-wrap{position:relative;width:250px;margin:10px auto 0}
-.heart-face{font-size:58px;line-height:1;position:relative;z-index:2}
-.heart-svg{width:250px;height:230px;filter:drop-shadow(0 16px 24px #be123c44)}
-.heart-text{position:absolute;left:0;right:0;top:118px;color:#fff;font-weight:bold;text-shadow:0 2px 8px #7f1d1d}
-.heart-text .big{font-size:44px;line-height:1}
-.heart-text .small{font-size:17px}
-.koota-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}
-.koota-chip{padding:16px 8px;border-radius:18px;background:#fff;border:2px solid #fcd34d;font-weight:bold;color:#451a03;line-height:1.6}
-.koota-chip span{display:block;font-size:22px;color:#be123c}
-.match-note{padding:22px;border-radius:18px;background:#fffbeb;border:2px dashed #d97706;text-align:left;margin-top:18px}
-.match-note h3{text-align:center}
-@media(max-width:700px){
-.astro-page .hero{margin:8px;padding:35px 16px}
-.astro-page h1{font-size:44px}
-.astro-page header{font-size:30px}
-.astro-page .card{padding:26px 16px}
-.cell{min-height:68px;font-size:12px;padding:4px}
-.cell b{font-size:13px}
-.match-section{padding:32px 16px}
-.match-section h2{font-size:38px}
-.match-grid{grid-template-columns:1fr}
-.ring{transform:rotate(90deg)}
-.koota-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media print{
-header,form,.icon,h1,h2,.hero>p,button{display:none!important}
-body{background:white!important;color:black!important}
-.hero,.card{box-shadow:none!important;background:white!important;color:black!important;max-width:100%!important;width:100%!important;border:none!important}
-.cell,details{border-color:#999!important;background:white!important}
-.cell b,summary,h3{color:black!important}
-body.print-match .hero>*{display:none!important}
-body.print-match .hero>.match-section{display:block!important;background:white!important;border:none!important;box-shadow:none!important}
-body.print-match .match-section form,body.print-match .match-section button{display:none!important}
-}
+.cell{border:2px solid #b45309;min-height:82px;padding:7px;font-size:14px;background:#1c0f38;border-radius:8px;font-weight:bold;color:#fef3c7}
+.cell b{color:#f87171;display:block}
+.center{grid-column:2/4;grid-row:2/4;display:flex;align-items:center;justify-content:center;color:#fbbf24;background:#3b0764;font-size:18px;font-weight:bold}
+.left{text-align:left;margin-top:20px}
+details{margin:10px 0;border:2px solid #b45309;border-radius:12px;padding:10px;background:#1c0f38}
+summary{color:#fbbf24;cursor:pointer;font-weight:bold}
+.match-btn{display:block;width:100%;max-width:680px;margin:35px auto 10px;padding:24px;background:linear-gradient(135deg,#be185d,#e11d48,#f59e0b);color:#fff;border:3px solid #fbbf24;border-radius:24px;font-size:28px;font-weight:bold;cursor:pointer;box-shadow:0 0 28px #e11d48;animation:matchPulse 1.6s infinite}
+.match-btn small{display:block;font-size:16px;margin-top:6px;color:#fef3c7}
+@keyframes matchPulse{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+.match-section{display:none;max-width:820px;margin:45px auto 10px;padding:38px 26px;background:linear-gradient(160deg,#2a0a2e,#1e1033);border:3px solid #be185d;border-radius:28px}
+.match-section h2{color:#f9a8d4;font-size:44px}
+.match-grid{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;gap:6px}
+.person-card{padding:24px 20px;border-radius:24px;background:#160b2b;text-align:left;color:#fde68a}
+.boy-card{border:3px solid #22c55e}.girl-card{border:3px solid #e11d48}
+.ring{font-size:46px}
+@media(max-width:700px){.astro-page h1{font-size:44px}.match-grid{grid-template-columns:1fr}.cell{min-height:68px;font-size:12px}}
+@media print{header,form,button,.langbar,.match-btn{display:none!important}body.astro-page{background:#fff;color:#000}.astro-page #result p,.astro-page #matchResult p,.cell{color:#000;background:#fff}.contact{color:#000;background:#fff;box-shadow:none}.contact a{color:#000}}
 </style>
 </head>
 <body class="astro-page">
-<header>అంతర్యామి</header>
+<header id="brand">అంతర్యామి</header>
+<div class="langbar">
+<select id="langSelect" onchange="setLang(this.value)" style="width:auto;padding:10px 18px;border-radius:24px;background:#7f1d1d;color:#fff;border:2px solid #fbbf24;font-size:17px;font-weight:bold">
+<option value="te">తెలుగు</option>
+<option value="en">English</option>
+<option value="hi">हिन्दी</option>
+<option value="ta">தமிழ்</option>
+<option value="kn">ಕನ್ನಡ</option>
+<option value="ml">മലയാളം</option>
+<option value="bn">বাংলা</option>
+<option value="mr">मराठी</option>
+</select>
+</div>
 <section class="hero">
-<div class="icon">✨</div><h1>జ్యోతిష దర్శిని</h1>
-<h2>మీ జన్మ రహస్యాలను తెలుసుకోండి</h2><p>మీ జనన వివరాలను నమోదు చేయండి.</p>
+<div class="icon">✨</div><h1 id="title">జ్యోతిష దర్శిని</h1>
+<h2 id="subtitle">మీ జన్మ రహస్యాలను తెలుసుకోండి</h2><p id="enterDetails">మీ జనన వివరాలను నమోదు చేయండి.</p>
+<div class="contact">🪔 జాతకం కోసం సంప్రదించండి<br>Contact for Horoscope | कुंडली के लिए संपर्क करें<br>లలితా పీఠం / Lalitha Peetam<br><a href="tel:9640153693">📞 9640153693</a><br><a class="wa-btn" href="https://wa.me/919640153693?text=Namaskaram%2C%20naaku%20jathakam%20gurinchi%20telusukovalani%20undi" target="_blank">💬 WhatsApp Chat</a></div>
 <div class="card">
 <form id="astroForm">
-<label>మీ పేరు</label><input type="text" id="name" placeholder="మీ పూర్తి పేరు" required>
-<label>లింగం</label><select id="gender"><option>పురుషుడు</option><option>స్త్రీ</option></select>
-<label>పుట్టిన తేదీ</label><input type="date" id="dob" required>
-<label>పుట్టిన సమయం</label><input type="time" id="birthTime" required>
-<label>పుట్టిన ప్రదేశం</label><input type="text" id="place" placeholder="ఉదా: Sullurupeta, Nellore" required>
-<br><br><button type="submit">జాతకం చూపించు ✨</button>
+<label data-t="name">మీ పేరు</label><input type="text" id="name" required>
+<label data-t="gender">లింగం</label><select id="gender"><option value="male">పురుషుడు</option><option value="female">స్త్రీ</option></select>
+<label data-t="dob">పుట్టిన తేదీ</label><input type="date" id="dob" required>
+<label data-t="tob">పుట్టిన సమయం</label><input type="time" id="birthTime" required>
+<label data-t="place">పుట్టిన ప్రదేశం</label><input type="text" id="place" placeholder="Sullurupeta, Nellore" required>
+<br><br><button type="submit" data-t="showChart">జాతకం చూపించు ✨</button>
+<br><br><button type="button" onclick="clearAstroDetails()" data-t="clear">🗑️ నా వివరాలు తుడిచేయి</button>
 </form><div id="result"></div></div>
-<div class="match-section">
-<div class="match-flowers">🌼🌿🌼🌿🌼🌿🌼</div>
-<h2>💍 వివాహ పొంతన</h2>
-<p>వరుడు, వధువు జనన వివరాలతో అష్టకూట పొంతన చూడండి.</p>
-<form id="matchForm">
-<div class="match-grid">
-<div class="person-card boy-card">
-<h3>🤵 వరుడు</h3>
-<label>పేరు</label><input type="text" id="boyName" placeholder="వరుడి పేరు" required>
-<label>పుట్టిన తేదీ</label><input type="date" id="boyDob" required>
-<label>పుట్టిన సమయం</label><input type="time" id="boyTime" required>
-<label>పుట్టిన ప్రదేశం</label><input type="text" id="boyPlace" placeholder="ఉదా: Nellore" required>
-</div>
+
+<button type="button" class="match-btn" onclick="toggleMatch()">💍 వివాహ పొంతన 💍<small>వరుడు ❤️ వధువు పొంతన చూడాలంటే ఇక్కడ నొక్కండి</small></button>
+
+<div class="match-section" id="matchSection">
+<h2 data-t="matchTitle">💍 వివాహ పొంతన</h2>
+<form id="matchForm"><div class="match-grid">
+<div class="person-card boy-card"><h3 data-t="groom">🤵 వరుడు</h3>
+<label data-t="name">పేరు</label><input id="boyName" required><label data-t="dob">పుట్టిన తేదీ</label><input type="date" id="boyDob" required>
+<label data-t="tob">పుట్టిన సమయం</label><input type="time" id="boyTime" required><label data-t="place">పుట్టిన ప్రదేశం</label><input id="boyPlace" required></div>
 <div class="ring">💍</div>
-<div class="person-card girl-card">
-<h3>👰 వధువు</h3>
-<label>పేరు</label><input type="text" id="girlName" placeholder="వధువు పేరు" required>
-<label>పుట్టిన తేదీ</label><input type="date" id="girlDob" required>
-<label>పుట్టిన సమయం</label><input type="time" id="girlTime" required>
-<label>పుట్టిన ప్రదేశం</label><input type="text" id="girlPlace" placeholder="ఉదా: Tirupati" required>
-</div>
-</div>
-<button class="match-btn" type="submit">పొంతన చూపించు 💍</button>
-</form>
-<div id="matchResult"></div>
-<div class="match-flowers">🌼🌿🌼🌿🌼🌿🌼</div>
-</div>
-<br><button class="home-btn" onclick="location.href='index.html'">Home Page</button>
+<div class="person-card girl-card"><h3 data-t="bride">👰 వధువు</h3>
+<label data-t="name">పేరు</label><input id="girlName" required><label data-t="dob">పుట్టిన తేదీ</label><input type="date" id="girlDob" required>
+<label data-t="tob">పుట్టిన సమయం</label><input type="time" id="girlTime" required><label data-t="place">పుట్టిన ప్రదేశం</label><input id="girlPlace" required></div>
+</div><br><button type="submit" data-t="showMatch">పొంతన చూపించు 💍</button></form>
+<div id="matchResult"></div></div>
+<br><button onclick="location.href='index.html'" data-t="home">హోమ్ పేజీ</button>
 </section>
+
 <script>
-const rasi={Aries:"మేషం",Taurus:"వృషభం",Gemini:"మిథునం",Cancer:"కర్కాటకం",Leo:"సింహం",Virgo:"కన్య",Libra:"తుల",Scorpio:"వృశ్చికం",Sagittarius:"ధనుస్సు",Capricorn:"మకరం",Aquarius:"కుంభం",Pisces:"మీనం"};
-const graha={Sun:"సూర్యుడు",Moon:"చంద్రుడు",Mars:"కుజుడు",Mercury:"బుధుడు",Jupiter:"గురువు",Venus:"శుక్రుడు",Saturn:"శని",Rahu:"రాహువు",Ketu:"కేతువు"};
-const nak={Ashwini:"అశ్విని",Bharani:"భరణి",Krittika:"కృత్తిక",Rohini:"రోహిణి",Mrigashira:"మృగశిర",Ardra:"ఆరుద్ర",Punarvasu:"పునర్వసు",Pushya:"పుష్యమి",Ashlesha:"ఆశ్లేష",Magha:"మఖ","Purva Phalguni":"పుబ్బ","Uttara Phalguni":"ఉత్తర",Hasta:"హస్త",Chitra:"చిత్త",Swati:"స్వాతి",Vishakha:"విశాఖ",Anuradha:"అనూరాధ",Jyeshtha:"జ్యేష్ఠ",Mula:"మూల","Purva Ashadha":"పూర్వాషాఢ","Uttara Ashadha":"ఉత్తరాషాఢ",Shravana:"శ్రవణం",Dhanishta:"ధనిష్ఠ",Shatabhisha:"శతభిషం","Purva Bhadrapada":"పూర్వాభాద్ర","Uttara Bhadrapada":"ఉత్తరాభాద్ర",Revati:"రేవతి"};
-const order=["Pisces","Aries","Taurus","Gemini","Aquarius","Cancer","Capricorn","Leo","Sagittarius","Scorpio","Libra","Virgo"];
+let LANG=localStorage.getItem("antaryami-lang")||"te";
+if(!["te","en","hi"].includes(LANG))LANG="te";
+const T={
+te:{brand:"అంతర్యామి",title:"జ్యోతిష దర్శిని",subtitle:"మీ జన్మ రహస్యాలను తెలుసుకోండి",enterDetails:"మీ జనన వివరాలను నమోదు చేయండి.",name:"పేరు",gender:"లింగం",male:"పురుషుడు",female:"స్త్రీ",dob:"పుట్టిన తేదీ",tob:"పుట్టిన సమయం",place:"పుట్టిన ప్రదేశం",showChart:"జాతకం చూపించు ✨",clear:"🗑️ నా వివరాలు తుడిచేయి",matchTitle:"💍 వివాహ పొంతన",groom:"🤵 వరుడు",bride:"👰 వధువు",showMatch:"పొంతన చూపించు 💍",home:"హోమ్ పేజీ",calculating:"జాతకం లెక్కిస్తున్నాను...",matchCalc:"💍 పొంతన లెక్కిస్తున్నాను...",placeError:"ప్రదేశం దొరకలేదు, ఊరి పేరు ఇంగ్లీషులో ప్రయత్నించండి.",chartOf:"గారి జాతకం",pdf:"📄 పిడిఎఫ్ డౌన్‌లోడ్",nakshatra:"నక్షత్రం",pada:"వ పాదం",rashi:"రాశి",lagna:"లగ్నం",curDasha:"ప్రస్తుత దశ",mahadasha:"మహాదశ",antardasha:"అంతర్దశ",until:"వరకు",from:"నుంచి",birthChart:"జన్మ చక్రం",navamsa:"నవాంశ చక్రం",grahaHead:"🪐 గ్రహస్థితులు, వాటి ఫలితాలు",bhavaHead:"🏠 12 భావాల విశ్లేషణ",dashaHead:"🕰️ దశలు, అంతర్దశలు, ఫలితాలు",yogaHead:"✨ యోగాలు, ఫలించే సమయం",doshaHead:"⚠️ దోషాలు, కష్ట సమయాలు, పరిహారాలు",stoneHead:"💎 రత్న సూచన",lifeStone:"జీవిత రత్నం",nakLord:"నక్షత్రాధిపతి",forWord:"కోసం",dashaStone:"ప్రస్తుత దశా రత్నం",stoneNote:"రత్నం ధరించే ముందు మంచి జ్యోతిష్యుడిని సంప్రదించండి. ఇది సూచన మాత్రమే.",luckyHead:"🍀 అదృష్ట విషయాలు",luckyNum:"అదృష్ట సంఖ్య",luckyNum2:"అదృష్ట సంఖ్య 2",basedOn:"ఆధారంగా",years:"సంవత్సరాలు",totalWord:"మొత్తం చేస్తే",luckyDay:"అదృష్ట వారం",luckyDir:"అదృష్ట దిక్కు",stotraHead:"📿 స్తోత్ర పారాయణం",lagnaLord:"లగ్నాధిపతి",stotraText:"ఆధారంగా రోజూ",stotraText2:"పారాయణం చేయడం మంచిది.",pariharaHead:"🪔 పరిహారాలు, సాధన",forCurDasha:"ప్రస్తుత దశ కోసం",sadhana:'రోజూ 10 నిమిషాలు మౌనంగా కూర్చుని, "నేను ఎవరు?" అని గమనించడం అంతర్యామి సాధన.',note:"ఇది సాధారణ వివరణ మాత్రమే, భవిష్యత్తు మీ చేతుల్లోనే ఉంది.",house:"వ భావం",inNavamsa:"నవాంశంలో",karakatva:"కారకత్వం",result:"ఫలితం",inHouse:"వ భావంలో ఉండడం వల్ల",lordship:"అధిపత్యం",lordText:"ఈ గ్రహం",lordText2:"వ భావాలకు అధిపతి. కాబట్టి",lordText3:"విషయాలు కూడా ఈ గ్రహం మీద ఆధారపడి ఉంటాయి.",dashaResult:"దశా ఫలితం",inDasha:"మహాదశ, అంతర్దశల్లో",parihara:"పరిహారం",strong:"✅ బలంగా ఉంది",weak:"⚠️ బలహీనంగా ఉంది, సాధన అవసరం",medium:"🌿 మధ్యస్థంగా ఉంది",placeWord:"స్థానం",bhavaLord:"భావాధిపతి",inWord:"లో",planetsInBhava:"ఈ భావంలో గ్రహాలు",noPlanet:"గ్రహం లేదు",bhavaGood:"విషయాల్లో మంచి ఫలితాలు, ప్రయత్నానికి తగిన గుర్తింపు వచ్చే సూచన ఉంది.",bhavaBad:"విషయాల్లో ఆలస్యం, అడ్డంకులు రావచ్చు. ఓర్పుతో, పరిహారంతో ముందుకు వెళ్ళాలి.",bhavaMid:"విషయాల్లో సాధారణ ఫలితాలు ఉంటాయి, మీ ప్రయత్నమే ఫలితాన్ని నిర్ణయిస్తుంది.",bhavaDasha:"దశ, అంతర్దశల్లో ఈ భావ ఫలితాలు ఎక్కువగా కనిపిస్తాయి.",running:"⭐ ప్రస్తుతం నడుస్తుంది",fruitTime:"🕰️ ఫలించే సమయం",hardTime:"🕰️ కష్ట సమయం",noYoga:"ప్రధాన యోగాలు స్పష్టంగా కనిపించలేదు.",noDosha:"ప్రధాన దోషాలు స్పష్టంగా కనిపించలేదు.",dashaFar:"దశా కాలం దూరంగా ఉంది",veryGood:"🌟 చాలా బాగుంది",good:"🌿 బాగుంది",lowScore:"⚠️ తక్కువగా ఉంది, పెద్దలను సంప్రదించండి",cleared:"వివరాలు తుడిచేశాను"},
+en:{brand:"Antaryami",title:"Jyotish Darshini",subtitle:"Know the secrets of your birth",enterDetails:"Enter your birth details.",name:"Name",gender:"Gender",male:"Male",female:"Female",dob:"Date of Birth",tob:"Time of Birth",place:"Place of Birth",showChart:"Show Horoscope ✨",clear:"🗑️ Clear My Details",matchTitle:"💍 Marriage Matching",groom:"🤵 Groom",bride:"👰 Bride",showMatch:"Show Matching 💍",home:"Home Page",calculating:"Calculating your horoscope...",matchCalc:"💍 Calculating matching...",placeError:"Place not found, try the town name in English.",chartOf:"'s Horoscope",pdf:"📄 Download PDF",nakshatra:"Nakshatra",pada:" pada",rashi:"Rashi",lagna:"Lagna",curDasha:"Current Dasha",mahadasha:"Mahadasha",antardasha:"Antardasha",until:"until",from:"from",birthChart:"Birth Chart D1",navamsa:"Navamsa Chart D9",grahaHead:"🪐 Planetary Positions and Results",bhavaHead:"🏠 Analysis of 12 Houses",dashaHead:"🕰️ Dashas, Antardashas and Results",yogaHead:"✨ Yogas and Their Timing",doshaHead:"⚠️ Doshas, Difficult Periods, Remedies",stoneHead:"💎 Gemstone Suggestion",lifeStone:"Life Stone",nakLord:"Nakshatra Lord",forWord:"for",dashaStone:"Current Dasha Stone",stoneNote:"Consult a good astrologer before wearing a gemstone. This is only a suggestion.",luckyHead:"🍀 Lucky Matters",luckyNum:"Lucky Number",luckyNum2:"Lucky Number 2",basedOn:"based on",years:"years",totalWord:"total is",luckyDay:"Lucky Day",luckyDir:"Lucky Direction",stotraHead:"📿 Stotra Chanting",lagnaLord:"Lagna Lord",stotraText:"based on, chant daily",stotraText2:".",pariharaHead:"🪔 Remedies and Sadhana",forCurDasha:"For current dasha",sadhana:'Sit silently 10 minutes daily and observe, "Who am I?" This is Antaryami sadhana.',note:"This is a general explanation only, your future is in your hands.",house:" house",inNavamsa:"in Navamsa",karakatva:"Significations",result:"Result",inHouse:" house, so",lordship:"Lordship",lordText:"This planet rules houses",lordText2:". So",lordText3:"matters also depend on this planet.",dashaResult:"Dasha Result",inDasha:"Mahadasha and Antardasha:",parihara:"Remedy",strong:"✅ Strong",weak:"⚠️ Weak, sadhana needed",medium:"🌿 Medium",placeWord:"Type",bhavaLord:"House lord",inWord:"in",planetsInBhava:"Planets in this house",noPlanet:"No planet",bhavaGood:"matters show good results and recognition for effort.",bhavaBad:"matters may face delay and obstacles. Move forward with patience and remedies.",bhavaMid:"matters show average results, your effort decides the outcome.",bhavaDasha:"dasha and antardasha show these house results strongly.",running:"⭐ Running now",fruitTime:"🕰️ Time of fruition",hardTime:"🕰️ Difficult time",noYoga:"No major yogas seen clearly.",noDosha:"No major doshas seen clearly.",dashaFar:"Dasha period is far away",veryGood:"🌟 Very good",good:"🌿 Good",lowScore:"⚠️ Low, consult elders",cleared:"Details cleared"},
+hi:{brand:"अंतर्यामी",title:"ज्योतिष दर्शिनी",subtitle:"अपने जन्म के रहस्य जानें",enterDetails:"अपना जन्म विवरण दर्ज करें।",name:"नाम",gender:"लिंग",male:"पुरुष",female:"स्त्री",dob:"जन्म तिथि",tob:"जन्म समय",place:"जन्म स्थान",showChart:"कुंडली दिखाएं ✨",clear:"🗑️ मेरा विवरण मिटाएं",matchTitle:"💍 विवाह मिलान",groom:"🤵 वर",bride:"👰 वधू",showMatch:"मिलान दिखाएं 💍",home:"होम पेज",calculating:"कुंडली की गणना हो रही है...",matchCalc:"💍 मिलान की गणना हो रही है...",placeError:"स्थान नहीं मिला, शहर का नाम अंग्रेज़ी में लिखें।",chartOf:" की कुंडली",pdf:"📄 PDF डाउनलोड",nakshatra:"नक्षत्र",pada:" पाद",rashi:"राशि",lagna:"लग्न",curDasha:"वर्तमान दशा",mahadasha:"महादशा",antardasha:"अंतर्दशा",until:"तक",from:"से",birthChart:"जन्म कुंडली D1",navamsa:"नवांश कुंडली D9",grahaHead:"🪐 ग्रह स्थिति और फल",bhavaHead:"🏠 12 भावों का विश्लेषण",dashaHead:"🕰️ दशा, अंतर्दशा और फल",yogaHead:"✨ योग और उनका समय",doshaHead:"⚠️ दोष, कठिन समय, उपाय",stoneHead:"💎 रत्न सुझाव",lifeStone:"जीवन रत्न",nakLord:"नक्षत्र स्वामी",forWord:"के लिए",dashaStone:"वर्तमान दशा रत्न",stoneNote:"रत्न धारण करने से पहले अच्छे ज्योतिषी से सलाह लें। यह केवल सुझाव है।",luckyHead:"🍀 भाग्य विषय",luckyNum:"भाग्य अंक",luckyNum2:"भाग्य अंक 2",basedOn:"के आधार पर",years:"वर्ष",totalWord:"कुल योग",luckyDay:"भाग्य दिन",luckyDir:"भाग्य दिशा",stotraHead:"📿 स्तोत्र पाठ",lagnaLord:"लग्न स्वामी",stotraText:"के आधार पर रोज़",stotraText2:"का पाठ करना अच्छा है।",pariharaHead:"🪔 उपाय और साधना",forCurDasha:"वर्तमान दशा के लिए",sadhana:'रोज़ 10 मिनट मौन बैठकर देखें, "मैं कौन हूँ?" यही अंतर्यामी साधना है।',note:"यह सामान्य विवरण मात्र है, भविष्य आपके हाथ में है।",house:" भाव",inNavamsa:"नवांश में",karakatva:"कारकत्व",result:"फल",inHouse:" भाव में होने से",lordship:"स्वामित्व",lordText:"यह ग्रह",lordText2:"भावों का स्वामी है। इसलिए",lordText3:"विषय भी इस ग्रह पर निर्भर हैं।",dashaResult:"दशा फल",inDasha:"महादशा, अंतर्दशा में",parihara:"उपाय",strong:"✅ बलवान है",weak:"⚠️ कमज़ोर है, साधना आवश्यक",medium:"🌿 मध्यम है",placeWord:"स्थान",bhavaLord:"भाव स्वामी",inWord:"में",planetsInBhava:"इस भाव में ग्रह",noPlanet:"कोई ग्रह नहीं",bhavaGood:"विषयों में अच्छे फल और प्रयास की पहचान का संकेत है।",bhavaBad:"विषयों में देरी, बाधाएं आ सकती हैं। धैर्य और उपाय से आगे बढ़ें।",bhavaMid:"विषयों में सामान्य फल रहेंगे, आपका प्रयास ही फल तय करेगा।",bhavaDasha:"दशा, अंतर्दशा में इस भाव के फल अधिक दिखेंगे।",running:"⭐ अभी चल रही है",fruitTime:"🕰️ फल का समय",hardTime:"🕰️ कठिन समय",noYoga:"प्रमुख योग स्पष्ट नहीं दिखे।",noDosha:"प्रमुख दोष स्पष्ट नहीं दिखे।",dashaFar:"दशा काल दूर है",veryGood:"🌟 बहुत अच्छा",good:"🌿 अच्छा",lowScore:"⚠️ कम है, बड़ों से सलाह लें",cleared:"विवरण मिटा दिया"}};
+function t(k){return T[LANG][k]||k;}
+const grahaNames={te:{Sun:"సూర్యుడు",Moon:"చంద్రుడు",Mars:"కుజుడు",Mercury:"బుధుడు",Jupiter:"గురువు",Venus:"శుక్రుడు",Saturn:"శని",Rahu:"రాహువు",Ketu:"కేతువు"},en:{Sun:"Sun",Moon:"Moon",Mars:"Mars",Mercury:"Mercury",Jupiter:"Jupiter",Venus:"Venus",Saturn:"Saturn",Rahu:"Rahu",Ketu:"Ketu"},hi:{Sun:"सूर्य",Moon:"चंद्र",Mars:"मंगल",Mercury:"बुध",Jupiter:"गुरु",Venus:"शुक्र",Saturn:"शनि",Rahu:"राहु",Ketu:"केतु"}};
+const rasiNames={te:{Aries:"మేషం",Taurus:"వృషభం",Gemini:"మిథునం",Cancer:"కర్కాటకం",Leo:"సింహం",Virgo:"కన్య",Libra:"తుల",Scorpio:"వృశ్చికం",Sagittarius:"ధనుస్సు",Capricorn:"మకరం",Aquarius:"కుంభం",Pisces:"మీనం"},en:{Aries:"Aries",Taurus:"Taurus",Gemini:"Gemini",Cancer:"Cancer",Leo:"Leo",Virgo:"Virgo",Libra:"Libra",Scorpio:"Scorpio",Sagittarius:"Sagittarius",Capricorn:"Capricorn",Aquarius:"Aquarius",Pisces:"Pisces"},hi:{Aries:"मेष",Taurus:"वृषभ",Gemini:"मिथुन",Cancer:"कर्क",Leo:"सिंह",Virgo:"कन्या",Libra:"तुला",Scorpio:"वृश्चिक",Sagittarius:"धनु",Capricorn:"मकर",Aquarius:"कुंभ",Pisces:"मीन"}};
+const nakNames={te:{Ashwini:"అశ్విని",Bharani:"భరణి",Krittika:"కృత్తిక",Rohini:"రోహిణి",Mrigashira:"మృగశిర",Ardra:"ఆరుద్ర",Punarvasu:"పునర్వసు",Pushya:"పుష్యమి",Ashlesha:"ఆశ్లేష",Magha:"మఖ","Purva Phalguni":"పుబ్బ","Uttara Phalguni":"ఉత్తర",Hasta:"హస్త",Chitra:"చిత్త",Swati:"స్వాతి",Vishakha:"విశాఖ",Anuradha:"అనూరాధ",Jyeshtha:"జ్యేష్ఠ",Mula:"మూల","Purva Ashadha":"పూర్వాషాఢ","Uttara Ashadha":"ఉత్తరాషాఢ",Shravana:"శ్రవణం",Dhanishta:"ధనిష్ఠ",Shatabhisha:"శతభిషం","Purva Bhadrapada":"పూర్వాభాద్ర","Uttara Bhadrapada":"ఉత్తరాభాద్ర",Revati:"రేవతి"},en:{},hi:{Ashwini:"अश्विनी",Bharani:"भरणी",Krittika:"कृत्तिका",Rohini:"रोहिणी",Mrigashira:"मृगशिरा",Ardra:"आर्द्रा",Punarvasu:"पुनर्वसु",Pushya:"पुष्य",Ashlesha:"आश्लेषा",Magha:"मघा","Purva Phalguni":"पूर्वा फाल्गुनी","Uttara Phalguni":"उत्तरा फाल्गुनी",Hasta:"हस्त",Chitra:"चित्रा",Swati:"स्वाति",Vishakha:"विशाखा",Anuradha:"अनुराधा",Jyeshtha:"ज्येष्ठा",Mula:"मूल","Purva Ashadha":"पूर्वाषाढ़ा","Uttara Ashadha":"उत्तराषाढ़ा",Shravana:"श्रवण",Dhanishta:"धनिष्ठा",Shatabhisha:"शतभिषा","Purva Bhadrapada":"पूर्वा भाद्रपद","Uttara Bhadrapada":"उत्तरा भाद्रपद",Revati:"रेवती"}};
+function G(n){return grahaNames[LANG][n];}
+function R(s){return rasiNames[LANG][s];}
+function N(n){return nakNames[LANG][n]||n;}
+const bhavaText={te:["","శరీరం, వ్యక్తిత్వం, ఆరోగ్యం","ధనం, కుటుంబం, వాక్కు","ధైర్యం, తోబుట్టువులు, ప్రయత్నం","ఇల్లు, తల్లి, సుఖం, వాహనం","సంతానం, విద్య, తెలివి, పూర్వపుణ్యం","రోగం, శత్రువులు, అప్పులు, పోటీ","వివాహం, భాగస్వామ్యం","ఆయుష్షు, రహస్యాలు, ఆకస్మిక మార్పులు","అదృష్టం, తండ్రి, ధర్మం, గురువు","ఉద్యోగం, కర్మ, గౌరవం","లాభం, ఆదాయం, కోరికలు","వ్యయం, విదేశం, మోక్షం, నిద్ర"],en:["","Body, personality, health","Wealth, family, speech","Courage, siblings, effort","Home, mother, comfort, vehicle","Children, education, intelligence","Disease, enemies, debts, competition","Marriage, partnership","Longevity, secrets, sudden changes","Luck, father, dharma, guru","Job, karma, honour","Profit, income, desires","Expense, foreign, moksha, sleep"],hi:["","शरीर, व्यक्तित्व, स्वास्थ्य","धन, परिवार, वाणी","साहस, भाई-बहन, प्रयास","घर, माता, सुख, वाहन","संतान, शिक्षा, बुद्धि","रोग, शत्रु, ऋण, प्रतियोगिता","विवाह, साझेदारी","आयु, रहस्य, अचानक परिवर्तन","भाग्य, पिता, धर्म, गुरु","नौकरी, कर्म, सम्मान","लाभ, आय, इच्छाएं","व्यय, विदेश, मोक्ष, नींद"]};
+const karakaText={te:{Sun:"ఆత్మ, తండ్రి, గౌరవం, ప్రభుత్వం, ఆరోగ్యం",Moon:"మనసు, తల్లి, భావాలు, సుఖం",Mars:"ధైర్యం, శక్తి, భూమి, తోబుట్టువులు, కోపం",Mercury:"తెలివి, మాట, విద్య, వ్యాపారం",Jupiter:"జ్ఞానం, ధనం, సంతానం, గురువు, అదృష్టం",Venus:"ప్రేమ, వివాహం, సుఖం, కళ, వాహనం",Saturn:"కష్టం, ఓర్పు, ఉద్యోగం, కర్మ, ఆలస్యం",Rahu:"కోరికలు, ఆకస్మిక మార్పులు, విదేశం, భ్రమ",Ketu:"వైరాగ్యం, ఆధ్యాత్మికత, మోక్షం"},en:{Sun:"Soul, father, honour, government, health",Moon:"Mind, mother, feelings, comfort",Mars:"Courage, energy, land, siblings, anger",Mercury:"Intelligence, speech, education, business",Jupiter:"Wisdom, wealth, children, guru, luck",Venus:"Love, marriage, comfort, art, vehicle",Saturn:"Hard work, patience, job, karma, delay",Rahu:"Desires, sudden changes, foreign, illusion",Ketu:"Detachment, spirituality, moksha"},hi:{Sun:"आत्मा, पिता, सम्मान, सरकार, स्वास्थ्य",Moon:"मन, माता, भावनाएं, सुख",Mars:"साहस, ऊर्जा, भूमि, भाई-बहन, क्रोध",Mercury:"बुद्धि, वाणी, शिक्षा, व्यापार",Jupiter:"ज्ञान, धन, संतान, गुरु, भाग्य",Venus:"प्रेम, विवाह, सुख, कला, वाहन",Saturn:"परिश्रम, धैर्य, नौकरी, कर्म, देरी",Rahu:"इच्छाएं, अचानक परिवर्तन, विदेश, भ्रम",Ketu:"वैराग्य, आध्यात्मिकता, मोक्ष"}};
+const dashaText={te:{Sun:"ఆత్మవిశ్వాసం, గౌరవం, ప్రభుత్వం, తండ్రి విషయాలు ముందుకు వస్తాయి.",Moon:"మనసు, తల్లి, ఇల్లు, ప్రయాణాలు, భావోద్వేగాలు ప్రధానం.",Mars:"ధైర్యం, భూమి, పోటీ, కోప నియంత్రణ ముఖ్యం.",Mercury:"విద్య, వ్యాపారం, మాట, లెక్కలు, కొత్త నేర్చుకోవడం.",Jupiter:"జ్ఞానం, ధనం, సంతానం, గురువుల ఆశీర్వాదం.",Venus:"ప్రేమ, వివాహం, సుఖం, కళ, వాహనం.",Saturn:"కష్టం, ఓర్పు, ఉద్యోగ బాధ్యత, నెమ్మదిగా స్థిరత్వం.",Rahu:"ఆకస్మిక మార్పులు, విదేశీ అవకాశాలు, కోరికలు ఎక్కువ.",Ketu:"వైరాగ్యం, ఆధ్యాత్మికత, లోపలి వెతుకులాట."},en:{Sun:"Confidence, honour, government and father matters come forward.",Moon:"Mind, mother, home, travel and emotions are main.",Mars:"Courage, land, competition, anger control are important.",Mercury:"Education, business, speech, accounts, new learning.",Jupiter:"Wisdom, wealth, children, blessings of gurus.",Venus:"Love, marriage, comfort, art, vehicle.",Saturn:"Hard work, patience, job responsibility, slow stability.",Rahu:"Sudden changes, foreign chances, more desires.",Ketu:"Detachment, spirituality, inner search."},hi:{Sun:"आत्मविश्वास, सम्मान, सरकार और पिता के विषय आगे आते हैं।",Moon:"मन, माता, घर, यात्रा और भावनाएं मुख्य हैं।",Mars:"साहस, भूमि, प्रतियोगिता, क्रोध नियंत्रण महत्वपूर्ण है।",Mercury:"शिक्षा, व्यापार, वाणी, हिसाब, नई सीख।",Jupiter:"ज्ञान, धन, संतान, गुरुओं का आशीर्वाद।",Venus:"प्रेम, विवाह, सुख, कला, वाहन।",Saturn:"परिश्रम, धैर्य, नौकरी की ज़िम्मेदारी, धीरे-धीरे स्थिरता।",Rahu:"अचानक परिवर्तन, विदेशी अवसर, इच्छाएं अधिक।",Ketu:"वैराग्य, आध्यात्मिकता, आंतरिक खोज।"}};
+const pariharaText={te:{Sun:"ఉదయం సూర్య నమస్కారం, తండ్రిని గౌరవించడం.",Moon:"తల్లిని గౌరవించడం, సోమవారం శివ స్మరణ.",Mars:"కోపాన్ని గమనించడం, మంగళవారం హనుమాన్ స్మరణ.",Mercury:"బుధవారం విష్ణు స్మరణ, చదవడం, నిజాయితీగా మాట్లాడడం.",Jupiter:"గురువారం గురువులను గౌరవించడం, దానం.",Venus:"శుక్రవారం లక్ష్మీ స్మరణ, స్త్రీలను గౌరవించడం.",Saturn:"శనివారం పేదవారికి సేవ, ఓర్పు, హనుమాన్ స్మరణ.",Rahu:"దుర్గా స్మరణ, తొందరపాటు, వ్యసనాలు తగ్గించడం.",Ketu:"గణపతి స్మరణ, ధ్యానం, ఆత్మవిచారణ."},en:{Sun:"Surya Namaskar in morning, respect father.",Moon:"Respect mother, Shiva remembrance on Monday.",Mars:"Watch anger, Hanuman remembrance on Tuesday.",Mercury:"Vishnu remembrance on Wednesday, reading, honest speech.",Jupiter:"Respect gurus on Thursday, charity.",Venus:"Lakshmi remembrance on Friday, respect women.",Saturn:"Serve the poor on Saturday, patience, Hanuman remembrance.",Rahu:"Durga remembrance, reduce haste and addictions.",Ketu:"Ganapati remembrance, meditation, self-inquiry."},hi:{Sun:"सुबह सूर्य नमस्कार, पिता का सम्मान।",Moon:"माता का सम्मान, सोमवार शिव स्मरण।",Mars:"क्रोध को देखें, मंगलवार हनुमान स्मरण।",Mercury:"बुधवार विष्णु स्मरण, पढ़ना, सच्ची वाणी।",Jupiter:"गुरुवार गुरुओं का सम्मान, दान।",Venus:"शुक्रवार लक्ष्मी स्मरण, स्त्रियों का सम्मान।",Saturn:"शनिवार गरीबों की सेवा, धैर्य, हनुमान स्मरण।",Rahu:"दुर्गा स्मरण, जल्दबाज़ी और व्यसन कम करें।",Ketu:"गणपति स्मरण, ध्यान, आत्मविचार।"}};
+const stoneText={te:{Sun:"కెంపు",Moon:"ముత్యం",Mars:"పగడం",Mercury:"పచ్చ",Jupiter:"పుష్యరాగం",Venus:"వజ్రం",Saturn:"నీలం",Rahu:"గోమేధికం",Ketu:"వైడూర్యం"},en:{Sun:"Ruby",Moon:"Pearl",Mars:"Red Coral",Mercury:"Emerald",Jupiter:"Yellow Sapphire",Venus:"Diamond",Saturn:"Blue Sapphire",Rahu:"Hessonite",Ketu:"Cat's Eye"},hi:{Sun:"माणिक",Moon:"मोती",Mars:"मूंगा",Mercury:"पन्ना",Jupiter:"पुखराज",Venus:"हीरा",Saturn:"नीलम",Rahu:"गोमेद",Ketu:"लहसुनिया"}};
+const stotraText={te:{Sun:"ఆదిత్య హృదయం",Moon:"శివాష్టకం, చంద్ర స్తోత్రం",Mars:"హనుమాన్ చాలీసా, సుబ్రహ్మణ్య స్తోత్రం",Mercury:"విష్ణు సహస్రనామం",Jupiter:"దక్షిణామూర్తి స్తోత్రం, గురు స్తోత్రం",Venus:"లక్ష్మీ అష్టకం, శ్రీ సూక్తం",Saturn:"శని స్తోత్రం, హనుమాన్ చాలీసా"},en:{Sun:"Aditya Hridayam",Moon:"Shivashtakam, Chandra Stotram",Mars:"Hanuman Chalisa, Subrahmanya Stotram",Mercury:"Vishnu Sahasranamam",Jupiter:"Dakshinamurthy Stotram, Guru Stotram",Venus:"Lakshmi Ashtakam, Sri Suktam",Saturn:"Shani Stotram, Hanuman Chalisa"},hi:{Sun:"आदित्य हृदय",Moon:"शिवाष्टक, चंद्र स्तोत्र",Mars:"हनुमान चालीसा, सुब्रह्मण्य स्तोत्र",Mercury:"विष्णु सहस्रनाम",Jupiter:"दक्षिणामूर्ति स्तोत्र, गुरु स्तोत्र",Venus:"लक्ष्मी अष्टक, श्री सूक्त",Saturn:"शनि स्तोत्र, हनुमान चालीसा"}};
+const luckyData={Sun:{num:1,te:["ఆదివారం","తూర్పు"],en:["Sunday","East"],hi:["रविवार","पूर्व"]},Moon:{num:2,te:["సోమవారం","వాయువ్యం"],en:["Monday","North-West"],hi:["सोमवार","वायव्य"]},Mars:{num:9,te:["మంగళవారం","దక్షిణం"],en:["Tuesday","South"],hi:["मंगलवार","दक्षिण"]},Mercury:{num:5,te:["బుధవారం","ఉత్తరం"],en:["Wednesday","North"],hi:["बुधवार","उत्तर"]},Jupiter:{num:3,te:["గురువారం","ఈశాన్యం"],en:["Thursday","North-East"],hi:["गुरुवार","ईशान"]},Venus:{num:6,te:["శుక్రవారం","ఆగ్నేయం"],en:["Friday","South-East"],hi:["शुक्रवार","आग्नेय"]},Saturn:{num:8,te:["శనివారం","పడమర"],en:["Saturday","West"],hi:["शनिवार","पश्चिम"]},Rahu:{num:4,te:["శనివారం","నైరుతి"],en:["Saturday","South-West"],hi:["शनिवार","नैऋत्य"]},Ketu:{num:7,te:["మంగళవారం","వాయువ్యం"],en:["Tuesday","North-West"],hi:["मंगलवार","वायव्य"]}};
+const dignityText={te:{exalt:"ఉచ్ఛ స్థితి ⭐",debil:"నీచ స్థితి ⚠️",own:"స్వక్షేత్రం ✅",friend:"మిత్ర క్షేత్రం 🌿",enemy:"శత్రు క్షేత్రం 🔸",neutral:"సమ క్షేత్రం",kendra:"కేంద్రం",kona:"కోణం",dusthana:"దుస్థానం",upachaya:"ఉపచయం",maraka:"మారక స్థానం",normal:"సాధారణ స్థానం",balamStrong:"ఈ గ్రహం బలంగా ఉంది, దీని మంచి ఫలితాలు జీవితంలో స్పష్టంగా కనిపిస్తాయి.",balamWeak:"ఈ గ్రహం బలహీనంగా ఉంది, దీని విషయాల్లో ఆలస్యం, కష్టం రావచ్చు. పరిహారం, సాధన అవసరం.",balamFriend:"ఈ గ్రహం స్నేహపూర్వకంగా ఉంది, సాధారణంగా మంచి ఫలితాలు ఇస్తుంది.",balamEnemy:"ఈ గ్రహం కొంచెం ఇబ్బందిగా ఉంది, దీని విషయాల్లో ఓర్పు అవసరం.",balamMid:"ఈ గ్రహం మధ్యస్థంగా ఉంది, మీ ప్రయత్నాన్ని బట్టి ఫలితం ఉంటుంది."},en:{exalt:"Exalted ⭐",debil:"Debilitated ⚠️",own:"Own sign ✅",friend:"Friendly sign 🌿",enemy:"Enemy sign 🔸",neutral:"Neutral sign",kendra:"Kendra",kona:"Kona",dusthana:"Dusthana",upachaya:"Upachaya",maraka:"Maraka",normal:"Normal",balamStrong:"This planet is strong, its good results show clearly in life.",balamWeak:"This planet is weak, its matters may face delay and difficulty. Remedy and sadhana are needed.",balamFriend:"This planet is friendly, generally gives good results.",balamEnemy:"This planet is a little difficult, patience is needed in its matters.",balamMid:"This planet is medium, result depends on your effort."},hi:{exalt:"उच्च स्थिति ⭐",debil:"नीच स्थिति ⚠️",own:"स्वक्षेत्र ✅",friend:"मित्र क्षेत्र 🌿",enemy:"शत्रु क्षेत्र 🔸",neutral:"सम क्षेत्र",kendra:"केंद्र",kona:"कोण",dusthana:"दुस्थान",upachaya:"उपचय",maraka:"मारक स्थान",normal:"सामान्य स्थान",balamStrong:"यह ग्रह बलवान है, इसके अच्छे फल जीवन में स्पष्ट दिखते हैं।",balamWeak:"यह ग्रह कमज़ोर है, इसके विषयों में देरी, कष्ट आ सकता है। उपाय, साधना आवश्यक है।",balamFriend:"यह ग्रह मित्रवत है, सामान्यतः अच्छे फल देता है।",balamEnemy:"यह ग्रह थोड़ा कठिन है, इसके विषयों में धैर्य आवश्यक है।",balamMid:"यह ग्रह मध्यम है, फल आपके प्रयास पर निर्भर है।"}};
+function setLang(l){LANG=l;localStorage.setItem("antaryami-lang",l);applyLang();}
+function applyLang(){
+  document.getElementById("brand").textContent=t("brand");
+  document.getElementById("title").textContent=t("title");
+  document.getElementById("subtitle").textContent=t("subtitle");
+  document.getElementById("enterDetails").textContent=t("enterDetails");
+  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
+  let g=document.getElementById("gender");
+  g.options[0].textContent=t("male");g.options[1].textContent=t("female");
+  document.getElementById("langSelect").value=LANG;
+}
+const F={name:document.getElementById("name"),gender:document.getElementById("gender"),dob:document.getElementById("dob"),time:document.getElementById("birthTime"),place:document.getElementById("place")};
+function saveAstroDetails(){localStorage.setItem("antaryami-astro",JSON.stringify({name:F.name.value,gender:F.gender.value,dob:F.dob.value,time:F.time.value,place:F.place.value}));}
+function clearAstroDetails(){localStorage.removeItem("antaryami-astro");F.name.value=F.dob.value=F.time.value=F.place.value="";alert(t("cleared"));}
+try{const s=JSON.parse(localStorage.getItem("antaryami-astro")||"null");if(s){F.name.value=s.name||"";F.gender.value=s.gender||"male";F.dob.value=s.dob||"";F.time.value=s.time||"";F.place.value=s.place||"";}}catch(e){}
+Object.values(F).forEach(el=>{el.addEventListener("input",saveAstroDetails);el.addEventListener("change",saveAstroDetails);});
+applyLang();
+
 const signs=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
-const lordOf={Aries:"Mars",Taurus:"Venus",Gemini:"Mercury",Cancer:"Moon",Leo:"Sun",Virgo:"Mercury",Libra:"Venus",Scorpio:"Mars",Sagittarius:"Jupiter",Capricorn:"Saturn",Aquarius:"Saturn",Pisces:"Jupiter"};
+const order=["Pisces","Aries","Taurus","Gemini","Aquarius","Cancer","Capricorn","Leo","Sagittarius","Scorpio","Libra","Virgo"];
 const pos={Pisces:[1,1],Aries:[1,2],Taurus:[1,3],Gemini:[1,4],Aquarius:[2,1],Cancer:[2,4],Capricorn:[3,1],Leo:[3,4],Sagittarius:[4,1],Scorpio:[4,2],Libra:[4,3],Virgo:[4,4]};
-const bhava=["","శరీరం, వ్యక్తిత్వం","ధనం, కుటుంబం, వాక్కు","ధైర్యం, తోబుట్టువులు","ఇల్లు, తల్లి, సుఖం","సంతానం, విద్య, తెలివి","రోగం, శత్రువులు, అప్పులు","వివాహం, భాగస్వామ్యం","ఆయుష్షు, రహస్యాలు","అదృష్టం, తండ్రి, ధర్మం","ఉద్యోగం, కర్మ, గౌరవం","లాభం, ఆదాయం, కోరికలు","వ్యయం, విదేశం, మోక్షం"];
-const lagnaText={Aries:"ధైర్యం, వేగం మీ బలం.",Taurus:"ఓర్పు, స్థిరత్వం మీ బలం.",Gemini:"తెలివి, మాట మీ బలం.",Cancer:"భావోద్వేగం, కుటుంబ ప్రేమ మీ బలం.",Leo:"ఆత్మవిశ్వాసం, నాయకత్వం మీ బలం.",Virgo:"క్రమశిక్షణ, విశ్లేషణ మీ బలం.",Libra:"సమతుల్యత, సంబంధాలు మీ బలం.",Scorpio:"లోతు, పట్టుదల మీ బలం.",Sagittarius:"నిజాయితీ, జ్ఞానం మీ బలం.",Capricorn:"కష్టం, బాధ్యత మీ బలం.",Aquarius:"కొత్త ఆలోచనలు మీ బలం.",Pisces:"దయ, ఆధ్యాత్మికత మీ బలం."};
-const rasiText={Aries:"మనసు వేగంగా స్పందిస్తుంది.",Taurus:"మనసు స్థిరత్వాన్ని కోరుకుంటుంది.",Gemini:"మనసు కొత్త విషయాల వైపు పరుగెడుతుంది.",Cancer:"మనసు భావాలతో నిండి ఉంటుంది.",Leo:"మనసు గుర్తింపును కోరుకుంటుంది.",Virgo:"మనసు ప్రతిదీ సరిగ్గా ఉండాలని చూస్తుంది.",Libra:"మనసు ప్రశాంతత కోరుకుంటుంది.",Scorpio:"మనసు లోతుగా ఆలోచిస్తుంది.",Sagittarius:"మనసు స్వేచ్ఛ కోరుకుంటుంది.",Capricorn:"మనసు బాధ్యతగా ఉంటుంది.",Aquarius:"మనసు భిన్నంగా ఆలోచిస్తుంది.",Pisces:"మనసు దయగా ఉంటుంది."};
-const parihara={Sun:"ఉదయం సూర్యుడికి నమస్కారం, తండ్రిని గౌరవించడం.",Moon:"తల్లిని గౌరవించడం, సోమవారం శివ స్మరణ.",Mars:"కోపాన్ని గమనించడం, మంగళవారం హనుమాన్ స్మరణ.",Mercury:"బుధవారం విష్ణు స్మరణ, చదవడం.",Jupiter:"గురువారం గురువులను గౌరవించడం, దానం.",Venus:"శుక్రవారం లక్ష్మీ స్మరణ, కళను గౌరవించడం.",Saturn:"శనివారం పేదవారికి సేవ, ఓర్పు, హనుమాన్ స్మరణ.",Rahu:"దుర్గా స్మరణ, తొందరపాటు తగ్గించడం.",Ketu:"గణపతి స్మరణ, ధ్యానం, ఆత్మవిచారణ."};
-const kootaInfo={varna:["వర్ణం","ఇద్దరి స్వభావం, గౌరవం, ఆధ్యాత్మిక దృష్టి"],vashya:["వశ్యం","ఒకరినొకరు అర్థం చేసుకోవడం, ఆకర్షణ"],tara:["తార","ఆరోగ్యం, అదృష్టం, జీవితంలో సామరస్యం"],yoni:["యోని","శారీరక, మానసిక సాన్నిహిత్యం"],graha_maitri:["గ్రహ మైత్రి","మనసులు, ఆలోచనలు, స్నేహం"],maitri:["గ్రహ మైత్రి","మనసులు, ఆలోచనలు, స్నేహం"],gana:["గణం","స్వభావం, ప్రవర్తన, కోపతాపాలు"],bhakoot:["భకూటం","ప్రేమ, కుటుంబం, ధనం, సంతానం"],nadi:["నాడి","ఆరోగ్యం, సంతానం, వంశం"]};
-function downloadPDF(){document.querySelectorAll("details").forEach(d=>d.open=true);window.print();}
-function downloadMatchPDF(){document.body.classList.add("print-match");window.print();setTimeout(()=>document.body.classList.remove("print-match"),500);}
-function nm(v){if(!v)return"";if(typeof v==="string")return graha[v]||v;let n=v.lord||v.planet||v.name||"";return graha[n]||n;}
-function dashaLord(d){let x=d.current_dasha;if(!x)return"";let maha=x.mahadasha||x;if(typeof maha==="string")return maha;return maha.lord||maha.planet||maha.name||"";}
-function dashaText(d){let x=d.current_dasha;if(!x)return"";let maha=x.mahadasha||x,antar=x.antardasha||"";let txt=nm(maha)+(antar?" మహాదశ - "+nm(antar)+" అంతర్దశ":" మహాదశ");let end=(typeof maha==="object"&&maha.end)||x.end||"";if(end)txt+=" ("+end+" వరకు)";return txt;}
-function lon(p){if(p.longitude!==undefined)return p.longitude;return signs.indexOf(p.sign)*30+(p.degree_in_sign||p.degree||0);}
+const lordOf={Aries:"Mars",Taurus:"Venus",Gemini:"Mercury",Cancer:"Moon",Leo:"Sun",Virgo:"Mercury",Libra:"Venus",Scorpio:"Mars",Sagittarius:"Jupiter",Capricorn:"Saturn",Aquarius:"Saturn",Pisces:"Jupiter"};
+const exalt={Sun:"Aries",Moon:"Taurus",Mars:"Capricorn",Mercury:"Virgo",Jupiter:"Cancer",Venus:"Pisces",Saturn:"Libra",Rahu:"Taurus",Ketu:"Scorpio"};
+const debil={Sun:"Libra",Moon:"Scorpio",Mars:"Cancer",Mercury:"Pisces",Jupiter:"Capricorn",Venus:"Virgo",Saturn:"Aries",Rahu:"Scorpio",Ketu:"Taurus"};
+const own={Sun:["Leo"],Moon:["Cancer"],Mars:["Aries","Scorpio"],Mercury:["Gemini","Virgo"],Jupiter:["Sagittarius","Pisces"],Venus:["Taurus","Libra"],Saturn:["Capricorn","Aquarius"],Rahu:[],Ketu:[]};
+const friends={Sun:["Moon","Mars","Jupiter"],Moon:["Sun","Mercury"],Mars:["Sun","Moon","Jupiter"],Mercury:["Sun","Venus"],Jupiter:["Sun","Moon","Mars"],Venus:["Mercury","Saturn"],Saturn:["Mercury","Venus"],Rahu:["Venus","Saturn"],Ketu:["Mars","Venus"]};
+const enemies={Sun:["Venus","Saturn"],Moon:[],Mars:["Mercury"],Mercury:["Moon"],Jupiter:["Mercury","Venus"],Venus:["Sun","Moon"],Saturn:["Sun","Moon","Mars"],Rahu:["Sun","Moon","Mars"],Ketu:["Sun","Moon"]};
+const nakOrder=["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
+const contactHTML=`<div class="contact">🪔 జాతకం కోసం సంప్రదించండి<br>Contact for Horoscope | कुंडली के लिए संपर्क करें<br>లలితా పీఠం / Lalitha Peetam<br><a href="tel:9640153693">📞 9640153693</a><br><a class="wa-btn" href="https://wa.me/919640153693?text=Namaskaram%2C%20naaku%20jathakam%20gurinchi%20telusukovalani%20undi" target="_blank">💬 WhatsApp Chat</a></div>`;
+
+function lon(p){return signs.indexOf(p.sign)*30+(p.degree_in_sign||0);}
 function navamsaSign(p){return signs[Math.floor(lon(p)/(30/9))%12];}
-function makeChart(cells,title){let c='<div class="chart"><div class="cell center">🪔 '+title+'</div>';order.forEach(s=>{c+=`<div class="cell" style="grid-row:${pos[s][0]};grid-column:${pos[s][1]}"><b>${rasi[s]}</b>${cells[s].join("<br>")}</div>`});return c+'</div>';}
-async function getKundli(dob,time,place){let geo=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(place)).then(r=>r.json());if(!geo.length)throw"place";return await fetch(`https://navagraha.app/api/v1/kundli?dob=${dob}&tob=${time}&lat=${geo[0].lat}&lon=${geo[0].lon}&tz=Asia/Kolkata`).then(r=>r.json());}
-function kujaText(d){let mars=d.planets.find(p=>p.name==="Mars");return [1,2,4,7,8,12].includes(mars.house)?"కుజ దోష సూచన ఉంది (కుజుడు "+mars.house+"వ భావంలో)":"కుజ దోషం లేదు";}
-function findScore(m){let keys=["total","total_score","score","guna_score","total_guna","points","obtained"];for(let k of keys){if(typeof m[k]==="number")return m[k];}for(let k in m){if(m[k]&&typeof m[k]==="object"){let v=findScore(m[k]);if(v!==null)return v;}}return null;}
-function kootaItems(m){let src=m.kootas||m.ashtakoota||m.breakdown||m.details||null;if(!src)return[];return Array.isArray(src)?src:Object.entries(src).map(([k,v])=>({name:k,...(typeof v==="object"?v:{score:v})}));}
-function kootaKey(it){return String(it.name||it.koota||"").toLowerCase().replaceAll(" ","_");}
-function kootaChips(items){return '<div class="koota-grid">'+items.map(it=>{let info=kootaInfo[kootaKey(it)]||[it.name||it.koota||"కూటం",""];let score=it.score??it.points??it.obtained??"";let max=it.max??it.maximum??it.out_of??"";return `<div class="koota-chip">${info[0]}<span>${score}${max?" / "+max:""}</span></div>`;}).join("")+"</div>";}
-function kootaDetail(items){return items.map(it=>{let info=kootaInfo[kootaKey(it)]||[it.name||it.koota||"కూటం",""];let score=Number(it.score??it.points??it.obtained??0);let max=Number(it.max??it.maximum??it.out_of??0);let ratio=max?score/max:0;let word=ratio>=0.75?"✅ బలంగా ఉంది":ratio>=0.5?"🌿 సాధారణంగా బాగుంది":ratio>0?"🪔 కొంచెం తక్కువ, ఓర్పుతో సరిచేసుకోవచ్చు":"⚠️ తక్కువగా ఉంది, ఈ విషయంలో జాగ్రత్త అవసరం";return `<p><b>${info[0]} (${score}${max?" / "+max:""}):</b> ${info[1]} గురించి చూస్తుంది. ${word}.</p>`;}).join("");}
-function heartHTML(score){let pct=Math.round(score/36*100);let face=score>=36?"🤩":score>=33?"😍":score>=24?"😊":score>=18?"🙂":score>=14?"😐":"😟";let y=100-pct;return `<div class="heart-wrap"><div class="heart-face">${face}</div><svg class="heart-svg" viewBox="0 0 100 92"><defs><clipPath id="heartClip"><path d="M50 84 C20 62 6 44 6 27 C6 12 17 4 29 4 C39 4 47 10 50 18 C53 10 61 4 71 4 C83 4 94 12 94 27 C94 44 80 62 50 84 Z"/></clipPath></defs><g clip-path="url(#heartClip)"><rect x="0" y="0" width="100" height="92" fill="#fecdd3"/><rect x="0" y="${y*0.92}" width="100" height="${pct*0.92}" fill="#e11d48"/></g><path d="M50 84 C20 62 6 44 6 27 C6 12 17 4 29 4 C39 4 47 10 50 18 C53 10 61 4 71 4 C83 4 94 12 94 27 C94 44 80 62 50 84 Z" fill="none" stroke="#881337" stroke-width="2.5"/></svg><div class="heart-text"><div class="big">${score} / 36</div><div class="small">${pct}% పొంతన</div></div></div>`;}
-function yogaDosha(d){let P={};d.planets.forEach(p=>P[p.name]=p);let yogas=[],doshas=[];let diff=(a,b)=>((signs.indexOf(P[a].sign)-signs.indexOf(P[b].sign)+12)%12)+1;if([1,4,7,10].includes(diff("Jupiter","Moon")))yogas.push("గజకేసరి యోగం: గౌరవం, తెలివికి మంచిది.");if(P.Sun.sign===P.Mercury.sign)yogas.push("బుధాదిత్య యోగం: తెలివి, మాట బలం.");if(P.Moon.sign===P.Mars.sign)yogas.push("చంద్ర మంగళ యోగం: సంపాదన పట్టుదల.");if([2,11].includes(P.Venus.house)||[2,11].includes(P.Jupiter.house))yogas.push("ధన యోగ సూచన: శుక్రుడు లేదా గురువు ధన, లాభ భావాల్లో ఉన్నాడు.");if([1,4,7,10].includes(P.Jupiter.house))yogas.push("గురు కేంద్ర యోగం: రక్షణ, జ్ఞానం.");if([1,2,4,7,8,12].includes(P.Mars.house))doshas.push("కుజ దోష సూచన: కుజుడు "+P.Mars.house+"వ భావంలో ఉన్నాడు.");let rahu=lon(P.Rahu),others=d.planets.filter(p=>!["Rahu","Ketu"].includes(p.name));if(others.every(p=>((lon(p)-rahu+360)%360)<180)||others.every(p=>((lon(p)-rahu+360)%360)>180))doshas.push("కాలసర్ప దోష సూచన: గ్రహాలన్నీ రాహు, కేతువుల మధ్య ఉన్నాయి.");if(P.Saturn.house===7)doshas.push("శని 7వ భావంలో: వివాహంలో ఓర్పు అవసరం.");if(!yogas.length)yogas.push("ప్రధాన యోగాలు స్పష్టంగా కనిపించలేదు.");if(!doshas.length)doshas.push("ప్రధాన దోషాలు స్పష్టంగా కనిపించలేదు.");return{yogas,doshas};}
-function lifeText(d,gender){let P={};d.planets.forEach(p=>P[p.name]=p);let lagnaIndex=signs.indexOf(d.lagna.sign);let houseSign=h=>signs[(lagnaIndex+h-1)%12];let inHouse=h=>d.planets.filter(p=>p.house===h).map(p=>graha[p.name]).join(", ")||"గ్రహం లేదు";let lordHouse=h=>{let lord=lordOf[houseSign(h)];return graha[lord]+" "+P[lord].house+"వ భావంలో";};let karaka=gender==="స్త్రీ"?"గురువు":"శుక్రుడు";let karakaPlanet=gender==="స్త్రీ"?P.Jupiter:P.Venus;return `<p><b>💍 వివాహ యోగం:</b> 7వ భావం ${rasi[houseSign(7)]}, అందులో ${inHouse(7)}. 7వ భావాధిపతి ${lordHouse(7)}. ${karaka} ${karakaPlanet.house}వ భావంలో ఉన్నాడు.</p><p><b>💼 ఉద్యోగం, వ్యాపారం:</b> 10వ భావం ${rasi[houseSign(10)]}, అందులో ${inHouse(10)}. 10వ భావాధిపతి ${lordHouse(10)}.</p><p><b>💰 ధనయోగం:</b> 2వ భావంలో ${inHouse(2)}, 11వ భావంలో ${inHouse(11)}.</p><p><b>👶 సంతాన యోగం:</b> 5వ భావం ${rasi[houseSign(5)]}, అందులో ${inHouse(5)}. గురువు ${P.Jupiter.house}వ భావంలో ఉన్నాడు.</p><p><b>🩺 ఆరోగ్య సూచన:</b> లగ్నాధిపతి ${lordHouse(1)}. 6వ భావంలో ${inHouse(6)}. ఇది వైద్య సలహా కాదు.</p><p><b>✈️ విదేశీ ప్రయాణం:</b> 12వ భావంలో ${inHouse(12)}, 9వ భావంలో ${inHouse(9)}. రాహువు ${P.Rahu.house}వ భావంలో ఉన్నాడు.</p>`;}
-function gocharaText(d,t){if(!t||!t.planets)return"<p>గోచారం data రాలేదు.</p>";let T={};t.planets.forEach(p=>T[p.name]=p);let fromMoon=sign=>((signs.indexOf(sign)-signs.indexOf(d.moon.sign)+12)%12)+1;let saturnHouse=fromMoon(T.Saturn.sign),jupiterHouse=fromMoon(T.Jupiter.sign),rahuHouse=fromMoon(T.Rahu.sign);let sade=[12,1,2].includes(saturnHouse)?"ఏలినాటి శని సూచన ఉంది, ఓర్పు ముఖ్యం.":"ఏలినాటి శని లేదు.";return `<p><b>శని గోచారం:</b> ${rasi[T.Saturn.sign]}లో, రాశి నుంచి ${saturnHouse}వ స్థానంలో. ${sade}</p><p><b>గురు గోచారం:</b> ${rasi[T.Jupiter.sign]}లో, రాశి నుంచి ${jupiterHouse}వ స్థానంలో.</p><p><b>రాహు గోచారం:</b> ${rasi[T.Rahu.sign]}లో, రాశి నుంచి ${rahuHouse}వ స్థానంలో.</p>`;}
-function fmt(date){return date.toISOString().slice(0,10);}
-function addYears(date,years){return new Date(date.getTime()+years*365.25*24*60*60*1000);}
-function dashaTimeline(d,dob,time){const seq=[["Ketu",7],["Venus",20],["Sun",6],["Moon",10],["Mars",7],["Rahu",18],["Jupiter",16],["Saturn",19],["Mercury",17]];let moonLon=lon(d.moon),nakIndex=Math.floor(moonLon/(360/27)),startLordIndex=nakIndex%9;let elapsedFraction=(moonLon%(360/27))/(360/27);let birth=new Date(dob+"T"+time+":00"),limit=addYears(birth,100),html="",cursor=new Date(birth);for(let i=0;cursor<limit;i++){let [lord,years]=seq[(startLordIndex+i)%9];let mahaYears=i===0?years*(1-elapsedFraction):years;let mahaStart=new Date(cursor),mahaEnd=addYears(cursor,mahaYears);let antarHtml="",antarCursor=new Date(mahaStart);for(let j=0;j<9;j++){let [aLord,aYears]=seq[(startLordIndex+i+j)%9];let antarStart=new Date(antarCursor),antarEnd=addYears(antarCursor,years*aYears/120);if(antarEnd>birth&&antarStart<limit){let showStart=antarStart<birth?birth:antarStart;antarHtml+=`<p>${graha[lord]} - ${graha[aLord]}: ${fmt(showStart)} నుంచి ${fmt(antarEnd)} వరకు</p>`;}antarCursor=antarEnd;}html+=`<details><summary>${graha[lord]} మహాదశ: ${fmt(mahaStart)} నుంచి ${fmt(mahaEnd)} వరకు</summary>${antarHtml}</details>`;cursor=mahaEnd;}return html;}
-document.getElementById("astroForm").addEventListener("submit",async function(e){e.preventDefault();const name=document.getElementById("name").value,gender=document.getElementById("gender").value,dob=document.getElementById("dob").value,time=document.getElementById("birthTime").value,place=document.getElementById("place").value,result=document.getElementById("result");result.innerHTML="<p>జాతకం లెక్కిస్తున్నాను...</p>";try{let d=await getKundli(dob,time,place);let t=null;try{t=await fetch("https://navagraha.app/api/v1/transits").then(r=>r.json());}catch(e){}let cells={};order.forEach(s=>cells[s]=[]);d.planets.forEach(p=>cells[p.sign].push(graha[p.name]||p.name));cells[d.lagna.sign].unshift("లగ్నం");let d9={};order.forEach(s=>d9[s]=[]);d.planets.forEach(p=>d9[navamsaSign(p)].push(graha[p.name]||p.name));let d9Lagna=navamsaSign(d.lagna);d9[d9Lagna].unshift("లగ్నం");let lagnaIndex=signs.indexOf(d.lagna.sign),bhavaHtml="";for(let i=1;i<=12;i++){let sign=signs[(lagnaIndex+i-1)%12];let planets=d.planets.filter(p=>p.house===i).map(p=>graha[p.name]||p.name);bhavaHtml+=`<p><b>${i}వ భావం (${rasi[sign]}):</b> ${bhava[i]} ${planets.length?"— <b>"+planets.join(", ")+"</b>":""}</p>`;}let yd=yogaDosha(d),lord=dashaLord(d);result.innerHTML=`<h3>🪔 అంతర్యామి జాతకం</h3><h3>${name} గారి జాతకం</h3><p>${gender} | ${dob} | ${time} | ${place}</p><button onclick="downloadPDF()">📄 PDF Download</button><p>🌟 నక్షత్రం: <b>${nak[d.moon.nakshatra]||d.moon.nakshatra}</b> - ${d.moon.pada}వ పాదం</p><p>🌙 రాశి: <b>${rasi[d.moon.sign]}</b></p><p>⬆️ లగ్నం: <b>${rasi[d.lagna.sign]}</b></p><p>🕰️ ప్రస్తుత దశ: <b>${dashaText(d)}</b></p><h3>జన్మ చక్రం D1</h3>${makeChart(cells,"జన్మ చక్రం")}<h3>నవాంశ చక్రం D9</h3><p>నవాంశ లగ్నం: <b>${rasi[d9Lagna]}</b></p>${makeChart(d9,"నవాంశం")}<div class="left"><h3>🪐 గ్రహస్థితులు</h3>${d.planets.map(p=>`<p><b>${graha[p.name]||p.name}:</b> ${rasi[p.sign]}, ${p.house}వ భావం, నవాంశంలో ${rasi[navamsaSign(p)]}</p>`).join("")}<h3>🏠 12 భావాల విశ్లేషణ</h3>${bhavaHtml}<h3>🕰️ దశలు, అంతర్దశలు (100 సంవత్సరాలు)</h3>${dashaTimeline(d,dob,time)}<h3>✨ యోగాలు</h3>${yd.yogas.map(y=>`<p>✅ ${y}</p>`).join("")}<h3>⚠️ దోషాలు</h3>${yd.doshas.map(y=>`<p>🔸 ${y}</p>`).join("")}<h3>🌿 జీవిత అంశాలు</h3>${lifeText(d,gender)}<h3>🔭 ప్రస్తుత గోచారం</h3>${gocharaText(d,t)}<h3>🪔 పరిహారాలు, సాధన</h3><p><b>ప్రస్తుత దశ కోసం:</b> ${parihara[lord]||"ధ్యానం, ఆత్మవిచారణ."}</p><p>రోజూ 10 నిమిషాలు మౌనంగా కూర్చుని, "నేను ఎవరు?" అని గమనించడం అంతర్యామి సాధన.</p><h3>🪔 జాతక వివరణ</h3><p><b>లగ్నం:</b> ${lagnaText[d.lagna.sign]}</p><p><b>రాశి:</b> ${rasiText[d.moon.sign]}</p><p>ఇది సాధారణ వివరణ మాత్రమే, భవిష్యత్తు నీ చేతుల్లోనే ఉంది.</p><button onclick="downloadPDF()">📄 PDF Download</button></div>`;result.scrollIntoView({behavior:"smooth",block:"start"});}catch(err){result.innerHTML="<p>Place dorakaledhu, English lo oor peru try cheyyi.</p>";}});
-document.getElementById("matchForm").addEventListener("submit",async function(e){e.preventDefault();const boyName=document.getElementById("boyName").value,girlName=document.getElementById("girlName").value;const result=document.getElementById("matchResult");result.innerHTML="<p>💍 పొంతన లెక్కిస్తున్నాను...</p>";try{let boy=await getKundli(document.getElementById("boyDob").value,document.getElementById("boyTime").value,document.getElementById("boyPlace").value);let girl=await getKundli(document.getElementById("girlDob").value,document.getElementById("girlTime").value,document.getElementById("girlPlace").value);let m=await fetch("https://navagraha.app/api/v1/match?boy_nakshatra="+encodeURIComponent(boy.moon.nakshatra)+"&girl_nakshatra="+encodeURIComponent(girl.moon.nakshatra)).then(r=>r.json());let score=findScore(m),items=kootaItems(m);let verdict=score>=36?"🤩 పూర్తి పొంతన, అద్భుతం!":score>=24?"🌟 చాలా బాగుంది":score>=18?"🌿 బాగుంది":score>=14?"🪔 సాధారణం":"⚠️ తక్కువగా ఉంది, పెద్దలను, జ్యోతిష్యుడిని సంప్రదించండి";result.innerHTML=`<h3>💍 ${boyName} ❤️ ${girlName}</h3>${heartHTML(score)}<p>${verdict}</p><button onclick="downloadMatchPDF()">📄 PDF Download</button>${kootaChips(items)}<div class="match-note"><h3>🪔 పొంతన వివరణ</h3><p>🤵 <b>${boyName}:</b> ${nak[boy.moon.nakshatra]||boy.moon.nakshatra} నక్షత్రం, ${rasi[boy.moon.sign]} రాశి. ${kujaText(boy)}.</p><p>👰 <b>${girlName}:</b> ${nak[girl.moon.nakshatra]||girl.moon.nakshatra} నక్షత్రం, ${rasi[girl.moon.sign]} రాశి. ${kujaText(girl)}.</p>${kootaDetail(items)}<p>మొత్తంగా <b>${score} / 36</b> గుణాలు వచ్చాయి. సాధారణంగా 18 పైన కనీసం, 24 పైన చాలా బాగుందని చూస్తారు.</p><p>Points కంటే ఇద్దరి మనసులు, గౌరవం, నమ్మకం, ఓర్పే ముఖ్యం. తక్కువ వచ్చిన కూటాల విషయంలో ఇద్దరూ అర్థం చేసుకుని నడుచుకుంటే జీవితం బాగుంటుంది. 🪔</p></div><br><button onclick="downloadMatchPDF()">📄 PDF Download</button>`;result.scrollIntoView({behavior:"smooth",block:"start"});}catch(err){result.innerHTML="<p>Place dorakaledhu, English lo oor peru try cheyyi.</p>";}});
+function fmt(d){return d.toISOString().slice(0,10);}
+function addYears(d,y){return new Date(d.getTime()+y*365.25*24*60*60*1000);}
+function dignity(p){let d=dignityText[LANG];
+  if(exalt[p.name]===p.sign)return{t:d.exalt,s:3};
+  if(debil[p.name]===p.sign)return{t:d.debil,s:-3};
+  if(own[p.name].includes(p.sign))return{t:d.own,s:2};
+  let lord=lordOf[p.sign];
+  if(friends[p.name].includes(lord))return{t:d.friend,s:1};
+  if(enemies[p.name].includes(lord))return{t:d.enemy,s:-1};
+  return{t:d.neutral,s:0};}
+function sthanaType(h){let d=dignityText[LANG],x=[];
+  if([1,4,7,10].includes(h))x.push(d.kendra);
+  if([1,5,9].includes(h))x.push(d.kona);
+  if([6,8,12].includes(h))x.push(d.dusthana);
+  if([3,6,10,11].includes(h))x.push(d.upachaya);
+  if([2,7].includes(h))x.push(d.maraka);
+  return x.join(", ")||d.normal;}
+function makeChart(cells,title){let c='<div class="chart"><div class="cell center">🪔 '+title+'</div>';order.forEach(s=>{c+=`<div class="cell" style="grid-row:${pos[s][0]};grid-column:${pos[s][1]}"><b>${R(s)}</b>${cells[s].join("<br>")}</div>`;});return c+"</div>";}
+async function getKundli(dob,time,place){
+  let geo=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(place)).then(r=>r.json());
+  if(!geo.length)throw"place";
+  return await fetch(`https://navagraha.app/api/v1/kundli?dob=${dob}&tob=${time}&lat=${geo[0].lat}&lon=${geo[0].lon}&tz=Asia/Kolkata`).then(r=>r.json());}
+function dashaPeriods(d,dob,time){
+  const seq=[["Ketu",7],["Venus",20],["Sun",6],["Moon",10],["Mars",7],["Rahu",18],["Jupiter",16],["Saturn",19],["Mercury",17]];
+  let nakIndex=nakOrder.indexOf(d.moon.nakshatra),moonLon=lon(d.moon);
+  if(nakIndex<0)nakIndex=Math.floor(moonLon/(360/27));
+  let start=nakIndex%9,frac=(moonLon%(360/27))/(360/27);
+  if(Math.floor(moonLon/(360/27))!==nakIndex)frac=((d.moon.pada||1)-0.5)/4;
+  let birth=new Date(dob+"T"+time+":00"),limit=addYears(birth,100);
+  let cursor=addYears(birth,-frac*seq[start][1]),periods=[];
+  for(let i=0;cursor<limit;i++){
+    let [lord,years]=seq[(start+i)%9],mStart=new Date(cursor),mEnd=addYears(cursor,years),antars=[],aCursor=new Date(mStart);
+    for(let j=0;j<9;j++){let [aLord,aYears]=seq[(start+i+j)%9],aStart=new Date(aCursor),aEnd=addYears(aCursor,years*aYears/120);antars.push({lord:aLord,start:aStart,end:aEnd});aCursor=aEnd;}
+    periods.push({lord,start:mStart,end:mEnd,antars});cursor=mEnd;}
+  return{periods,birth,limit};}
+function whenPlanet(periods,birth,planets){let out=[];periods.forEach(p=>{if(planets.includes(p.lord)&&p.end>birth)out.push(`${G(p.lord)} ${t("mahadasha")} (${fmt(p.start<birth?birth:p.start)} ${t("from")} ${fmt(p.end)} ${t("until")})`);});return out.length?out.join(", "):t("dashaFar");}
+function dashaHTML(periods,birth,limit){let now=new Date();
+  return periods.filter(p=>p.end>birth&&p.start<limit).map(p=>{
+    let antar=p.antars.filter(a=>a.end>birth).map(a=>`<p><b>${G(p.lord)} - ${G(a.lord)}:</b> ${fmt(a.start<birth?birth:a.start)} ${t("from")} ${fmt(a.end)} ${t("until")}${now>=a.start&&now<a.end?" "+t("running"):""}<br>${dashaText[LANG][a.lord]}</p>`).join("");
+    return `<details ${now>=p.start&&now<p.end?"open":""}><summary>${G(p.lord)} ${t("mahadasha")}: ${fmt(p.start<birth?birth:p.start)} ${t("from")} ${fmt(p.end)} ${t("until")}</summary><p>${dashaText[LANG][p.lord]}</p>${antar}</details>`;}).join("");}
+function grahaHTML(d,P){let lagnaIndex=signs.indexOf(d.lagna.sign),dt=dignityText[LANG];
+  return d.planets.map(p=>{let dig=dignity(p),lordHouses=[];
+    for(let h=1;h<=12;h++){if(lordOf[signs[(lagnaIndex+h-1)%12]]===p.name)lordHouses.push(h);}
+    let balam=dig.s>=2?dt.balamStrong:dig.s<=-2?dt.balamWeak:dig.s===1?dt.balamFriend:dig.s===-1?dt.balamEnemy:dt.balamMid;
+    return `<details><summary>${G(p.name)}: ${R(p.sign)}, ${p.house}${t("house")} (${sthanaType(p.house)}), ${dig.t}, ${t("inNavamsa")} ${R(navamsaSign(p))}</summary>
+    <p><b>${t("karakatva")}:</b> ${karakaText[LANG][p.name]}</p>
+    <p><b>${t("result")}:</b> ${G(p.name)} ${p.house}${t("inHouse")} ${bhavaText[LANG][p.house]}. ${balam}</p>
+    ${lordHouses.length?`<p><b>${t("lordship")}:</b> ${t("lordText")} ${lordHouses.join(", ")}${t("lordText2")} ${lordHouses.map(h=>bhavaText[LANG][h]).join("; ")} ${t("lordText3")}</p>`:""}
+    <p><b>${t("dashaResult")}:</b> ${G(p.name)} ${t("inDasha")} ${dashaText[LANG][p.name]}</p>
+    <p><b>${t("parihara")}:</b> ${pariharaText[LANG][p.name]}</p></details>`;}).join("");}
+function bhavaHTML(d,P){let lagnaIndex=signs.indexOf(d.lagna.sign),html="";
+  for(let h=1;h<=12;h++){let sign=signs[(lagnaIndex+h-1)%12],lord=lordOf[sign],lordP=P[lord],inBhava=d.planets.filter(p=>p.house===h),score=dignity(lordP).s;
+    if([1,4,5,7,9,10,11].includes(lordP.house))score+=1;
+    if([6,8,12].includes(lordP.house))score-=1;
+    inBhava.forEach(p=>score+=dignity(p).s>0?1:dignity(p).s<0?-1:0);
+    let balam=score>=2?t("strong"):score<=-2?t("weak"):t("medium");
+    html+=`<details><summary>${h}${t("house")} (${R(sign)}) : ${bhavaText[LANG][h]} ${balam}</summary>
+    <p>${t("placeWord")}: ${sthanaType(h)}. ${t("bhavaLord")} ${G(lord)} ${lordP.house}${t("house")}, ${R(lordP.sign)} ${t("inWord")}, ${dignity(lordP).t}.</p>
+    <p>${t("planetsInBhava")}: ${inBhava.length?inBhava.map(p=>`${G(p.name)} (${dignity(p).t})`).join(", "):t("noPlanet")}.</p>
+    <p>${t("result")}: ${bhavaText[LANG][h]} ${score>=2?t("bhavaGood"):score<=-2?t("bhavaBad"):t("bhavaMid")} ${G(lord)} ${t("bhavaDasha")}</p></details>`;}
+  return html;}
+function yogaDoshaHTML(d,P,periods,birth){let yogas=[],doshas=[];
+  let diff=(a,b)=>((signs.indexOf(P[a].sign)-signs.indexOf(P[b].sign)+12)%12)+1;
+  let Y={te:["గజకేసరి యోగం","గౌరవం, తెలివి, మంచి పేరు.","బుధాదిత్య యోగం","తెలివి, మాట బలం, విద్య.","చంద్ర మంగళ యోగం","సంపాదన పట్టుదల.","ధన యోగం","ధనం, లాభం వచ్చే సూచన.","మహాపురుష యోగ సూచన","ఉచ్ఛలో కేంద్రంలో ఉన్నాడు.","కుజ దోషం","వివాహంలో కోపం, తొందరపాటు గమనించాలి.","కాలసర్ప దోష సూచన","ఆకస్మిక మార్పులు, ఆలస్యం తర్వాత ఎదుగుదల.","శని 7వ భావంలో","వివాహం, భాగస్వామ్యంలో ఓర్పు అవసరం.","నీచ స్థితి","బలహీనంగా ఉన్నాడు, ఆ గ్రహ విషయాల్లో కష్టం రావచ్చు."],
+  en:["Gajakesari Yoga","Honour, intelligence, good name.","Budhaditya Yoga","Intelligence, speech power, education.","Chandra Mangala Yoga","Earning determination.","Dhana Yoga","Sign of wealth and profit.","Mahapurusha Yoga sign","exalted in a kendra.","Kuja Dosha","Watch anger and haste in marriage.","Kala Sarpa Dosha sign","Sudden changes, growth after delay.","Saturn in 7th house","Patience needed in marriage and partnership.","Debilitated","is weak, difficulty may come in its matters."],
+  hi:["गजकेसरी योग","सम्मान, बुद्धि, अच्छा नाम।","बुधादित्य योग","बुद्धि, वाणी बल, शिक्षा।","चंद्र मंगल योग","कमाई का संकल्प।","धन योग","धन, लाभ का संकेत।","महापुरुष योग संकेत","उच्च में केंद्र में है।","कुज दोष","विवाह में क्रोध, जल्दबाज़ी देखें।","कालसर्प दोष संकेत","अचानक परिवर्तन, देरी के बाद उन्नति।","शनि 7वें भाव में","विवाह, साझेदारी में धैर्य आवश्यक।","नीच स्थिति","कमज़ोर है, उसके विषयों में कष्ट आ सकता है।"]}[LANG];
+  if([1,4,7,10].includes(diff("Jupiter","Moon")))yogas.push([Y[0],Y[1],["Jupiter","Moon"]]);
+  if(P.Sun.sign===P.Mercury.sign)yogas.push([Y[2],Y[3],["Sun","Mercury"]]);
+  if(P.Moon.sign===P.Mars.sign)yogas.push([Y[4],Y[5],["Moon","Mars"]]);
+  if([2,11].includes(P.Venus.house)||[2,11].includes(P.Jupiter.house))yogas.push([Y[6],Y[7],["Venus","Jupiter"]]);
+  d.planets.forEach(p=>{if(exalt[p.name]===p.sign&&[1,4,7,10].includes(p.house))yogas.push([Y[8],G(p.name)+" "+Y[9],[p.name]]);});
+  if([1,2,4,7,8,12].includes(P.Mars.house))doshas.push([Y[10],G("Mars")+" "+P.Mars.house+t("house")+". "+Y[11],["Mars"],"Mars"]);
+  let rahu=lon(P.Rahu),others=d.planets.filter(p=>!["Rahu","Ketu"].includes(p.name));
+  if(others.every(p=>((lon(p)-rahu+360)%360)<180)||others.every(p=>((lon(p)-rahu+360)%360)>180))
+    doshas.push([Y[12],Y[13],["Rahu","Ketu"],"Rahu"]);
+  if(P.Saturn.house===7)doshas.push([Y[14],Y[15],["Saturn"],"Saturn"]);
+  d.planets.forEach(p=>{if(debil[p.name]===p.sign)doshas.push([G(p.name)+" "+Y[16],G(p.name)+" "+Y[17],[p.name],p.name]);});
+  return{yHtml:yogas.length?yogas.map(y=>`<p>✅ <b>${y[0]}:</b> ${y[1]}<br>${t("fruitTime")}: ${whenPlanet(periods,birth,y[2])}</p>`).join(""):`<p>${t("noYoga")}</p>`,
+         dHtml:doshas.length?doshas.map(y=>`<p>🔸 <b>${y[0]}:</b> ${y[1]}<br>${t("hardTime")}: ${whenPlanet(periods,birth,y[2])}<br>🪔 ${t("parihara")}: ${pariharaText[LANG][y[3]]}</p>`).join(""):`<p>${t("noDosha")}</p>`};}
+
+document.getElementById("astroForm").addEventListener("submit",async function(e){
+  e.preventDefault();saveAstroDetails();
+  const result=document.getElementById("result");
+  result.innerHTML="<p>"+t("calculating")+"</p>";
+  try{
+    let d=await getKundli(F.dob.value,F.time.value,F.place.value);
+    let P={};d.planets.forEach(p=>P[p.name]=p);
+    let cells={},d9={};order.forEach(s=>{cells[s]=[];d9[s]=[];});
+    d.planets.forEach(p=>{cells[p.sign].push(G(p.name));d9[navamsaSign(p)].push(G(p.name));});
+    cells[d.lagna.sign].unshift(t("lagna"));d9[navamsaSign(d.lagna)].unshift(t("lagna"));
+    let {periods,birth,limit}=dashaPeriods(d,F.dob.value,F.time.value);
+    let now=new Date(),cur=periods.find(p=>now>=p.start&&now<p.end);
+    let curAntar=cur?cur.antars.find(a=>now>=a.start&&now<a.end):null;
+    const dashaLords=["Ketu","Venus","Sun","Moon","Mars","Rahu","Jupiter","Saturn","Mercury"];
+    let nakLord=dashaLords[nakOrder.indexOf(d.moon.nakshatra)%9];
+    let lagnaLord=lordOf[d.lagna.sign];
+    const dashaYears={Ketu:7,Venus:20,Sun:6,Moon:10,Mars:7,Rahu:18,Jupiter:16,Saturn:19,Mercury:17};
+    let dashaTotal=String(dashaYears[nakLord]).split("").reduce((a,b)=>a+Number(b),0);
+    while(dashaTotal>9)dashaTotal=String(dashaTotal).split("").reduce((a,b)=>a+Number(b),0);
+    let yd=yogaDoshaHTML(d,P,periods,birth);
+    result.innerHTML=`<h3>🪔 ${F.name.value}${t("chartOf")}</h3>
+    <p>${t(F.gender.value)} | ${F.dob.value} | ${F.time.value} | ${F.place.value}</p>
+    <button onclick="window.print()">${t("pdf")}</button>
+    ${contactHTML}
+    <p>🌟 ${t("nakshatra")}: <b>${N(d.moon.nakshatra)}</b> ${d.moon.pada}${t("pada")}</p>
+    <p>🌙 ${t("rashi")}: <b>${R(d.moon.sign)}</b> | ⬆️ ${t("lagna")}: <b>${R(d.lagna.sign)}</b></p>
+    <p>🕰️ ${t("curDasha")}: <b>${cur?G(cur.lord)+" "+t("mahadasha"):""}${curAntar?" - "+G(curAntar.lord)+" "+t("antardasha")+" ("+fmt(curAntar.end)+" "+t("until")+")":""}</b></p>
+    <h3>${t("birthChart")}</h3>${makeChart(cells,t("birthChart"))}
+    <h3>${t("navamsa")}</h3>${makeChart(d9,t("navamsa"))}
+    <div class="left">
+    <h3>${t("grahaHead")}</h3>${grahaHTML(d,P)}
+    <h3>${t("bhavaHead")}</h3>${bhavaHTML(d,P)}
+    <h3>${t("dashaHead")}</h3>${dashaHTML(periods,birth,limit)}
+    <h3>${t("yogaHead")}</h3>${yd.yHtml}
+    <h3>${t("doshaHead")}</h3>${yd.dHtml}
+    <h3>${t("stoneHead")}</h3>
+    <p><b>${t("lifeStone")}:</b> ${t("nakLord")} ${G(nakLord)} ${t("forWord")} ${stoneText[LANG][nakLord]}</p>
+    <p><b>${t("dashaStone")}:</b> ${cur?G(cur.lord)+" "+t("forWord")+" "+stoneText[LANG][cur.lord]:""}</p>
+    <p>${t("stoneNote")}</p>
+    <h3>${t("luckyHead")}</h3>
+    <p><b>${t("luckyNum")}:</b> ${luckyData[nakLord].num} (${t("nakLord")} ${G(nakLord)} ${t("basedOn")})</p>
+    <p><b>${t("luckyNum2")}:</b> ${dashaTotal} (${G(nakLord)} ${t("mahadasha")} ${dashaYears[nakLord]} ${t("years")}, ${t("totalWord")} ${dashaTotal})</p>
+    <p><b>${t("luckyDay")}:</b> ${luckyData[nakLord][LANG][0]}</p>
+    <p><b>${t("luckyDir")}:</b> ${luckyData[nakLord][LANG][1]}</p>
+    <h3>${t("stotraHead")}</h3>
+    <p>${t("lagnaLord")} ${G(lagnaLord)} ${t("stotraText")} <b>${stotraText[LANG][lagnaLord]}</b> ${t("stotraText2")}</p>
+    <h3>${t("pariharaHead")}</h3>
+    <p><b>${t("forCurDasha")}:</b> ${cur?pariharaText[LANG][cur.lord]:""}</p>
+    <p>${t("sadhana")}</p>
+    <p>${t("note")}</p>
+    ${contactHTML}
+    <button onclick="window.print()">${t("pdf")}</button></div>`;
+    result.scrollIntoView({behavior:"smooth"});
+  }catch(err){result.innerHTML="<p>"+t("placeError")+"</p>";}
+});
+
+document.getElementById("matchForm").addEventListener("submit",async function(e){
+  e.preventDefault();
+  const result=document.getElementById("matchResult");
+  result.innerHTML="<p>"+t("matchCalc")+"</p>";
+  try{
+    let boy=await getKundli(document.getElementById("boyDob").value,document.getElementById("boyTime").value,document.getElementById("boyPlace").value);
+    let girl=await getKundli(document.getElementById("girlDob").value,document.getElementById("girlTime").value,document.getElementById("girlPlace").value);
+    let m=await fetch("https://navagraha.app/api/v1/match?boy_nakshatra="+encodeURIComponent(boy.moon.nakshatra)+"&girl_nakshatra="+encodeURIComponent(girl.moon.nakshatra)).then(r=>r.json());
+    let score=m.total??m.total_score??m.score??m.guna_score??"";
+    result.innerHTML=`<h3>💍 ${document.getElementById("boyName").value} ❤️ ${document.getElementById("girlName").value}</h3>
+    <p style="font-size:34px"><b>${score} / 36</b></p>
+    <p>🤵 ${N(boy.moon.nakshatra)}, ${R(boy.moon.sign)} | 👰 ${N(girl.moon.nakshatra)}, ${R(girl.moon.sign)}</p>
+    <p>${score>=24?t("veryGood"):score>=18?t("good"):t("lowScore")}</p>
+    ${contactHTML}
+    <button onclick="window.print()">${t("pdf")}</button>`;
+  }catch(err){result.innerHTML="<p>"+t("placeError")+"</p>";}
+});
+
+function toggleMatch(){
+  let s=document.getElementById("matchSection");
+  if(s.style.display==="block"){s.style.display="none";}
+  else{s.style.display="block";s.scrollIntoView({behavior:"smooth"});}
+}
 </script>
+
 <script>
-const astroText={
-"జ్యోతిష దర్శిని":{en:"Astrology",hi:"ज्योतिष दर्शन",ta:"ஜோதிடம்",kn:"ಜ್ಯೋತಿಷ್ಯ",ml:"ജ്യോതിഷം",bn:"জ্যোতিষ",mr:"ज्योतिष दर्शन"},
-"మీ జన్మ రహస్యాలను తెలుసుకోండి":{en:"Discover your birth chart",hi:"अपनी जन्म कुंडली जानें",ta:"உங்கள் ஜாதகத்தை அறியுங்கள்",kn:"ನಿಮ್ಮ ಜನ್ಮ ಕುಂಡಲಿಯನ್ನು ತಿಳಿಯಿರಿ",ml:"നിങ്ങളുടെ ജാതകം അറിയുക",bn:"আপনার জন্মকুণ্ডলী জানুন",mr:"तुमची जन्मकुंडली जाणून घ्या"},
-"మీ జనన వివరాలను నమోదు చేయండి.":{en:"Enter your birth details.",hi:"अपना जन्म विवरण भरें।",ta:"உங்கள் பிறந்த விவரங்களை உள்ளிடுங்கள்.",kn:"ನಿಮ್ಮ ಜನನ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ.",ml:"നിങ്ങളുടെ ജനന വിവരങ്ങൾ നൽകുക.",bn:"আপনার জন্মের বিবরণ দিন।",mr:"तुमचा जन्म तपशील भरा."},
-"మీ పేరు":{en:"Your name",hi:"आपका नाम",ta:"உங்கள் பெயர்",kn:"ನಿಮ್ಮ ಹೆಸರು",ml:"നിങ്ങളുടെ പേര്",bn:"আপনার নাম",mr:"तुमचे नाव"},
-"లింగం":{en:"Gender",hi:"लिंग",ta:"பாலினம்",kn:"ಲಿಂಗ",ml:"ലിംഗം",bn:"লিঙ্গ",mr:"लिंग"},
-"పురుషుడు":{en:"Male",hi:"पुरुष",ta:"ஆண்",kn:"ಪುರುಷ",ml:"പുരുഷൻ",bn:"পুরুষ",mr:"पुरुष"},
-"స్త్రీ":{en:"Female",hi:"महिला",ta:"பெண்",kn:"ಮಹಿಳೆ",ml:"സ്ത്രീ",bn:"মহিলা",mr:"महिला"},
-"పుట్టిన తేదీ":{en:"Date of birth",hi:"जन्म तिथि",ta:"பிறந்த தேதி",kn:"ಜನ್ಮ ದಿನಾಂಕ",ml:"ജനന തീയതി",bn:"জন্ম তারিখ",mr:"जन्म तारीख"},
-"పుట్టిన సమయం":{en:"Time of birth",hi:"जन्म समय",ta:"பிறந்த நேரம்",kn:"ಜನ್ಮ ಸಮಯ",ml:"ജനന സമയം",bn:"জন্ম সময়",mr:"जन्म वेळ"},
-"పుట్టిన ప్రదేశం":{en:"Place of birth",hi:"जन्म स्थान",ta:"பிறந்த இடம்",kn:"ಜನ್ಮ ಸ್ಥಳ",ml:"ജനന സ്ഥലം",bn:"জন্মস্থান",mr:"जन्म ठिकाण"},
-"జాతకం చూపించు ✨":{en:"Show Horoscope ✨",hi:"कुंडली देखें ✨",ta:"ஜாதகம் காட்டு ✨",kn:"ಕುಂಡಲಿ ತೋರಿಸಿ ✨",ml:"ജാതകം കാണിക്കുക ✨",bn:"কুণ্ডলী দেখুন ✨",mr:"कुंडली पहा ✨"},
-"💍 వివాహ పొంతన":{en:"💍 Marriage Matching",hi:"💍 विवाह मिलान",ta:"💍 திருமண பொருத்தம்",kn:"💍 ವಿವಾಹ ಹೊಂದಾಣಿಕೆ",ml:"💍 വിവാഹ പൊരുത്തം",bn:"💍 বিবাহ মিল",mr:"💍 विवाह जुळणी"},
-"వరుడు, వధువు జనన వివరాలతో అష్టకూట పొంతన చూడండి.":{en:"Check Ashtakoota matching with birth details.",hi:"जन्म विवरण से अष्टकूट मिलान देखें।",ta:"பிறந்த விவரங்களுடன் அஷ்டகூட பொருத்தம் பாருங்கள்.",kn:"ಜನನ ವಿವರಗಳೊಂದಿಗೆ ಅಷ್ಟಕೂಟ ಹೊಂದಾಣಿಕೆ ನೋಡಿ.",ml:"ജനന വിവരങ്ങൾ ഉപയോഗിച്ച് അഷ്ടകൂട പൊരുത്തം നോക്കുക.",bn:"জন্মের বিবরণ দিয়ে অষ্টকূট মিল দেখুন।",mr:"जन्म तपशीलासह अष्टकूट जुळणी पहा."},
-"🤵 వరుడు":{en:"🤵 Groom",hi:"🤵 वर",ta:"🤵 மணமகன்",kn:"🤵 ವರ",ml:"🤵 വരൻ",bn:"🤵 বর",mr:"🤵 वर"},
-"👰 వధువు":{en:"👰 Bride",hi:"👰 वधू",ta:"👰 மணமகள்",kn:"👰 ವಧು",ml:"👰 വധു",bn:"👰 কনে",mr:"👰 वधू"},
-"పేరు":{en:"Name",hi:"नाम",ta:"பெயர்",kn:"ಹೆಸರು",ml:"പേര്",bn:"নাম",mr:"नाव"},
-"పొంతన చూపించు 💍":{en:"Show Matching 💍",hi:"मिलान देखें 💍",ta:"பொருத்தம் காட்டு 💍",kn:"ಹೊಂದಾಣಿಕೆ ತೋರಿಸಿ 💍",ml:"പൊരുത്തം കാണിക്കുക 💍",bn:"মিল দেখুন 💍",mr:"जुळणी पहा 💍"}
+const oldSetLang=setLang;
+let curLang=LANG, translating=false;
+const origText=new Map();
+const transCache=JSON.parse(localStorage.getItem("antaryami-trans")||"{}");
+async function translateOne(text,lang){
+  let key=lang+"|"+text;
+  if(transCache[key])return transCache[key];
+  try{
+    let r=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(text.slice(0,450))+"&langpair=te|"+lang).then(x=>x.json());
+    let out=r.responseData.translatedText||text;
+    transCache[key]=out;
+    localStorage.setItem("antaryami-trans",JSON.stringify(transCache));
+    return out;
+  }catch(e){return text;}
+}
+function textNodes(){
+  let walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+    if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+    if(["SCRIPT","STYLE","OPTION"].includes(n.parentNode.tagName))return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;}});
+  let nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  return nodes;
+}
+async function translateAll(lang){
+  if(translating)return;translating=true;
+  let nodes=textNodes();
+  nodes.forEach(n=>{if(!origText.has(n))origText.set(n,n.nodeValue);});
+  let texts=[...new Set(nodes.map(n=>origText.get(n).trim()))];
+  let map={};
+  for(let tx of texts){map[tx]=await translateOne(tx,lang);}
+  nodes.forEach(n=>{let o=origText.get(n);n.nodeValue=o.replace(o.trim(),map[o.trim()]||o.trim());});
+  translating=false;
+}
+function restoreOrig(){origText.forEach((v,n)=>{n.nodeValue=v;});origText.clear();}
+window.setLang=async function(l){
+  curLang=l;
+  document.getElementById("langSelect").value=l;
+  if(["te","en","hi"].includes(l)){restoreOrig();oldSetLang(l);}
+  else{restoreOrig();oldSetLang("te");document.getElementById("langSelect").value=l;await translateAll(l);}
 };
-function applyAstroLang(){let lang=localStorage.getItem("antaryami-lang")||"te";if(lang==="te")return;document.querySelectorAll("h1,h2,h3,label,button,p,option").forEach(el=>{let key=el.textContent.trim();if(astroText[key]&&astroText[key][lang])el.textContent=astroText[key][lang];});}
-applyAstroLang();
-</script>
-<script>
-const resultEn={
-"అంతర్యామి జాతకం":"Antaryami Horoscope","గారి జాతకం":"'s Horoscope","జాతకం లెక్కిస్తున్నాను...":"Calculating horoscope...","పొంతన లెక్కిస్తున్నాను...":"Calculating matching...",
-"నక్షత్రం":"Nakshatra","పాదం":"Pada","రాశి":"Rasi","లగ్నం":"Lagna","ప్రస్తుత దశ":"Current Dasha","మహాదశ":"Mahadasha","అంతర్దశ":"Antardasha","వరకు":"until","నుంచి":"from",
-"జన్మ చక్రం":"Birth Chart","నవాంశ చక్రం":"Navamsa Chart","నవాంశ లగ్నం":"Navamsa Lagna","నవాంశం":"Navamsa","నవాంశంలో":"in Navamsa",
-"గ్రహస్థితులు":"Planetary Positions","భావాల విశ్లేషణ":"House Analysis","దశలు, అంతర్దశలు":"Dashas and Antardashas","సంవత్సరాలు":"years",
-"యోగాలు":"Yogas","దోషాలు":"Doshas","జీవిత అంశాలు":"Life Areas","ప్రస్తుత గోచారం":"Current Transit","పరిహారాలు, సాధన":"Remedies and Practice","జాతక వివరణ":"Horoscope Explanation",
-"ప్రస్తుత దశ కోసం":"For the current dasha","వ భావంలో":"th House","వ భావం":"th House","భావాధిపతి":"house lord","భావం":"House","అందులో":"in it","గ్రహం లేదు":"no planet","ఉన్నాడు":"is placed","ఉంది":"is there",
-"మేషం":"Aries","వృషభం":"Taurus","మిథునం":"Gemini","కర్కాటకం":"Cancer","సింహం":"Leo","కన్య":"Virgo","తుల":"Libra","వృశ్చికం":"Scorpio","ధనుస్సు":"Sagittarius","మకరం":"Capricorn","కుంభం":"Aquarius","మీనం":"Pisces",
-"సూర్యుడు":"Sun","చంద్రుడు":"Moon","కుజుడు":"Mars","బుధుడు":"Mercury","గురువు":"Jupiter","శుక్రుడు":"Venus","శని":"Saturn","రాహువు":"Rahu","కేతువు":"Ketu",
-"అశ్విని":"Ashwini","భరణి":"Bharani","కృత్తిక":"Krittika","రోహిణి":"Rohini","మృగశిర":"Mrigashira","ఆరుద్ర":"Ardra","పునర్వసు":"Punarvasu","పుష్యమి":"Pushya","ఆశ్లేష":"Ashlesha","మఖ":"Magha","పుబ్బ":"Purva Phalguni","ఉత్తరాషాఢ":"Uttara Ashadha","పూర్వాషాఢ":"Purva Ashadha","ఉత్తరాభాద్ర":"Uttara Bhadrapada","పూర్వాభాద్ర":"Purva Bhadrapada","ఉత్తర":"Uttara Phalguni","హస్త":"Hasta","చిత్త":"Chitra","స్వాతి":"Swati","విశాఖ":"Vishakha","అనూరాధ":"Anuradha","జ్యేష్ఠ":"Jyeshtha","మూల":"Mula","శ్రవణం":"Shravana","ధనిష్ఠ":"Dhanishta","శతభిషం":"Shatabhisha","రేవతి":"Revati",
-"శరీరం, వ్యక్తిత్వం":"Body and personality","ధనం, కుటుంబం, వాక్కు":"Wealth, family and speech","ధైర్యం, తోబుట్టువులు":"Courage and siblings","ఇల్లు, తల్లి, సుఖం":"Home, mother and comfort","సంతానం, విద్య, తెలివి":"Children, education and intelligence","రోగం, శత్రువులు, అప్పులు":"Illness, enemies and debts","వివాహం, భాగస్వామ్యం":"Marriage and partnership","ఆయుష్షు, రహస్యాలు":"Longevity and secrets","అదృష్టం, తండ్రి, ధర్మం":"Luck, father and dharma","ఉద్యోగం, కర్మ, గౌరవం":"Career, karma and respect","లాభం, ఆదాయం, కోరికలు":"Gains, income and desires","వ్యయం, విదేశం, మోక్షం":"Expenses, foreign lands and liberation",
-"ధైర్యం, వేగం మీ బలం.":"Courage and speed are your strengths.","ఓర్పు, స్థిరత్వం మీ బలం.":"Patience and stability are your strengths.","తెలివి, మాట మీ బలం.":"Intelligence and speech are your strengths.","భావోద్వేగం, కుటుంబ ప్రేమ మీ బలం.":"Emotion and family love are your strengths.","ఆత్మవిశ్వాసం, నాయకత్వం మీ బలం.":"Confidence and leadership are your strengths.","క్రమశిక్షణ, విశ్లేషణ మీ బలం.":"Discipline and analysis are your strengths.","సమతుల్యత, సంబంధాలు మీ బలం.":"Balance and relationships are your strengths.","లోతు, పట్టుదల మీ బలం.":"Depth and determination are your strengths.","నిజాయితీ, జ్ఞానం మీ బలం.":"Honesty and wisdom are your strengths.","కష్టం, బాధ్యత మీ బలం.":"Hard work and responsibility are your strengths.","కొత్త ఆలోచనలు మీ బలం.":"New ideas are your strength.","దయ, ఆధ్యాత్మికత మీ బలం.":"Kindness and spirituality are your strengths.",
-"మనసు వేగంగా స్పందిస్తుంది.":"The mind reacts quickly.","మనసు స్థిరత్వాన్ని కోరుకుంటుంది.":"The mind seeks stability.","మనసు కొత్త విషయాల వైపు పరుగెడుతుంది.":"The mind runs towards new things.","మనసు భావాలతో నిండి ఉంటుంది.":"The mind is full of emotions.","మనసు గుర్తింపును కోరుకుంటుంది.":"The mind seeks recognition.","మనసు ప్రతిదీ సరిగ్గా ఉండాలని చూస్తుంది.":"The mind wants everything to be perfect.","మనసు ప్రశాంతత కోరుకుంటుంది.":"The mind seeks peace.","మనసు లోతుగా ఆలోచిస్తుంది.":"The mind thinks deeply.","మనసు స్వేచ్ఛ కోరుకుంటుంది.":"The mind seeks freedom.","మనసు బాధ్యతగా ఉంటుంది.":"The mind is responsible.","మనసు భిన్నంగా ఆలోచిస్తుంది.":"The mind thinks differently.","మనసు దయగా ఉంటుంది.":"The mind is kind.",
-"గజకేసరి యోగం: గౌరవం, తెలివికి మంచిది.":"Gajakesari Yoga: good for respect and intelligence.","బుధాదిత్య యోగం: తెలివి, మాట బలం.":"Budhaditya Yoga: intelligence and speech strength.","చంద్ర మంగళ యోగం: సంపాదన పట్టుదల.":"Chandra Mangala Yoga: determination in earning.","ధన యోగ సూచన: శుక్రుడు లేదా గురువు ధన, లాభ భావాల్లో ఉన్నాడు.":"Dhana Yoga indication: Venus or Jupiter is in wealth or gains houses.","గురు కేంద్ర యోగం: రక్షణ, జ్ఞానం.":"Guru Kendra Yoga: protection and wisdom.","కుజ దోష సూచన:":"Kuja Dosha indication:","కాలసర్ప దోష సూచన: గ్రహాలన్నీ రాహు, కేతువుల మధ్య ఉన్నాయి.":"Kala Sarpa Dosha indication: all planets are between Rahu and Ketu.","వివాహంలో ఓర్పు అవసరం.":"Patience is needed in marriage.","ప్రధాన యోగాలు స్పష్టంగా కనిపించలేదు.":"No major yogas are clearly seen.","ప్రధాన దోషాలు స్పష్టంగా కనిపించలేదు.":"No major doshas are clearly seen.",
-"వివాహ యోగం":"Marriage Yoga","ఉద్యోగం, వ్యాపారం":"Job and Business","ధనయోగం":"Wealth Yoga","సంతాన యోగం":"Children Yoga","ఆరోగ్య సూచన":"Health Indication","విదేశీ ప్రయాణం":"Foreign Travel","లగ్నాధిపతి":"Lagna lord","ఇది వైద్య సలహా కాదు.":"This is not medical advice.",
-"శని గోచారం":"Saturn Transit","గురు గోచారం":"Jupiter Transit","రాహు గోచారం":"Rahu Transit","లో, రాశి నుంచి":" , from Rasi","వ స్థానంలో":"th position","ఏలినాటి శని సూచన ఉంది, ఓర్పు ముఖ్యం.":"Sade Sati indication is there, patience is important.","ఏలినాటి శని లేదు.":"No Sade Sati.","గోచారం data రాలేదు.":"Transit data did not come.",
-"ఉదయం సూర్యుడికి నమస్కారం, తండ్రిని గౌరవించడం.":"Salute the Sun in the morning and respect your father.","తల్లిని గౌరవించడం, సోమవారం శివ స్మరణ.":"Respect your mother and remember Shiva on Mondays.","కోపాన్ని గమనించడం, మంగళవారం హనుమాన్ స్మరణ.":"Observe anger and remember Hanuman on Tuesdays.","బుధవారం విష్ణు స్మరణ, చదవడం.":"Remember Vishnu on Wednesdays and read.","గురువారం గురువులను గౌరవించడం, దానం.":"Respect teachers on Thursdays and donate.","శుక్రవారం లక్ష్మీ స్మరణ, కళను గౌరవించడం.":"Remember Lakshmi on Fridays and respect art.","శనివారం పేదవారికి సేవ, ఓర్పు, హనుమాన్ స్మరణ.":"Serve the poor on Saturdays, be patient and remember Hanuman.","దుర్గా స్మరణ, తొందరపాటు తగ్గించడం.":"Remember Durga and reduce haste.","గణపతి స్మరణ, ధ్యానం, ఆత్మవిచారణ.":"Remember Ganapati, meditate and do self-inquiry.","ధ్యానం, ఆత్మవిచారణ.":"Meditation and self-inquiry.",
-"రోజూ 10 నిమిషాలు మౌనంగా కూర్చుని, \"నేను ఎవరు?\" అని గమనించడం అంతర్యామి సాధన.":"Sitting silently for 10 minutes daily and observing \"Who am I?\" is Antaryami practice.",
-"ఇది సాధారణ వివరణ మాత్రమే, భవిష్యత్తు నీ చేతుల్లోనే ఉంది.":"This is only a general explanation, your future is in your hands.",
-"పొంతన వివరణ":"Matching Explanation","పొంతన":"Matching","కుజ దోష సూచన ఉంది":"Kuja Dosha indication is there","కుజ దోషం లేదు":"No Kuja Dosha","పూర్తి పొంతన, అద్భుతం!":"Complete matching, wonderful!","చాలా బాగుంది":"Very good","బాగుంది":"Good","సాధారణం":"Average","తక్కువగా ఉంది, పెద్దలను, జ్యోతిష్యుడిని సంప్రదించండి":"It is low, consult elders and an astrologer",
-"వర్ణం":"Varna","వశ్యం":"Vashya","తార":"Tara","యోని":"Yoni","గ్రహ మైత్రి":"Graha Maitri","గణం":"Gana","భకూటం":"Bhakoot","నాడి":"Nadi","కూటం":"Koota",
-"ఇద్దరి స్వభావం, గౌరవం, ఆధ్యాత్మిక దృష్టి":"nature, respect and spiritual outlook of both","ఒకరినొకరు అర్థం చేసుకోవడం, ఆకర్షణ":"understanding each other and attraction","ఆరోగ్యం, అదృష్టం, జీవితంలో సామరస్యం":"health, luck and harmony in life","శారీరక, మానసిక సాన్నిహిత్యం":"physical and mental closeness","మనసులు, ఆలోచనలు, స్నేహం":"minds, thoughts and friendship","స్వభావం, ప్రవర్తన, కోపతాపాలు":"nature, behaviour and temper","ప్రేమ, కుటుంబం, ధనం, సంతానం":"love, family, wealth and children","ఆరోగ్యం, సంతానం, వంశం":"health, children and lineage",
-"గురించి చూస్తుంది.":"is about.","బలంగా ఉంది":"It is strong","సాధారణంగా బాగుంది":"It is generally good","కొంచెం తక్కువ, ఓర్పుతో సరిచేసుకోవచ్చు":"A little low, can be adjusted with patience","తక్కువగా ఉంది, ఈ విషయంలో జాగ్రత్త అవసరం":"It is low, care is needed in this matter",
-"మొత్తంగా":"In total","గుణాలు వచ్చాయి. సాధారణంగా 18 పైన కనీసం, 24 పైన చాలా బాగుందని చూస్తారు.":"gunas are scored. Generally above 18 is minimum and above 24 is very good.",
-"Points కంటే ఇద్దరి మనసులు, గౌరవం, నమ్మకం, ఓర్పే ముఖ్యం. తక్కువ వచ్చిన కూటాల విషయంలో ఇద్దరూ అర్థం చేసుకుని నడుచుకుంటే జీవితం బాగుంటుంది.":"More than points, both minds, respect, trust and patience are important. If both understand each other in low scoring kootas, life will be good."
-};
-function translateResult(node){if((localStorage.getItem("antaryami-lang")||"te")!=="en")return;let walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);let keys=Object.keys(resultEn).sort((a,b)=>b.length-a.length);let texts=[];while(walker.nextNode())texts.push(walker.currentNode);texts.forEach(t=>{let v=t.nodeValue;keys.forEach(k=>{v=v.split(k).join(resultEn[k]);});t.nodeValue=v;});}
-new MutationObserver(()=>{translateResult(document.getElementById("result"));translateResult(document.getElementById("matchResult"));}).observe(document.body,{childList:true,subtree:true});
+let obsTimer;
+new MutationObserver(()=>{
+  if(!["ta","kn","ml","bn","mr"].includes(curLang)||translating)return;
+  clearTimeout(obsTimer);
+  obsTimer=setTimeout(()=>translateAll(curLang),600);
+}).observe(document.body,{childList:true,subtree:true});
 </script>
 </body>
 </html>
