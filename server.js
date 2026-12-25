@@ -21,7 +21,23 @@ const userSchema = new mongoose.Schema({
 });
 
 const User = mongoose.model("User", userSchema);
+const feedbackSchema = new mongoose.Schema({
+    name: { type: String, default: "పేరు ఇవ్వలేదు" },
+    rating: { type: Number, required: true },
+    text: { type: String, default: "" },
+    createdAt: { type: Date, default: Date.now }
+});
+const Feedback = mongoose.model("Feedback", feedbackSchema);
 
+const chatSchema = new mongoose.Schema({
+    userName: { type: String, default: "Guest" },
+    userEmail: { type: String, default: "" },
+    language: { type: String, default: "" },
+    question: { type: String, default: "" },
+    reply: { type: String, default: "" },
+    createdAt: { type: Date, default: Date.now }
+});
+const Chat = mongoose.model("Chat", chatSchema);
 app.post("/api/signup", async (req, res) => {
     try {
         const { name, email, password } = req.body;
@@ -151,13 +167,34 @@ app.post("/api/chat", async (req, res) => {
         res.status(500).json({ reply: "Server error vachindi" });
     }
 });
+app.post("/api/feedback", async (req, res) => {
+    try {
+        const { name, rating, text } = req.body;
+        if (!rating || rating < 1 || rating > 5) {
+            return res.status(400).json({ message: "Rating ivvu mawa" });
+        }
+        await new Feedback({ name: name || "పేరు ఇవ్వలేదు", rating: rating, text: text || "" }).save();
+        res.json({ message: "Feedback vachindi, dhanyavadalu" });
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({ message: "Feedback error vachindi" });
+    }
+});
 app.post("/api/admin/users", async (req, res) => {
     try {
         if (!process.env.ADMIN_PASSWORD || req.body.password !== process.env.ADMIN_PASSWORD) {
             return res.status(401).json({ message: "Admin password tappu" });
         }
         const users = await User.find().select("name email createdAt").sort({ createdAt: -1 });
-        res.json({ count: users.length, users: users });
+        const feedbacks = await Feedback.find().sort({ createdAt: -1 }).limit(100);
+        const chats = await Chat.find().sort({ createdAt: -1 }).limit(100);
+        const today = new Date(); today.setHours(0,0,0,0);
+        const todayUsers = users.filter(u => u.createdAt >= today).length;
+        const todayChats = await Chat.countDocuments({ createdAt: { $gte: today } });
+        const totalChats = await Chat.countDocuments();
+        const avgRating = feedbacks.length ? (feedbacks.reduce((s,f)=>s+f.rating,0)/feedbacks.length).toFixed(1) : 0;
+        res.json({ count: users.length, users, feedbacks, chats,
+            analytics: { todayUsers, todayChats, totalChats, totalFeedbacks: feedbacks.length, avgRating } });
     } catch (err) {
         console.log(err);
         res.status(500).json({ message: "Admin data error vachindi" });
