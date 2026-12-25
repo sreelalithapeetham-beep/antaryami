@@ -151,8 +151,19 @@ app.post("/api/chat", async (req, res) => {
         res.status(500).json({ reply: "Server error vachindi" });
     }
 });
-
-const PORT = process.env.PORT || 3000;
+app.post("/api/admin/users", async (req, res) => {
+    try {
+        if (!process.env.ADMIN_PASSWORD || req.body.password !== process.env.ADMIN_PASSWORD) {
+            return res.status(401).json({ message: "Admin password tappu" });
+        }
+        const users = await User.find().select("name email createdAt").sort({ createdAt: -1 });
+        res.json({ count: users.length, users: users });
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({ message: "Admin data error vachindi" });
+    }
+});
+const PORT = 3000;
 
 app.listen(PORT, () => {
     console.log(`ANTARYAMI Server running at http://localhost:${PORT}`);
