@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel | అంతర్యామి</title>
+<link href="https://fonts.googleapis.com/css2?family=Suranna&family=Mandali&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{background:#fff3d6;color:#4a1710;font-family:'Mandali',sans-serif;margin:0;padding:20px}
+.box{max-width:900px;margin:30px auto;background:linear-gradient(160deg,#fff8ec,#ffe4c7);border:3px solid #d97706;border-radius:24px;padding:28px;box-shadow:0 18px 40px #9a341226}
+h1{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;text-align:center;font-size:42px;margin:0 0 8px}
+p{text-align:center;font-weight:bold;color:#5b3a2e}
+input{width:100%;padding:14px;border:2px solid #fdba74;border-radius:14px;font-size:17px;font-family:'Mandali',sans-serif;margin:10px 0}
+button{width:100%;padding:14px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border:none;border-radius:14px;font-size:17px;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif}
+#count{display:none;text-align:center;font-size:24px;font-weight:bold;color:#7f1d1d;margin:22px 0 12px}
+table{display:none;width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+th{background:#7c2d12;color:#fde68a;padding:12px;text-align:left}
+td{padding:12px;border-top:1px solid #fed7aa;font-weight:bold;word-break:break-word}
+#msg{text-align:center;font-weight:bold;color:#b91c1c;margin-top:14px}
+@media(max-width:650px){.box{padding:20px 14px}h1{font-size:34px}th,td{padding:9px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🪔 Admin Panel</h1>
+<p>Register ayina valla data chudataniki admin password ivvu</p>
+<input type="password" id="adminPassword" placeholder="Admin password">
+<button onclick="loadUsers()">Data Chupinchu</button>
+<div id="msg"></div>
+<div id="count"></div>
+<table id="usersTable">
+<thead><tr><th>#</th><th>Peru</th><th>Email</th><th>Register Ayina Date</th></tr></thead>
+<tbody id="usersBody"></tbody>
+</table>
+</div>
+<script>
+async function loadUsers(){
+const password=document.getElementById("adminPassword").value;
+const msg=document.getElementById("msg");
+msg.textContent="Data theesthunnanu...";
+try{
+const res=await fetch("/api/admin/users",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({password:password})
+});
+const data=await res.json();
+if(!res.ok){msg.textContent=data.message;return;}
+msg.textContent="";
+const count=document.getElementById("count");
+count.style.display="block";
+count.textContent="👥 Mottam Register Ayina Vallu: "+data.count;
+const body=document.getElementById("usersBody");
+body.innerHTML="";
+data.users.forEach((user,index)=>{
+const row=document.createElement("tr");
+const date=user.createdAt?new Date(user.createdAt).toLocaleDateString("en-IN"):"-";
+row.innerHTML="<td>"+(index+1)+"</td><td></td><td></td><td>"+date+"</td>";
+row.children[1].textContent=user.name;
+row.children[2].textContent=user.email;
+body.appendChild(row);
+});
+document.getElementById("usersTable").style.display="table";
+}catch(err){
+msg.textContent="Server error vachindi, malli try cheyyi";
+}
+}
+</script>
+</body>
+</html>
