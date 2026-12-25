@@ -8,34 +8,45 @@
 <style>
 *{box-sizing:border-box}
 body{background:#fff3d6;color:#4a1710;font-family:'Mandali',sans-serif;margin:0;padding:20px}
-.box{max-width:900px;margin:30px auto;background:linear-gradient(160deg,#fff8ec,#ffe4c7);border:3px solid #d97706;border-radius:24px;padding:28px;box-shadow:0 18px 40px #9a341226}
+.box{max-width:1000px;margin:30px auto;background:linear-gradient(160deg,#fff8ec,#ffe4c7);border:3px solid #d97706;border-radius:24px;padding:28px;box-shadow:0 18px 40px #9a341226}
 h1{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;text-align:center;font-size:42px;margin:0 0 8px}
+h2{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;font-size:30px;margin:34px 0 10px}
 p{text-align:center;font-weight:bold;color:#5b3a2e}
 input{width:100%;padding:14px;border:2px solid #fdba74;border-radius:14px;font-size:17px;font-family:'Mandali',sans-serif;margin:10px 0}
 button{width:100%;padding:14px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border:none;border-radius:14px;font-size:17px;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif}
-#count{display:none;text-align:center;font-size:24px;font-weight:bold;color:#7f1d1d;margin:22px 0 12px}
-table{display:none;width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
-th{background:#7c2d12;color:#fde68a;padding:12px;text-align:left}
-td{padding:12px;border-top:1px solid #fed7aa;font-weight:bold;word-break:break-word}
 #msg{text-align:center;font-weight:bold;color:#b91c1c;margin-top:14px}
-@media(max-width:650px){.box{padding:20px 14px}h1{font-size:34px}th,td{padding:9px;font-size:14px}}
+#data{display:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.stat{background:#7c2d12;color:#fde68a;border-radius:16px;padding:16px;text-align:center;font-weight:bold;font-size:17px;line-height:1.7}
+.stat b{display:block;font-size:30px;color:#fff}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+th{background:#7c2d12;color:#fde68a;padding:12px;text-align:left}
+td{padding:12px;border-top:1px solid #fed7aa;font-weight:bold;word-break:break-word;vertical-align:top}
+.empty{background:#fff;border-radius:14px;padding:16px;font-weight:bold;text-align:center}
+@media(max-width:650px){.box{padding:20px 14px}h1{font-size:34px}.stats{grid-template-columns:1fr 1fr}th,td{padding:9px;font-size:14px}}
 </style>
 </head>
 <body>
 <div class="box">
 <h1>🪔 Admin Panel</h1>
-<p>Register ayina valla data chudataniki admin password ivvu</p>
+<p>Users, feedback, chat history chudataniki admin password ivvu</p>
 <input type="password" id="adminPassword" placeholder="Admin password">
-<button onclick="loadUsers()">Data Chupinchu</button>
+<button onclick="loadData()">Data Chupinchu</button>
 <div id="msg"></div>
-<div id="count"></div>
-<table id="usersTable">
-<thead><tr><th>#</th><th>Peru</th><th>Email</th><th>Register Ayina Date</th></tr></thead>
-<tbody id="usersBody"></tbody>
-</table>
+<div id="data">
+<div class="stats" id="stats"></div>
+<h2>👥 Register Ayina Vallu</h2>
+<div id="usersBox"></div>
+<h2>⭐ Feedback & Ratings</h2>
+<div id="feedbackBox"></div>
+<h2>💬 Chat History</h2>
+<div id="chatsBox"></div>
+</div>
 </div>
 <script>
-async function loadUsers(){
+function esc(t){const d=document.createElement("div");d.textContent=t||"";return d.innerHTML;}
+function dateText(d){return d?new Date(d).toLocaleString("en-IN"):"-";}
+async function loadData(){
 const password=document.getElementById("adminPassword").value;
 const msg=document.getElementById("msg");
 msg.textContent="Data theesthunnanu...";
@@ -48,20 +59,29 @@ body:JSON.stringify({password:password})
 const data=await res.json();
 if(!res.ok){msg.textContent=data.message;return;}
 msg.textContent="";
-const count=document.getElementById("count");
-count.style.display="block";
-count.textContent="👥 Mottam Register Ayina Vallu: "+data.count;
-const body=document.getElementById("usersBody");
-body.innerHTML="";
-data.users.forEach((user,index)=>{
-const row=document.createElement("tr");
-const date=user.createdAt?new Date(user.createdAt).toLocaleDateString("en-IN"):"-";
-row.innerHTML="<td>"+(index+1)+"</td><td></td><td></td><td>"+date+"</td>";
-row.children[1].textContent=user.name;
-row.children[2].textContent=user.email;
-body.appendChild(row);
-});
-document.getElementById("usersTable").style.display="table";
+const a=data.analytics||{};
+document.getElementById("stats").innerHTML=
+"<div class='stat'><b>"+data.count+"</b>Mottam Users</div>"+
+"<div class='stat'><b>"+(a.todayUsers||0)+"</b>Eroju Kotha Users</div>"+
+"<div class='stat'><b>"+(a.totalChats||0)+"</b>Mottam Chats</div>"+
+"<div class='stat'><b>"+(a.todayChats||0)+"</b>Eroju Chats</div>"+
+"<div class='stat'><b>"+(a.totalFeedbacks||0)+"</b>Feedbacks</div>"+
+"<div class='stat'><b>⭐ "+(a.avgRating||0)+"</b>Average Rating</div>";
+document.getElementById("usersBox").innerHTML=data.users.length?
+"<table><thead><tr><th>#</th><th>Peru</th><th>Email</th><th>Date</th></tr></thead><tbody>"+
+data.users.map((u,i)=>"<tr><td>"+(i+1)+"</td><td>"+esc(u.name)+"</td><td>"+esc(u.email)+"</td><td>"+dateText(u.createdAt)+"</td></tr>").join("")+
+"</tbody></table>":"<div class='empty'>Inka users leru</div>";
+const feedbacks=data.feedbacks||[];
+document.getElementById("feedbackBox").innerHTML=feedbacks.length?
+"<table><thead><tr><th>Peru</th><th>Rating</th><th>Feedback</th><th>Date</th></tr></thead><tbody>"+
+feedbacks.map(f=>"<tr><td>"+esc(f.name)+"</td><td>"+"⭐".repeat(f.rating)+" "+f.rating+"/5</td><td>"+esc(f.text)+"</td><td>"+dateText(f.createdAt)+"</td></tr>").join("")+
+"</tbody></table>":"<div class='empty'>Inka feedback raledhu</div>";
+const chats=data.chats||[];
+document.getElementById("chatsBox").innerHTML=chats.length?
+"<table><thead><tr><th>User</th><th>Question</th><th>Reply</th><th>Date</th></tr></thead><tbody>"+
+chats.map(c=>"<tr><td>"+esc(c.userName)+"<br>"+esc(c.userEmail)+"</td><td>"+esc(c.question)+"</td><td>"+esc(c.reply)+"</td><td>"+dateText(c.createdAt)+"</td></tr>").join("")+
+"</tbody></table>":"<div class='empty'>Inka chat history ledhu, chat.html nunchi save cheyyali</div>";
+document.getElementById("data").style.display="block";
 }catch(err){
 msg.textContent="Server error vachindi, malli try cheyyi";
 }

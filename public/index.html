@@ -186,12 +186,20 @@ box.scrollIntoView({behavior:"smooth",block:"center"});
 }
 let rating=0;
 function setRating(n){rating=n;document.querySelectorAll("#stars span").forEach((s,i)=>s.classList.toggle("on",i<n));}
-function sendFeedback(){
+async function sendFeedback(){
 if(!rating){alert("ముందు stars లో rating ఇవ్వండి");return;}
-let name=document.getElementById("feedbackName").value||"పేరు ఇవ్వలేదు";
+let name=document.getElementById("feedbackName").value||localStorage.getItem("name")||"పేరు ఇవ్వలేదు";
 let text=document.getElementById("feedbackText").value||"";
-let msg="Namaskaram, Antaryami Feedback%0AName: "+encodeURIComponent(name)+"%0ARating: "+rating+" / 5 stars%0AFeedback: "+encodeURIComponent(text);
-window.open("https://wa.me/919640153693?text="+msg,"_blank");
+try{
+const res=await fetch("/api/feedback",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({name:name,rating:rating,text:text})
+});
+const data=await res.json();
+alert(res.ok?"🪔 ధన్యవాదాలు, మీ feedback అందింది":data.message);
+if(res.ok){document.getElementById("feedbackText").value="";setRating(0);rating=0;}
+}catch(err){alert("Server error vachindi, malli try cheyyandi");}
 }
 const translations={
 te:{brand:"అంతర్యామి",caption:"మనసు దాటి, ఆత్మ వరకు",heading:"స్వాగతం అంతర్యామికి",line1:"నీ గురించి ప్రపంచాన్ని అడగకు...",line2:"మనసు దాటి, ఆత్మ వరకు!",description:"ఆత్మవిచారణ ద్వారా నీ నిజమైన స్వరూపాన్ని తెలుసుకునే ప్రయాణం.",mainButton:"ప్రయాణం ప్రారంభించు",journeyTitle:"జ్యోతిషం దారి చూపుతుంది, సాధన గమ్యానికి చేరుస్తుంది",card3Title:"జ్యోతిష దర్శిని",card3Text:"సంప్రదాయ జ్యోతిష జ్ఞానాన్ని తెలుసుకో.",card7Title:"వివాహ పొంతన",card7Text:"వరుడు, వధువు జాతక పొంతన, అన్యోన్యత తెలుసుకో.",card8Title:"శుభ ముహూర్తాలు",card8Text:"తారాబలం, చంద్రబలంతో శుభకార్యాలకు మంచి ముహూర్తాలు తెలుసుకో.",card6Title:"సాధనా పథం",card6Text:"రోజువారీ ఆత్మవిచారణ, సేవ, సాధనతో ముందుకు సాగు.",start:"ప్రారంభించండి →",footerLine:"🪔 నిన్ను నువ్వు తెలుసుకోవడమే నిజమైన ప్రయాణం",footerBrand:"అంతర్యామి",pageTitle:"అంతర్యామి | మనసు దాటి, ఆత్మ వరకు"},
