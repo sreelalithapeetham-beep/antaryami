@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="style.css">
 <link href="https://fonts.googleapis.com/css2?family=Suranna&family=Mandali&family=Noto+Sans+Telugu:wght@400;700&display=swap" rel="stylesheet">
 <style>
+*{box-sizing:border-box}
 body.home-page{background:#fff3d6;color:#4a1710;text-align:left;font-family:'Mandali','Noto Sans Telugu',sans-serif;margin:0}
 .top-header{max-width:1400px;margin:auto;padding:14px 25px 10px;display:grid;grid-template-columns:150px 1fr 150px;align-items:center}
 #logoImg{width:120px;height:120px;object-fit:cover;display:block;border-radius:22px;box-shadow:0 12px 28px #9a341233}
@@ -36,7 +37,7 @@ body.home-page{background:#fff3d6;color:#4a1710;text-align:left;font-family:'Man
 .shloka-strip .meaning{color:#92400e;font-weight:bold;line-height:1.8}
 .journey-title{text-align:center;color:#8b1e12;font-size:36px;padding:25px 20px 0;line-height:1.5;font-family:'Suranna',serif;font-weight:normal}
 .sections{display:grid;grid-template-columns:repeat(4,1fr);max-width:1400px;margin:auto;gap:16px;padding:30px 25px 55px}
-.sections .card{min-height:285px;padding:24px 16px;text-align:center;color:#4a1710;border:2px solid #ffffff;box-shadow:0 14px 30px #9a341233;cursor:pointer;transition:transform .25s;border-radius:20px}
+.sections .card{width:100%;max-width:none;margin:0;min-height:285px;padding:24px 16px;text-align:center;color:#4a1710;border:2px solid #ffffff;box-shadow:0 14px 30px #9a341233;cursor:pointer;transition:transform .25s;border-radius:20px}
 .sections .card:hover{transform:translateY(-8px)}
 .sections .card:nth-child(1){background:linear-gradient(160deg,#fde68a,#fbbf24)}
 .sections .card:nth-child(2){background:linear-gradient(160deg,#fbcfe8,#f472b6)}
@@ -50,7 +51,7 @@ body.home-page{background:#fff3d6;color:#4a1710;text-align:left;font-family:'Man
 .feedback-box h2{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;font-size:34px}
 .stars{font-size:42px;cursor:pointer;color:#d6c7a8;letter-spacing:6px}
 .stars span.on{color:#f59e0b}
-.feedback-box input,.feedback-box textarea{width:100%;box-sizing:border-box;padding:13px;margin:8px 0;border:2px solid #d97706;border-radius:14px;font-family:'Mandali',sans-serif;font-size:16px;background:#fff}
+.feedback-box input,.feedback-box textarea{width:100%;padding:13px;margin:8px 0;border:2px solid #d97706;border-radius:14px;font-family:'Mandali',sans-serif;font-size:16px;background:#fff}
 .home-page footer{background:#64150f;color:#fff8ec;text-align:center;padding:30px}
 @media(max-width:1100px){.sections{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){
@@ -64,8 +65,9 @@ body.home-page{background:#fff3d6;color:#4a1710;text-align:left;font-family:'Man
 #brand{font-size:42px}
 .caption{font-size:21px}
 .journey-title{font-size:28px}
-.sections{grid-template-columns:1fr 1fr;padding:22px 14px 45px}
-.sections .card{min-height:250px}
+.sections{grid-template-columns:1fr 1fr;gap:12px;padding:22px 14px 45px}
+.sections .card{width:100%;max-width:none;margin:0;min-height:250px;padding:20px 10px}
+.card h3{font-size:22px}
 }
 </style>
 </head>
