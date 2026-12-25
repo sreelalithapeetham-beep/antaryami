@@ -3,44 +3,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI అంతర్మిత్రుడు | అంతర్యామి</title>
+<title>అంతర్మిత్రుడు | అంతర్యామి</title>
 <link rel="stylesheet" href="style.css">
 <link href="https://fonts.googleapis.com/css2?family=Suranna&family=Mandali&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body.chat-page{background:#fff3d6;color:#4a1710;font-family:'Mandali',sans-serif;text-align:center}
-.chat-page header{max-width:1100px;margin:auto;color:#8b1e12;background:#fff3d6;font-family:'Suranna',serif;font-size:36px;text-align:left}
+body.chat-page{background:#fff3d6;color:#4a1710;font-family:'Mandali',sans-serif;text-align:center;margin:0}
+.top-header{max-width:1400px;margin:auto;padding:14px 25px 10px;display:grid;grid-template-columns:150px 1fr 150px;align-items:center}
+#logoImg{width:120px;height:120px;object-fit:cover;display:block;border-radius:22px;box-shadow:0 12px 28px #9a341233}
+.brand-box{text-align:center}
+#brand{color:#8b1e12;font-family:'Suranna',serif;font-size:64px;line-height:1.2}
+.caption{color:#9a3412;font-family:'Suranna',serif;font-size:28px;letter-spacing:1px}
+.menu-bar{position:relative;max-width:1400px;margin:6px auto 12px;padding:10px 25px;background:linear-gradient(135deg,#7c2d12,#b91c1c);border-radius:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 10px 24px #9a341233;text-align:left}
+.menu-bar a{color:#fff8ec;text-decoration:none;font-weight:bold;padding:9px 13px;border-radius:20px;cursor:pointer}
+.menu-bar a:hover{background:#ffffff33}
+.home-menu{position:relative}
+.home-dropdown{display:none;position:absolute;top:48px;left:0;z-index:20;min-width:250px;background:#fff8ec;border:3px solid #d97706;border-radius:18px;padding:10px;box-shadow:0 18px 36px #7c2d1244}
+.home-dropdown a{display:block;color:#7f1d1d;padding:12px 14px;border-radius:12px}
+.home-dropdown a:hover{background:#fef3c7}
+.menu-bar .spacer{flex:1}
+#welcomeBox{color:#fde68a;font-weight:bold;display:none}
+.menu-bar button{padding:9px 16px;border:2px solid #fde68a;border-radius:20px;background:#fff8ec;color:#7f1d1d;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif}
 .chat-page .hero{max-width:850px;margin:10px auto 50px;padding:35px 30px 45px;background:linear-gradient(160deg,#fff8ec,#ffe4c7);border:2px solid #ffffff;border-radius:28px;box-shadow:0 18px 40px #9a341226}
-.chat-page .top-bar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
-.chat-page #welcome{color:#c2410c;font-size:18px;font-weight:bold;margin:0;text-align:left}
-.chat-page h1{color:#8b1e12;font-size:58px;line-height:1.35;margin:0 0 8px;text-shadow:none;font-family:'Suranna',serif;font-weight:normal}
+.chat-page h1{color:#8b1e12;font-size:58px;line-height:1.35;margin:0 0 8px;font-family:'Suranna',serif;font-weight:normal}
 .chat-page h2{color:#c2410c;font-family:'Suranna',serif;font-weight:normal;font-size:32px;line-height:1.4}
 .chat-page .hero p{color:#5b3a2e;font-weight:bold}
-.chat-page button{background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;box-shadow:0 8px 20px #9a341244;font-family:'Mandali',sans-serif}
-.chat-page .small-btn{padding:9px 20px;font-size:14px;flex-shrink:0}
+.chat-page .hero button{background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;box-shadow:0 8px 20px #9a341244;font-family:'Mandali',sans-serif;border:none;border-radius:14px;padding:13px 24px;font-weight:bold;cursor:pointer}
 .chat-page #language{width:auto;max-width:92%;padding:11px 16px;border:2px solid #fdba74;border-radius:20px;background:#fff;color:#7f1d1d;font-size:16px;font-weight:bold;font-family:'Mandali',sans-serif;margin-bottom:15px}
 .chat-page #chatBox{display:flow-root;width:100%;max-width:650px;min-height:40px;margin:10px auto 20px;text-align:left}
 .chat-page #question{display:block;width:100%;max-width:650px;margin:auto;padding:16px;border:2px solid #fdba74;border-radius:18px;background:#fff;color:#431407;font-size:17px;font-family:'Mandali',sans-serif;line-height:1.7}
-.chat-page #question:focus{border-color:#ea580c;box-shadow:0 0 0 4px #ea580c22}
+.chat-page #question:focus{border-color:#ea580c;box-shadow:0 0 0 4px #ea580c22;outline:none}
+.sadhana-box{display:none;max-width:650px;margin:18px auto;padding:22px;background:linear-gradient(160deg,#dcfce7,#bbf7d0);border:3px solid #16a34a;border-radius:22px;box-shadow:0 12px 28px #16a34a33}
+.sadhana-box p{color:#14532d;font-size:18px;line-height:1.8;margin:0 0 14px}
+.sadhana-box button{background:linear-gradient(135deg,#15803d,#16a34a)}
+.feedback-box{display:none;max-width:760px;margin:0 auto 45px;padding:28px 24px;background:linear-gradient(160deg,#fff8ec,#fef3c7);border:3px solid #d97706;border-radius:24px;text-align:center;box-shadow:0 14px 30px #9a341222}
+.feedback-box h2{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;font-size:34px}
+.stars{font-size:42px;cursor:pointer;color:#d6c7a8;letter-spacing:6px}
+.stars span.on{color:#f59e0b}
+.feedback-box input,.feedback-box textarea{width:100%;padding:13px;margin:8px 0;border:2px solid #d97706;border-radius:14px;font-family:'Mandali',sans-serif;font-size:16px;background:#fff}
+.feedback-box button{background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border:none;border-radius:14px;padding:13px 24px;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif}
 @media(max-width:650px){
 .chat-page .hero{margin:8px;padding:28px 18px 35px}
 .chat-page h1{font-size:44px}
-.chat-page header{font-size:30px}
-.chat-page .top-bar{align-items:flex-start}
+.top-header{grid-template-columns:82px 1fr 10px;padding:12px 14px 8px}
+#logoImg{width:76px;height:76px;border-radius:16px}
+#brand{font-size:42px}
+.caption{font-size:21px}
+.menu-bar{margin:6px 8px 12px;padding:10px}
+.feedback-box{margin:0 14px 40px}
 }
 </style>
 </head>
 <body class="chat-page">
 
-<header id="siteTitle">అంతర్యామి</header>
+<header class="top-header">
+<img id="logoImg" src="logo-te.png" alt="Antaryami">
+<div class="brand-box">
+<div id="brand">అంతర్యామి</div>
+<div class="caption" id="caption">మనసు దాటి, ఆత్మ వరకు</div>
+</div>
+<div></div>
+</header>
+
+<nav class="menu-bar">
+<div class="home-menu">
+<a onclick="toggleHomeMenu(event)">🏠 Home ▾</a>
+<div class="home-dropdown" id="homeDropdown">
+<a href="index.html">🏠 Home</a>
+<a href="chat.html">🪔 అంతర్మిత్రుడు</a>
+<a href="astrology.html">✨ జ్యోతిష దర్శిని</a>
+<a href="vivaha.html">💍 వివాహ పొంతన</a>
+<a href="muhurtham.html">📅 శుభ ముహూర్తాలు</a>
+<a href="sadhana.html">🌿 సాధనా పథం</a>
+<a onclick="openFeedback()">⭐ Feedback</a>
+</div>
+</div>
+<span class="spacer"></span>
+<span id="welcomeBox"></span>
+<button id="signInBtn" onclick="location.href='login.html'">Sign In</button>
+<button id="signUpBtn" onclick="location.href='login.html'">Sign Up</button>
+<button id="logoutBtn" style="display:none" onclick="logout()">Logout</button>
+</nav>
 
 <section class="hero">
-<div class="top-bar">
-<p id="welcome"></p>
-<button class="small-btn" onclick="logout()">Logout</button>
-</div>
-
-<h1 id="mainTitle">🪔 AI అంతర్మిత్రుడు</h1>
+<h1 id="mainTitle">🪔 అంతర్మిత్రుడు</h1>
 <h2 id="subTitle">మీ మనసులో ఏముంది?</h2>
 <p id="desc">నిర్భయంగా మీ ఆలోచనలను పంచుకోండి.<br>మనం కలిసి ఆత్మవిచారణ ప్రారంభిద్దాం.</p>
 
@@ -56,32 +102,77 @@ body.chat-page{background:#fff3d6;color:#4a1710;font-family:'Mandali',sans-serif
 
 <div id="chatBox"></div>
 
+<div class="sadhana-box" id="sadhanaBox">
+<p id="sadhanaText"></p>
+<button id="sadhanaBtn" onclick="location.href='sadhana.html'">🌿 సాధనా పథం</button>
+</div>
+
 <textarea id="question" placeholder="మీ ప్రశ్నను ఇక్కడ టైప్ చేయండి..." rows="4"></textarea>
 
 <br><br>
 <button id="startBtn" onclick="startInquiry()">ఆత్మవిచారణ ప్రారంభించు</button>
-<br><br>
-<button class="small-btn" id="homeBtn" onclick="location.href='index.html'">Home Page</button>
+</section>
+
+<section class="feedback-box" id="feedbackBox">
+<h2>⭐ మీ Feedback ఇవ్వండి</h2>
+<p>అంతర్యామి మీకు ఎలా అనిపించింది?</p>
+<div class="stars" id="stars">
+<span onclick="setRating(1)">★</span><span onclick="setRating(2)">★</span><span onclick="setRating(3)">★</span><span onclick="setRating(4)">★</span><span onclick="setRating(5)">★</span>
+</div>
+<input id="feedbackName" placeholder="మీ పేరు">
+<textarea id="feedbackText" rows="3" placeholder="మీ అభిప్రాయం రాయండి"></textarea>
+<br><button onclick="sendFeedback()">Feedback పంపండి</button>
 </section>
 
 <script>
-const token=localStorage.getItem("token");
-const userName=localStorage.getItem("name");
-
-if(!token){
-window.location.href="login.html";
+if(localStorage.getItem("token")){
+document.getElementById("signInBtn").style.display="none";
+document.getElementById("signUpBtn").style.display="none";
+document.getElementById("logoutBtn").style.display="inline-block";
+let userName=localStorage.getItem("name");
+if(userName){
+let box=document.getElementById("welcomeBox");
+box.style.display="inline-block";
+box.textContent="🪔 స్వాగతం, "+userName+" గారు";
 }
-
+}
+function logout(){
+localStorage.removeItem("token");
+localStorage.removeItem("name");
+window.location.reload();
+}
+function toggleHomeMenu(event){
+event.stopPropagation();
+let menu=document.getElementById("homeDropdown");
+menu.style.display=menu.style.display==="block"?"none":"block";
+}
+document.addEventListener("click",function(){
+document.getElementById("homeDropdown").style.display="none";
+});
+function openFeedback(){
+document.getElementById("homeDropdown").style.display="none";
+let box=document.getElementById("feedbackBox");
+box.style.display="block";
+box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+let rating=0;
+function setRating(n){rating=n;document.querySelectorAll("#stars span").forEach((s,i)=>s.classList.toggle("on",i<n));}
+function sendFeedback(){
+if(!rating){alert("ముందు stars లో rating ఇవ్వండి");return;}
+let name=document.getElementById("feedbackName").value||"పేరు ఇవ్వలేదు";
+let text=document.getElementById("feedbackText").value||"";
+let msg="Namaskaram, Antaryami Feedback%0AName: "+encodeURIComponent(name)+"%0ARating: "+rating+" / 5 stars%0AFeedback: "+encodeURIComponent(text);
+window.open("https://wa.me/919640153693?text="+msg,"_blank");
+}
 const texts={
-te:{site:"అంతర్యామి",welcome:"స్వాగతం, ",title:"🪔 AI అంతర్మిత్రుడు",sub:"మీ మనసులో ఏముంది?",desc:"నిర్భయంగా మీ ఆలోచనలను పంచుకోండి.<br>మనం కలిసి ఆత్మవిచారణ ప్రారంభిద్దాం.",ph:"మీ ప్రశ్నను ఇక్కడ టైప్ చేయండి...",start:"ఆత్మవిచారణ ప్రారంభించు",home:"Home Page",empty:"దయచేసి మీ ప్రశ్నను టైప్ చేయండి.",wait:"అంతర్యామి ఆలోచిస్తున్నాడు...",err:"క్షమించండి, ఏదో తప్పు జరిగింది. మళ్ళీ ప్రయత్నించండి."},
-roman:{site:"Antaryami",welcome:"Swagatham, ",title:"🪔 AI Antarmitrudu",sub:"Mee manasulo emundi?",desc:"Nirbhayamga mee alochalanu panchukondi.<br>Manam kalisi aatmavicharana prarambhiddam.",ph:"Mee prashnanu ikkada type cheyyandi...",start:"Aatmavicharana Prarambhinchu",home:"Home Page",empty:"Dayachesi mee prashnanu type cheyyandi.",wait:"Antaryami alochistunnadu...",err:"Kshaminchandi, edo tappu jarigindi. Malli prayatninchandi."},
-en:{site:"Antaryami",welcome:"Welcome, ",title:"🪔 AI Inner Friend",sub:"What is in your mind?",desc:"Share your thoughts without fear.<br>Let us begin self-inquiry together.",ph:"Type your question here...",start:"Begin Self-Inquiry",home:"Home Page",empty:"Please type your question.",wait:"Antaryami is thinking...",err:"Sorry, something went wrong. Please try again."},
-hi:{site:"अन्तर्यामी",welcome:"स्वागत है, ",title:"🪔 AI अन्तर्मित्र",sub:"तुम्हारे मन में क्या है?",desc:"बिना डर अपने विचार साझा करो।<br>आओ मिलकर आत्मविचार शुरू करें।",ph:"अपना प्रश्न यहाँ लिखो...",start:"आत्मविचार शुरू करो",home:"Home Page",empty:"कृपया अपना प्रश्न लिखो।",wait:"अन्तर्यामी सोच रहा है...",err:"क्षमा करो, कुछ गलत हो गया। फिर से कोशिश करो।"},
-ta:{site:"அந்தர்யாமி",welcome:"வரவேற்கிறோம், ",title:"🪔 AI அந்தர் நண்பன்",sub:"உன் மனதில் என்ன இருக்கிறது?",desc:"பயமின்றி உன் எண்ணங்களைப் பகிர்ந்து கொள்.<br>நாம் சேர்ந்து ஆத்ம விசாரணையைத் தொடங்குவோம்.",ph:"உன் கேள்வியை இங்கே தட்டச்சு செய்...",start:"ஆத்ம விசாரணையைத் தொடங்கு",home:"Home Page",empty:"தயவுசெய்து உன் கேள்வியைத் தட்டச்சு செய்.",wait:"அந்தர்யாமி யோசிக்கிறான்...",err:"மன்னிக்கவும், ஏதோ தவறு நடந்தது. மீண்டும் முயற்சி செய்."},
-kn:{site:"ಅಂತರ್ಯಾಮಿ",welcome:"ಸ್ವಾಗತ, ",title:"🪔 AI ಅಂತರ್ಮಿತ್ರ",sub:"ನಿನ್ನ ಮನಸ್ಸಿನಲ್ಲಿ ಏನಿದೆ?",desc:"ಭಯವಿಲ್ಲದೆ ನಿನ್ನ ಆಲೋಚನೆಗಳನ್ನು ಹಂಚಿಕೋ.<br>ನಾವು ಒಟ್ಟಿಗೆ ಆತ್ಮವಿಚಾರಣೆ ಪ್ರಾರಂಭಿಸೋಣ.",ph:"ನಿನ್ನ ಪ್ರಶ್ನೆಯನ್ನು ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡು...",start:"ಆತ್ಮವಿಚಾರಣೆ ಪ್ರಾರಂಭಿಸು",home:"Home Page",empty:"ದಯವಿಟ್ಟು ನಿನ್ನ ಪ್ರಶ್ನೆಯನ್ನು ಟೈಪ್ ಮಾಡು.",wait:"ಅಂತರ್ಯಾಮಿ ಯೋಚಿಸುತ್ತಿದ್ದಾನೆ...",err:"ಕ್ಷಮಿಸಿ, ಏನೋ ತಪ್ಪಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸು."},
-ml:{site:"അന്തര്യാമി",welcome:"സ്വാഗതം, ",title:"🪔 AI അന്തർമിത്രൻ",sub:"നിന്റെ മനസ്സിൽ എന്താണ്?",desc:"ഭയമില്ലാതെ നിന്റെ ചിന്തകൾ പങ്കുവെക്കൂ.<br>നമുക്ക് ഒരുമിച്ച് ആത്മവിചാരണ തുടങ്ങാം.",ph:"നിന്റെ ചോദ്യം ഇവിടെ ടൈപ്പ് ചെയ്യൂ...",start:"ആത്മവിചാരണ തുടങ്ങൂ",home:"Home Page",empty:"ദയവായി നിന്റെ ചോദ്യം ടൈപ്പ് ചെയ്യൂ.",wait:"അന്തര്യാമി ചിന്തിക്കുന്നു...",err:"ക്ഷമിക്കണം, എന്തോ തെറ്റ് സംഭവിച്ചു. വീണ്ടും ശ്രമിക്കൂ."}
+te:{site:"అంతర్యామి",caption:"మనసు దాటి, ఆత్మ వరకు",title:"🪔 అంతర్మిత్రుడు",sub:"మీ మనసులో ఏముంది?",desc:"నిర్భయంగా మీ ఆలోచనలను పంచుకోండి.<br>మనం కలిసి ఆత్మవిచారణ ప్రారంభిద్దాం.",ph:"మీ ప్రశ్నను ఇక్కడ టైప్ చేయండి...",start:"ఆత్మవిచారణ ప్రారంభించు",empty:"దయచేసి మీ ప్రశ్నను టైప్ చేయండి.",wait:"అంతర్యామి ఆలోచిస్తున్నాడు...",err:"క్షమించండి, ఏదో తప్పు జరిగింది. మళ్ళీ ప్రయత్నించండి.",sadhana:"🌿 మాటలు విన్నావు కదా, ఇప్పుడు సాధనా పథానికి వెళ్ళి ఈ రోజు సాధన చేసుకో. తెలుసుకోవడం మాటల్లో కాదు, చేసి చూడడంలో ఉంది.",sadhanaBtn:"🌿 సాధనా పథానికి వెళ్ళు →"},
+roman:{site:"Antaryami",caption:"Manasu daati, aatma varaku",title:"🪔 Antarmitrudu",sub:"Mee manasulo emundi?",desc:"Nirbhayamga mee alochalanu panchukondi.<br>Manam kalisi aatmavicharana prarambhiddam.",ph:"Mee prashnanu ikkada type cheyyandi...",start:"Aatmavicharana Prarambhinchu",empty:"Dayachesi mee prashnanu type cheyyandi.",wait:"Antaryami alochistunnadu...",err:"Kshaminchandi, edo tappu jarigindi. Malli prayatninchandi.",sadhana:"🌿 Maatalu vinnaavu kada, ippudu Sadhana Patham ki velli ee roju sadhana chesuko. Telusukovadam maatalo kaadu, chesi choodadamlo undi.",sadhanaBtn:"🌿 Sadhana Patham ki vellu →"},
+en:{site:"Antaryami",caption:"Beyond the mind, to the soul",title:"🪔 Antarmitrudu",sub:"What is in your mind?",desc:"Share your thoughts without fear.<br>Let us begin self-inquiry together.",ph:"Type your question here...",start:"Begin Self-Inquiry",empty:"Please type your question.",wait:"Antaryami is thinking...",err:"Sorry, something went wrong. Please try again.",sadhana:"🌿 You have heard the words, now go to Sadhana Patham and do today's sadhana. Knowing is not in words, it is in doing.",sadhanaBtn:"🌿 Go to Sadhana Patham →"},
+hi:{site:"अन्तर्यामी",caption:"मन से आगे, आत्मा तक",title:"🪔 अन्तर्मित्र",sub:"तुम्हारे मन में क्या है?",desc:"बिना डर अपने विचार साझा करो।<br>आओ मिलकर आत्मविचार शुरू करें।",ph:"अपना प्रश्न यहाँ लिखो...",start:"आत्मविचार शुरू करो",empty:"कृपया अपना प्रश्न लिखो।",wait:"अन्तर्यामी सोच रहा है...",err:"क्षमा करो, कुछ गलत हो गया। फिर से कोशिश करो।",sadhana:"🌿 बातें सुन लीं, अब साधना पथ पर जाकर आज की साधना करो। जानना शब्दों में नहीं, करने में है।",sadhanaBtn:"🌿 साधना पथ पर जाओ →"},
+ta:{site:"அந்தர்யாமி",caption:"மனதைத் தாண்டி, ஆன்மா வரை",title:"🪔 அந்தர்மித்ருடு",sub:"உன் மனதில் என்ன இருக்கிறது?",desc:"பயமின்றி உன் எண்ணங்களைப் பகிர்ந்து கொள்.<br>நாம் சேர்ந்து ஆத்ம விசாரணையைத் தொடங்குவோம்.",ph:"உன் கேள்வியை இங்கே தட்டச்சு செய்...",start:"ஆத்ம விசாரணையைத் தொடங்கு",empty:"தயவுசெய்து உன் கேள்வியைத் தட்டச்சு செய்.",wait:"அந்தர்யாமி யோசிக்கிறான்...",err:"மன்னிக்கவும், ஏதோ தவறு நடந்தது. மீண்டும் முயற்சி செய்.",sadhana:"🌿 வார்த்தைகளைக் கேட்டாய், இப்போது சாதனா பாதைக்குச் சென்று இன்றைய சாதனையைச் செய். அறிவது வார்த்தைகளில் இல்லை, செய்வதில் உள்ளது.",sadhanaBtn:"🌿 சாதனா பாதைக்குச் செல் →"},
+kn:{site:"ಅಂತರ್ಯಾಮಿ",caption:"ಮನಸ್ಸನ್ನು ದಾಟಿ, ಆತ್ಮದವರೆಗೆ",title:"🪔 ಅಂತರ್ಮಿತ್ರುಡು",sub:"ನಿನ್ನ ಮನಸ್ಸಿನಲ್ಲಿ ಏನಿದೆ?",desc:"ಭಯವಿಲ್ಲದೆ ನಿನ್ನ ಆಲೋಚನೆಗಳನ್ನು ಹಂಚಿಕೋ.<br>ನಾವು ಒಟ್ಟಿಗೆ ಆತ್ಮವಿಚಾರಣೆ ಪ್ರಾರಂಭಿಸೋಣ.",ph:"ನಿನ್ನ ಪ್ರಶ್ನೆಯನ್ನು ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡು...",start:"ಆತ್ಮವಿಚಾರಣೆ ಪ್ರಾರಂಭಿಸು",empty:"ದಯವಿಟ್ಟು ನಿನ್ನ ಪ್ರಶ್ನೆಯನ್ನು ಟೈಪ್ ಮಾಡು.",wait:"ಅಂತರ್ಯಾಮಿ ಯೋಚಿಸುತ್ತಿದ್ದಾನೆ...",err:"ಕ್ಷಮಿಸಿ, ಏನೋ ತಪ್ಪಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸು.",sadhana:"🌿 ಮಾತುಗಳನ್ನು ಕೇಳಿದೆ, ಈಗ ಸಾಧನಾ ಪಥಕ್ಕೆ ಹೋಗಿ ಇಂದಿನ ಸಾಧನೆ ಮಾಡು. ತಿಳಿಯುವುದು ಮಾತಿನಲ್ಲಿ ಅಲ್ಲ, ಮಾಡುವುದರಲ್ಲಿ ಇದೆ.",sadhanaBtn:"🌿 ಸಾಧನಾ ಪಥಕ್ಕೆ ಹೋಗು →"},
+ml:{site:"അന്തര്യാമി",caption:"മനസ്സിനെ കടന്ന്, ആത്മാവിലേക്ക്",title:"🪔 അന്തർമിത്രുഡു",sub:"നിന്റെ മനസ്സിൽ എന്താണ്?",desc:"ഭയമില്ലാതെ നിന്റെ ചിന്തകൾ പങ്കുവെക്കൂ.<br>നമുക്ക് ഒരുമിച്ച് ആത്മവിചാരണ തുടങ്ങാം.",ph:"നിന്റെ ചോദ്യം ഇവിടെ ടൈപ്പ് ചെയ്യൂ...",start:"ആത്മവിചാരണ തുടങ്ങൂ",empty:"ദയവായി നിന്റെ ചോദ്യം ടൈപ്പ് ചെയ്യൂ.",wait:"അന്തര്യാമി ചിന്തിക്കുന്നു...",err:"ക്ഷമിക്കണം, എന്തോ തെറ്റ് സംഭവിച്ചു. വീണ്ടും ശ്രമിക്കൂ.",sadhana:"🌿 വാക്കുകൾ കേട്ടു, ഇനി സാധനാ പഥത്തിലേക്ക് പോയി ഇന്നത്തെ സാധന ചെയ്യൂ. അറിയുന്നത് വാക്കുകളിലല്ല, ചെയ്യുന്നതിലാണ്.",sadhanaBtn:"🌿 സാധനാ പഥത്തിലേക്ക് പോകൂ →"}
 };
-
 function normalizeLang(v){
 v=(v||"te").toLowerCase();
 if(v.includes("roman"))return "roman";
@@ -92,42 +183,32 @@ if(v==="kn"||v.includes("kannada"))return "kn";
 if(v==="ml"||v.includes("malayalam"))return "ml";
 return "te";
 }
-
 let currentLang=normalizeLang(localStorage.getItem("antaryami-lang"));
 const langSelect=document.getElementById("language");
-
 function applyLang(code){
 currentLang=code;
 const t=texts[code];
-document.getElementById("siteTitle").innerText=t.site;
-document.getElementById("welcome").innerText=t.welcome+(userName||"");
+document.getElementById("logoImg").src=code==="te"?"logo-te.png":"logo-en.png";
+document.getElementById("brand").innerText=t.site;
+document.getElementById("caption").innerText=t.caption;
 document.getElementById("mainTitle").innerText=t.title;
 document.getElementById("subTitle").innerText=t.sub;
 document.getElementById("desc").innerHTML=t.desc;
 document.getElementById("question").placeholder=t.ph;
 document.getElementById("startBtn").innerText=t.start;
-document.getElementById("homeBtn").innerText=t.home;
+document.getElementById("sadhanaText").innerText=t.sadhana;
+document.getElementById("sadhanaBtn").innerText=t.sadhanaBtn;
 for(let i=0;i<langSelect.options.length;i++){
 if(langSelect.options[i].dataset.lang===code)langSelect.selectedIndex=i;
 }
 }
-
 applyLang(currentLang);
-
 langSelect.addEventListener("change",function(){
 const code=langSelect.options[langSelect.selectedIndex].dataset.lang;
 localStorage.setItem("antaryami-lang",code);
 applyLang(code);
 });
-
-function logout(){
-localStorage.removeItem("token");
-localStorage.removeItem("name");
-window.location.href="login.html";
-}
-
 let history=[];
-
 function addMessage(text,isUser){
 const chatBox=document.getElementById("chatBox");
 const bubble=document.createElement("div");
@@ -157,7 +238,6 @@ chatBox.appendChild(bubble);
 bubble.scrollIntoView({behavior:"smooth",block:"end"});
 return bubble;
 }
-
 async function startInquiry(){
 const questionBox=document.getElementById("question");
 const question=questionBox.value;
@@ -167,6 +247,7 @@ if(question.trim()===""){
 alert(t.empty);
 return;
 }
+document.getElementById("sadhanaBox").style.display="none";
 addMessage(question,true);
 history.push({role:"user",text:question});
 questionBox.value="";
@@ -180,7 +261,9 @@ body:JSON.stringify({history:history,language:language})
 const data=await res.json();
 waitingBubble.innerText=data.reply;
 history.push({role:"model",text:data.reply});
-waitingBubble.scrollIntoView({behavior:"smooth",block:"end"});
+const sadhanaBox=document.getElementById("sadhanaBox");
+sadhanaBox.style.display="block";
+sadhanaBox.scrollIntoView({behavior:"smooth",block:"end"});
 }catch(err){
 waitingBubble.innerText=t.err;
 }

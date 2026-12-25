@@ -3,57 +3,101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>అంతర్యామి | నిన్ను నువ్వు తెలుసుకో</title>
+<title>అంతర్యామి | మనసు దాటి, ఆత్మ వరకు</title>
 <link rel="stylesheet" href="style.css">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@600;800&family=Noto+Sans+Telugu:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Suranna&family=Mandali&family=Noto+Sans+Telugu:wght@400;700&display=swap" rel="stylesheet">
 <style>
-body.home-page{background:#fff3d6;color:#4a1710;text-align:left;font-family:'Noto Sans Telugu',sans-serif}
-.home-page header{max-width:1400px;margin:auto;color:#7a1f16;background:#fff3d6;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.home-page #brand{font-size:32px;font-family:'Baloo Tammudu 2','Noto Sans Telugu',sans-serif}
-.home-page #language{width:auto;padding:10px 16px;background:#b91c1c;color:#fff;border:none;border-radius:20px;cursor:pointer;font-family:'Noto Sans Telugu',sans-serif}
+body.home-page{background:#fff3d6;color:#4a1710;text-align:left;font-family:'Mandali','Noto Sans Telugu',sans-serif;margin:0}
+.top-header{max-width:1400px;margin:auto;padding:14px 25px 10px;display:grid;grid-template-columns:150px 1fr 150px;align-items:center}
+#logoImg{width:120px;height:120px;object-fit:cover;display:block;border-radius:22px;box-shadow:0 12px 28px #9a341233}
+.brand-box{text-align:center}
+#brand{color:#8b1e12;font-family:'Suranna',serif;font-size:64px;line-height:1.2}
+.caption{color:#9a3412;font-family:'Suranna',serif;font-size:28px;letter-spacing:1px}
+.menu-bar{position:relative;max-width:1400px;margin:6px auto 12px;padding:10px 25px;background:linear-gradient(135deg,#7c2d12,#b91c1c);border-radius:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 10px 24px #9a341233}
+.menu-bar a{color:#fff8ec;text-decoration:none;font-weight:bold;padding:9px 13px;border-radius:20px;cursor:pointer}
+.menu-bar a:hover{background:#ffffff33}
+.home-menu{position:relative}
+.home-dropdown{display:none;position:absolute;top:48px;left:0;z-index:20;min-width:250px;background:#fff8ec;border:3px solid #d97706;border-radius:18px;padding:10px;box-shadow:0 18px 36px #7c2d1244}
+.home-dropdown a{display:block;color:#7f1d1d;padding:12px 14px;border-radius:12px}
+.home-dropdown a:hover{background:#fef3c7}
+.menu-bar .spacer{flex:1}
+#welcomeBox{color:#fde68a;font-weight:bold;display:none}
+.menu-bar button{padding:9px 16px;border:2px solid #fde68a;border-radius:20px;background:#fff8ec;color:#7f1d1d;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif}
+.menu-bar #language{width:auto;padding:9px 14px;background:#fde68a;color:#7f1d1d;border:none;border-radius:20px;cursor:pointer;font-weight:bold;font-family:'Mandali',sans-serif}
 .home-page .hero{position:relative;overflow:hidden;max-width:1400px;margin:10px auto 35px;padding:75px 7%;border-radius:28px;background:linear-gradient(90deg,#fff8ecf2 0 42%,#fff8ec66 58%,transparent 75%),url('hero.jpg') center/cover no-repeat}
-.home-page .hero h1{max-width:650px;color:#8b1e12;font-size:68px;line-height:1.25;text-shadow:none;font-family:'Baloo Tammudu 2','Noto Sans Telugu',sans-serif}
-.home-page .hero h2{max-width:620px;color:#c2410c;font-family:'Baloo Tammudu 2','Noto Sans Telugu',sans-serif}
+.home-page .hero h1{max-width:650px;color:#8b1e12;font-size:68px;line-height:1.25;font-family:'Suranna',serif;font-weight:normal}
+.home-page .hero h2{max-width:620px;color:#c2410c;font-family:'Suranna',serif;font-weight:normal}
 .home-page .hero p{margin-left:0;max-width:560px;color:#5b3a2e;font-weight:bold}
-.home-page button{background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;box-shadow:0 8px 20px #9a341244;font-family:'Noto Sans Telugu',sans-serif}
+.home-page button.main-btn{background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;box-shadow:0 8px 20px #9a341244;font-family:'Mandali',sans-serif;padding:14px 26px;border:none;border-radius:14px;font-size:17px;font-weight:bold;cursor:pointer}
 .progress-strip{max-width:1400px;margin:0 auto 10px;padding:0 25px;display:grid;grid-template-columns:1fr 2fr;gap:16px}
 .progress-box{background:linear-gradient(135deg,#7c2d12,#991b1b);color:#fde68a;border-radius:20px;padding:20px 24px;font-weight:bold;font-size:17px;box-shadow:0 14px 30px #9a341233;line-height:1.9}
 .shloka-strip{background:linear-gradient(135deg,#fff8ec,#fef3c7);border:2px solid #d97706;border-radius:20px;padding:20px 24px;box-shadow:0 14px 30px #9a341222}
 .shloka-strip .verse{color:#7c2d12;font-size:19px;font-weight:bold;line-height:1.8}
 .shloka-strip .meaning{color:#92400e;font-weight:bold;line-height:1.8}
-.home-page .journey-title{text-align:center;color:#8b1e12;font-size:32px;padding:25px 20px 0;line-height:1.5;font-family:'Baloo Tammudu 2','Noto Sans Telugu',sans-serif}
-.home-page .sections{display:grid;grid-template-columns:repeat(4,1fr);max-width:1400px;margin:auto;gap:16px;padding:30px 25px 55px}
-.home-page .sections .card{width:auto;min-height:285px;padding:24px 16px;text-align:center;color:#4a1710;border:2px solid #ffffff;box-shadow:0 14px 30px #9a341233;backdrop-filter:none;cursor:pointer;transition:transform .25s;border-radius:20px}
-.home-page .sections .card:hover{transform:translateY(-8px)}
-.home-page .sections .card:nth-child(1){background:linear-gradient(160deg,#fecaca,#fda4af)}
-.home-page .sections .card:nth-child(2){background:linear-gradient(160deg,#bbf7d0,#86efac)}
-.home-page .sections .card:nth-child(3){background:linear-gradient(160deg,#fde68a,#fbbf24)}
-.home-page .sections .card:nth-child(4){background:linear-gradient(160deg,#fbcfe8,#f472b6)}
-.home-page .sections .card:nth-child(5){background:linear-gradient(160deg,#fed7aa,#fb923c)}
-.home-page .sections .card:nth-child(6){background:linear-gradient(160deg,#bfdbfe,#93c5fd)}
-.home-page .sections .card:nth-child(7){background:linear-gradient(160deg,#e9d5ff,#c4b5fd)}
-.home-page .sections .card:nth-child(8){background:linear-gradient(160deg,#99f6e4,#5eead4)}
-.home-page .card h3{color:#7f1d1d;font-size:21px;font-family:'Baloo Tammudu 2','Noto Sans Telugu',sans-serif}
-.home-page .card p{color:#431407;font-size:15px;font-weight:bold}
-.home-page .icon{width:64px;height:64px;margin:0 auto 14px;background:#ffffffcc;border:2px solid #ffffff;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 18px #00000022;font-size:34px}
-.home-page .card button{padding:10px 18px;font-size:14px}
+.journey-title{text-align:center;color:#8b1e12;font-size:36px;padding:25px 20px 0;line-height:1.5;font-family:'Suranna',serif;font-weight:normal}
+.sections{display:grid;grid-template-columns:repeat(4,1fr);max-width:1400px;margin:auto;gap:16px;padding:30px 25px 55px}
+.sections .card{min-height:285px;padding:24px 16px;text-align:center;color:#4a1710;border:2px solid #ffffff;box-shadow:0 14px 30px #9a341233;cursor:pointer;transition:transform .25s;border-radius:20px}
+.sections .card:hover{transform:translateY(-8px)}
+.sections .card:nth-child(1){background:linear-gradient(160deg,#fde68a,#fbbf24)}
+.sections .card:nth-child(2){background:linear-gradient(160deg,#fbcfe8,#f472b6)}
+.sections .card:nth-child(3){background:linear-gradient(160deg,#fed7aa,#fb923c)}
+.sections .card:nth-child(4){background:linear-gradient(160deg,#99f6e4,#5eead4)}
+.card h3{color:#7f1d1d;font-size:26px;font-family:'Suranna',serif;font-weight:normal}
+.card p{color:#431407;font-size:15px;font-weight:bold}
+.icon{width:64px;height:64px;margin:0 auto 14px;background:#ffffffcc;border:2px solid #ffffff;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 18px #00000022;font-size:34px}
+.card button{padding:10px 18px;font-size:14px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border:none;border-radius:12px;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif}
+.feedback-box{display:none;max-width:760px;margin:0 auto 45px;padding:28px 24px;background:linear-gradient(160deg,#fff8ec,#fef3c7);border:3px solid #d97706;border-radius:24px;text-align:center;box-shadow:0 14px 30px #9a341222}
+.feedback-box h2{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;font-size:34px}
+.stars{font-size:42px;cursor:pointer;color:#d6c7a8;letter-spacing:6px}
+.stars span.on{color:#f59e0b}
+.feedback-box input,.feedback-box textarea{width:100%;box-sizing:border-box;padding:13px;margin:8px 0;border:2px solid #d97706;border-radius:14px;font-family:'Mandali',sans-serif;font-size:16px;background:#fff}
 .home-page footer{background:#64150f;color:#fff8ec;text-align:center;padding:30px}
-.home-page footer p{line-height:1.7}
-@media(max-width:1100px){.home-page .sections{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1100px){.sections{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){
 .home-page .hero{margin:8px;padding:50px 24px 220px;background:linear-gradient(180deg,#fff8ecf5 0 48%,transparent 78%),url('hero.jpg') center/cover no-repeat}
 .home-page .hero h1{font-size:44px}
 .progress-strip{grid-template-columns:1fr;padding:0 14px}
-.home-page .sections{grid-template-columns:1fr 1fr;padding:22px 14px 45px}
-.home-page .sections .card{min-height:250px}
-.home-page .journey-title{font-size:25px}
+.menu-bar{margin:6px 8px 12px;padding:10px}
+.feedback-box{margin:0 14px 40px}
+.top-header{grid-template-columns:82px 1fr 10px;padding:12px 14px 8px}
+#logoImg{width:76px;height:76px;border-radius:16px}
+#brand{font-size:42px}
+.caption{font-size:21px}
+.journey-title{font-size:28px}
+.sections{grid-template-columns:1fr 1fr;padding:22px 14px 45px}
+.sections .card{min-height:250px}
 }
 </style>
 </head>
 <body class="home-page">
 
-<header>
-<span id="brand">అంతర్యామి</span>
+<header class="top-header">
+<img id="logoImg" src="logo-te.png" alt="Antaryami">
+<div class="brand-box">
+<div id="brand">అంతర్యామి</div>
+<div class="caption" id="caption">మనసు దాటి, ఆత్మ వరకు</div>
+</div>
+<div></div>
+</header>
+
+<nav class="menu-bar">
+<div class="home-menu">
+<a onclick="toggleHomeMenu(event)">🏠 Home ▾</a>
+<div class="home-dropdown" id="homeDropdown">
+<a href="index.html">🏠 Home</a>
+<a href="chat.html">🪔 అంతర్మిత్రుడు</a>
+<a href="astrology.html">✨ జ్యోతిష దర్శిని</a>
+<a href="vivaha.html">💍 వివాహ పొంతన</a>
+<a href="muhurtham.html">📅 శుభ ముహూర్తాలు</a>
+<a href="sadhana.html">🌿 సాధనా పథం</a>
+<a onclick="openFeedback()">⭐ Feedback</a>
+</div>
+</div>
+<span class="spacer"></span>
+<span id="welcomeBox"></span>
+<button id="signInBtn" onclick="location.href='login.html'">Sign In</button>
+<button id="signUpBtn" onclick="location.href='login.html'">Sign Up</button>
+<button id="logoutBtn" style="display:none" onclick="logout()">Logout</button>
 <select id="language" onchange="changeLanguage()">
 <option value="te">తెలుగు</option>
 <option value="en">English</option>
@@ -64,14 +108,14 @@ body.home-page{background:#fff3d6;color:#4a1710;text-align:left;font-family:'Not
 <option value="bn">বাংলা</option>
 <option value="mr">मराठी</option>
 </select>
-</header>
+</nav>
 
 <section class="hero">
 <h1 id="heading">స్వాగతం అంతర్యామికి</h1>
 <h2 id="line1">నీ గురించి ప్రపంచాన్ని అడగకు...</h2>
-<h2 id="line2">నిన్ను నువ్వు తెలుసుకో!</h2>
+<h2 id="line2">మనసు దాటి, ఆత్మ వరకు!</h2>
 <p id="description">ఆత్మవిచారణ ద్వారా నీ నిజమైన స్వరూపాన్ని తెలుసుకునే ప్రయాణం.</p>
-<button id="mainButton" onclick="location.href='chat.html'">ప్రయాణం ప్రారంభించు</button>
+<button class="main-btn" id="mainButton" onclick="location.href='chat.html'">ప్రయాణం ప్రారంభించు</button>
 </section>
 
 <div class="progress-strip">
@@ -82,17 +126,24 @@ body.home-page{background:#fff3d6;color:#4a1710;text-align:left;font-family:'Not
 </div>
 </div>
 
-<h2 class="journey-title" id="journeyTitle">మీ ప్రయాణాన్ని ఎక్కడి నుంచి ప్రారంభించాలనుకుంటున్నారు?</h2>
+<h2 class="journey-title" id="journeyTitle">జ్యోతిషం దారి చూపుతుంది, సాధన గమ్యానికి చేరుస్తుంది</h2>
 
 <section class="sections">
-<div class="card" onclick="location.href='chat.html'"><div class="icon">🪔</div><h3 id="card1Title">AI అంతర్మిత్రుడు</h3><p id="card1Text">నీ ఆలోచనలను పంచుకో. నిన్ను నువ్వు అర్థం చేసుకో.</p><br><button id="card1Button">ప్రారంభించండి →</button></div>
-<div class="card" onclick="location.href='inquiry.html'"><div class="icon">🧘</div><h3 id="card2Title">ఆత్మవిచారణ</h3><p id="card2Text">ప్రశ్నల ద్వారా నీ నిజమైన స్వరూపాన్ని అన్వేషించు.</p><br><button id="card2Button">ప్రారంభించండి →</button></div>
-<div class="card" onclick="location.href='astrology.html'"><div class="icon">✨</div><h3 id="card3Title">జ్యోతిష దర్శిని</h3><p id="card3Text">సంప్రదాయ జ్యోతిష జ్ఞానాన్ని తెలుసుకో.</p><br><button id="card3Button">ప్రారంభించండి →</button></div>
-<div class="card" onclick="location.href='vivaha.html'"><div class="icon">💍</div><h3 id="card7Title">వివాహ పొంతన</h3><p id="card7Text">వరుడు, వధువు జాతక పొంతన, అన్యోన్యత తెలుసుకో.</p><br><button id="card7Button">ప్రారంభించండి →</button></div>
-<div class="card" onclick="location.href='muhurtham.html'"><div class="icon">📅</div><h3 id="card8Title">శుభ ముహూర్తాలు</h3><p id="card8Text">తారాబలం, చంద్రబలంతో శుభకార్యాలకు మంచి ముహూర్తాలు తెలుసుకో.</p><br><button id="card8Button">ప్రారంభించండి →</button></div>
-<div class="card" onclick="location.href='mano.html'"><div class="icon">👁️</div><h3 id="card4Title">మనోదర్శిని</h3><p id="card4Text">నీ ఆలోచనలు, భావోద్వేగాలు, కోరికలు, అహంకారాన్ని గమనించు.</p><br><button id="card4Button">ప్రారంభించండి →</button></div>
-<div class="card" onclick="location.href='jnana.html'"><div class="icon">📿</div><h3 id="card5Title">జ్ఞానదీపం</h3><p id="card5Text">భారతీయ తాత్విక గ్రంథాలు, ఆధ్యాత్మిక భావనలను తెలుసుకో.</p><br><button id="card5Button">ప్రారంభించండి →</button></div>
-<div class="card" onclick="location.href='sadhana.html'"><div class="icon">🌿</div><h3 id="card6Title">సాధనా పథం</h3><p id="card6Text">రోజువారీ ఆత్మవిచారణ, సేవ, సాధనతో ముందుకు సాగు.</p><br><button id="card6Button">ప్రారంభించండి →</button></div>
+<div class="card" onclick="location.href='astrology.html'"><div class="icon">✨</div><h3 id="card3Title">జ్యోతిష దర్శిని</h3><p id="card3Text">సంప్రదాయ జ్యోతిష జ్ఞానాన్ని తెలుసుకో.</p><br><button class="startBtn">ప్రారంభించండి →</button></div>
+<div class="card" onclick="location.href='vivaha.html'"><div class="icon">💍</div><h3 id="card7Title">వివాహ పొంతన</h3><p id="card7Text">వరుడు, వధువు జాతక పొంతన, అన్యోన్యత తెలుసుకో.</p><br><button class="startBtn">ప్రారంభించండి →</button></div>
+<div class="card" onclick="location.href='muhurtham.html'"><div class="icon">📅</div><h3 id="card8Title">శుభ ముహూర్తాలు</h3><p id="card8Text">తారాబలం, చంద్రబలంతో శుభకార్యాలకు మంచి ముహూర్తాలు తెలుసుకో.</p><br><button class="startBtn">ప్రారంభించండి →</button></div>
+<div class="card" onclick="location.href='sadhana.html'"><div class="icon">🌿</div><h3 id="card6Title">సాధనా పథం</h3><p id="card6Text">రోజువారీ ఆత్మవిచారణ, సేవ, సాధనతో ముందుకు సాగు.</p><br><button class="startBtn">ప్రారంభించండి →</button></div>
+</section>
+
+<section class="feedback-box" id="feedbackBox">
+<h2>⭐ మీ Feedback ఇవ్వండి</h2>
+<p>అంతర్యామి మీకు ఎలా అనిపించింది?</p>
+<div class="stars" id="stars">
+<span onclick="setRating(1)">★</span><span onclick="setRating(2)">★</span><span onclick="setRating(3)">★</span><span onclick="setRating(4)">★</span><span onclick="setRating(5)">★</span>
+</div>
+<input id="feedbackName" placeholder="మీ పేరు">
+<textarea id="feedbackText" rows="3" placeholder="మీ అభిప్రాయం రాయండి"></textarea>
+<br><button class="main-btn" onclick="sendFeedback()">Feedback పంపండి</button>
 </section>
 
 <footer>
@@ -101,15 +152,54 @@ body.home-page{background:#fff3d6;color:#4a1710;text-align:left;font-family:'Not
 </footer>
 
 <script>
+if(localStorage.getItem("token")){
+document.getElementById("signInBtn").style.display="none";
+document.getElementById("signUpBtn").style.display="none";
+document.getElementById("logoutBtn").style.display="inline-block";
+let userName=localStorage.getItem("name");
+if(userName){
+let box=document.getElementById("welcomeBox");
+box.style.display="inline-block";
+box.textContent="🪔 స్వాగతం, "+userName+" గారు";
+}
+}
+function logout(){
+localStorage.removeItem("token");
+localStorage.removeItem("name");
+window.location.reload();
+}
+function toggleHomeMenu(event){
+event.stopPropagation();
+let menu=document.getElementById("homeDropdown");
+menu.style.display=menu.style.display==="block"?"none":"block";
+}
+document.addEventListener("click",function(){
+document.getElementById("homeDropdown").style.display="none";
+});
+function openFeedback(){
+document.getElementById("homeDropdown").style.display="none";
+let box=document.getElementById("feedbackBox");
+box.style.display="block";
+box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+let rating=0;
+function setRating(n){rating=n;document.querySelectorAll("#stars span").forEach((s,i)=>s.classList.toggle("on",i<n));}
+function sendFeedback(){
+if(!rating){alert("ముందు stars లో rating ఇవ్వండి");return;}
+let name=document.getElementById("feedbackName").value||"పేరు ఇవ్వలేదు";
+let text=document.getElementById("feedbackText").value||"";
+let msg="Namaskaram, Antaryami Feedback%0AName: "+encodeURIComponent(name)+"%0ARating: "+rating+" / 5 stars%0AFeedback: "+encodeURIComponent(text);
+window.open("https://wa.me/919640153693?text="+msg,"_blank");
+}
 const translations={
-te:{brand:"అంతర్యామి",heading:"స్వాగతం అంతర్యామికి",line1:"నీ గురించి ప్రపంచాన్ని అడగకు...",line2:"నిన్ను నువ్వు తెలుసుకో!",description:"ఆత్మవిచారణ ద్వారా నీ నిజమైన స్వరూపాన్ని తెలుసుకునే ప్రయాణం.",mainButton:"ప్రయాణం ప్రారంభించు",journeyTitle:"మీ ప్రయాణాన్ని ఎక్కడి నుంచి ప్రారంభించాలనుకుంటున్నారు?",footerLine:"🪔 నిన్ను నువ్వు తెలుసుకోవడమే నిజమైన ప్రయాణం",footerBrand:"అంతర్యామి",card1Title:"AI అంతర్మిత్రుడు",card1Text:"నీ ఆలోచనలను పంచుకో. నిన్ను నువ్వు అర్థం చేసుకో.",card2Title:"ఆత్మవిచారణ",card2Text:"ప్రశ్నల ద్వారా నీ నిజమైన స్వరూపాన్ని అన్వేషించు.",card3Title:"జ్యోతిష దర్శిని",card3Text:"సంప్రదాయ జ్యోతిష జ్ఞానాన్ని తెలుసుకో.",card7Title:"వివాహ పొంతన",card7Text:"వరుడు, వధువు జాతక పొంతన, అన్యోన్యత తెలుసుకో.",card8Title:"శుభ ముహూర్తాలు",card8Text:"తారాబలం, చంద్రబలంతో శుభకార్యాలకు మంచి ముహూర్తాలు తెలుసుకో.",card4Title:"మనోదర్శిని",card4Text:"నీ ఆలోచనలు, భావోద్వేగాలు, కోరికలు, అహంకారాన్ని గమనించు.",card5Title:"జ్ఞానదీపం",card5Text:"భారతీయ తాత్విక గ్రంథాలు, ఆధ్యాత్మిక భావనలను తెలుసుకో.",card6Title:"సాధనా పథం",card6Text:"రోజువారీ ఆత్మవిచారణ, సేవ, సాధనతో ముందుకు సాగు.",start:"ప్రారంభించండి →",pageTitle:"అంతర్యామి | నిన్ను నువ్వు తెలుసుకో"},
-en:{brand:"ANTARYAMI",heading:"Welcome to Antaryami",line1:"Don't ask the world about yourself...",line2:"Discover who you truly are!",description:"A journey to discover your true self through self-inquiry.",mainButton:"Begin Your Journey",journeyTitle:"Where would you like to begin your journey?",footerLine:"🪔 Knowing yourself is the real journey",footerBrand:"ANTARYAMI",card1Title:"AI Inner Companion",card1Text:"Share your thoughts. Understand yourself better.",card2Title:"Self Inquiry",card2Text:"Explore your true nature through meaningful questions.",card3Title:"Astrology",card3Text:"Discover the wisdom of traditional astrology.",card7Title:"Marriage Matching",card7Text:"Know groom and bride horoscope matching and compatibility.",card8Title:"Shubha Muhurthalu",card8Text:"Find auspicious muhurthams with tara balam and chandra balam.",card4Title:"Mano Darshini",card4Text:"Observe your thoughts, emotions, desires, and ego.",card5Title:"Jnana Deepam",card5Text:"Discover Indian philosophical texts and spiritual concepts.",card6Title:"Sadhana Patham",card6Text:"Move forward with daily self-inquiry, service, and practice.",start:"Get Started →",pageTitle:"ANTARYAMI | Discover Yourself"},
-hi:{brand:"अंतर्यामी",heading:"अंतर्यामी में आपका स्वागत है",line1:"अपने बारे में दुनिया से मत पूछो...",line2:"खुद को पहचानो!",description:"आत्मचिंतन के माध्यम से अपने वास्तविक स्वरूप को जानने की यात्रा।",mainButton:"यात्रा शुरू करें",journeyTitle:"आप अपनी यात्रा कहाँ से शुरू करना चाहेंगे?",footerLine:"🪔 खुद को जानना ही असली यात्रा है",footerBrand:"अंतर्यामी",card1Title:"AI आंतरिक मित्र",card1Text:"अपने विचार साझा करें और खुद को बेहतर समझें।",card2Title:"आत्मचिंतन",card2Text:"प्रश्नों के माध्यम से अपने वास्तविक स्वरूप को खोजें।",card3Title:"ज्योतिष दर्शन",card3Text:"पारंपरिक ज्योतिष ज्ञान को जानें।",card7Title:"विवाह मिलान",card7Text:"वर और वधू की कुंडली मिलान और अनुकूलता जानें।",card8Title:"शुभ मुहूर्त",card8Text:"तारा बल और चंद्र बल के साथ शुभ मुहूर्त जानें।",card4Title:"मनोदर्शिनी",card4Text:"अपने विचारों, भावनाओं, इच्छाओं और अहंकार को देखें।",card5Title:"ज्ञानदीपम",card5Text:"भारतीय दार्शनिक ग्रंथों और आध्यात्मिक विचारों को जानें।",card6Title:"साधना पथ",card6Text:"रोज़ आत्मचिंतन, सेवा और साधना के साथ आगे बढ़ें।",start:"शुरू करें →",pageTitle:"अंतर्यामी | स्वयं को जानें"},
-ta:{brand:"அந்தர்யாமி",heading:"அந்தர்யாமிக்கு வரவேற்கிறோம்",line1:"உங்களைப் பற்றி உலகத்திடம் கேட்காதீர்கள்...",line2:"உங்களை நீங்களே அறிந்துகொள்ளுங்கள்!",description:"சுய விசாரணை மூலம் உங்கள் உண்மையான இயல்பை அறியும் பயணம்.",mainButton:"பயணத்தைத் தொடங்குங்கள்",journeyTitle:"உங்கள் பயணத்தை எங்கிருந்து தொடங்க விரும்புகிறீர்கள்?",footerLine:"🪔 உங்களை அறிவதே உண்மையான பயணம்",footerBrand:"அந்தர்யாமி",card1Title:"AI உள்ளுணர்வு நண்பர்",card1Text:"உங்கள் எண்ணங்களைப் பகிர்ந்து உங்களைப் புரிந்துகொள்ளுங்கள்.",card2Title:"சுய விசாரணை",card2Text:"கேள்விகள் மூலம் உங்கள் உண்மையான இயல்பை ஆராயுங்கள்.",card3Title:"ஜோதிடம்",card3Text:"பாரம்பரிய ஜோதிட அறிவை அறிந்துகொள்ளுங்கள்.",card7Title:"திருமண பொருத்தம்",card7Text:"மணமகன், மணமகள் ஜாதக பொருத்தத்தை அறியுங்கள்.",card8Title:"சுப முகூர்த்தங்கள்",card8Text:"தாரா பலம், சந்திர பலத்துடன் சுப முகூர்த்தங்களை அறியுங்கள்.",card4Title:"மனோதர்ஷினி",card4Text:"உங்கள் எண்ணங்கள், உணர்வுகள், ஆசைகள், அகங்காரத்தை கவனியுங்கள்.",card5Title:"ஞானதீபம்",card5Text:"இந்திய தத்துவ நூல்களையும் ஆன்மீக கருத்துகளையும் அறியுங்கள்.",card6Title:"சாதனா பாதை",card6Text:"தினசரி சுய விசாரணை, சேவை, சாதனையுடன் முன்னேறுங்கள்.",start:"தொடங்குங்கள் →",pageTitle:"அந்தர்யாமி | உங்களை அறிந்துகொள்ளுங்கள்"},
-kn:{brand:"ಅಂತರ್‌ಯಾಮಿ",heading:"ಅಂತರ್‌ಯಾಮಿಗೆ ಸ್ವಾಗತ",line1:"ನಿಮ್ಮ ಬಗ್ಗೆ ಜಗತ್ತನ್ನು ಕೇಳಬೇಡಿ...",line2:"ನಿಮ್ಮನ್ನು ನೀವು ತಿಳಿದುಕೊಳ್ಳಿ!",description:"ಆತ್ಮವಿಚಾರಣೆಯ ಮೂಲಕ ನಿಮ್ಮ ನಿಜವಾದ ಸ್ವರೂಪವನ್ನು ಅರಿಯುವ ಪ್ರಯಾಣ.",mainButton:"ಪ್ರಯಾಣ ಪ್ರಾರಂಭಿಸಿ",journeyTitle:"ನಿಮ್ಮ ಪ್ರಯಾಣವನ್ನು ಎಲ್ಲಿಂದ ಪ್ರಾರಂಭಿಸಲು ಬಯಸುತ್ತೀರಿ?",footerLine:"🪔 ನಿಮ್ಮನ್ನು ತಿಳಿಯುವುದೇ ನಿಜವಾದ ಪ್ರಯಾಣ",footerBrand:"ಅಂತರ್‌ಯಾಮಿ",card1Title:"AI ಆಂತರಿಕ ಸ್ನೇಹಿತ",card1Text:"ನಿಮ್ಮ ಆಲೋಚನೆಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ. ನಿಮ್ಮನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ.",card2Title:"ಆತ್ಮವಿಚಾರಣೆ",card2Text:"ಪ್ರಶ್ನೆಗಳ ಮೂಲಕ ನಿಮ್ಮ ನಿಜವಾದ ಸ್ವರೂಪವನ್ನು ಅನ್ವೇಷಿಸಿ.",card3Title:"ಜ್ಯೋತಿಷ್ಯ",card3Text:"ಸಾಂಪ್ರದಾಯಿಕ ಜ್ಯೋತಿಷ್ಯ ಜ್ಞಾನವನ್ನು ತಿಳಿಯಿರಿ.",card7Title:"ವಿವಾಹ ಪೊಂತನ",card7Text:"ವರ, ವಧುವಿನ ಜಾತಕ ಹೊಂದಾಣಿಕೆ ತಿಳಿಯಿರಿ.",card8Title:"ಶುಭ ಮುಹೂರ್ತಗಳು",card8Text:"ತಾರಾಬಲ, ಚಂದ್ರಬಲದೊಂದಿಗೆ ಶುಭ ಮುಹೂರ್ತಗಳನ್ನು ತಿಳಿಯಿರಿ.",card4Title:"ಮನೋದರ್ಶಿನಿ",card4Text:"ನಿಮ್ಮ ಆಲೋಚನೆಗಳು, ಭಾವನೆಗಳು, ಆಸೆಗಳು, ಅಹಂಕಾರವನ್ನು ಗಮನಿಸಿ.",card5Title:"ಜ್ಞಾನದೀಪಂ",card5Text:"ಭಾರತೀಯ ತಾತ್ವಿಕ ಗ್ರಂಥಗಳು, ಆಧ್ಯಾತ್ಮಿಕ ಭಾವನೆಗಳನ್ನು ತಿಳಿಯಿರಿ.",card6Title:"ಸಾಧನಾ ಪಥಂ",card6Text:"ದಿನನಿತ್ಯ ಆತ್ಮವಿಚಾರಣೆ, ಸೇವೆ, ಸಾಧನೆಯೊಂದಿಗೆ ಮುಂದೆ ಸಾಗಿ.",start:"ಪ್ರಾರಂಭಿಸಿ →",pageTitle:"ಅಂತರ್‌ಯಾಮಿ | ನಿಮ್ಮನ್ನು ತಿಳಿಯಿರಿ"},
-ml:{brand:"അന്തര്യാമി",heading:"അന്തര്യാമിയിലേക്ക് സ്വാഗതം",line1:"നിങ്ങളെക്കുറിച്ച് ലോകത്തോട് ചോദിക്കരുത്...",line2:"നിങ്ങളെത്തന്നെ അറിയുക!",description:"ആത്മവിചാരണയിലൂടെ നിങ്ങളുടെ യഥാർത്ഥ സ്വഭാവം കണ്ടെത്താനുള്ള യാത്ര.",mainButton:"യാത്ര ആരംഭിക്കുക",journeyTitle:"നിങ്ങളുടെ യാത്ര എവിടെ നിന്ന് ആരംഭിക്കാൻ ആഗ്രഹിക്കുന്നു?",footerLine:"🪔 നിങ്ങളെത്തന്നെ അറിയുന്നതാണ് യഥാർത്ഥ യാത്ര",footerBrand:"അന്തര്യാമി",card1Title:"AI ആന്തരിക സുഹൃത്ത്",card1Text:"നിങ്ങളുടെ ചിന്തകൾ പങ്കുവെച്ച് നിങ്ങളെത്തന്നെ മനസ്സിലാക്കുക.",card2Title:"ആത്മവിചാരണ",card2Text:"ചോദ്യങ്ങളിലൂടെ നിങ്ങളുടെ യഥാർത്ഥ സ്വഭാവം അന്വേഷിക്കുക.",card3Title:"ജ്യോതിഷം",card3Text:"പരമ്പരാഗത ജ്യോതിഷ അറിവ് അറിയുക.",card7Title:"വിവാഹ പൊരുത്തം",card7Text:"വരന്റെയും വധുവിന്റെയും ജാതക പൊരുത്തം അറിയുക.",card8Title:"ശുഭ മുഹൂർത്തങ്ങൾ",card8Text:"താരാബലവും ചന്ദ്രബലവുമുള്ള ശുഭ മുഹൂർത്തങ്ങൾ അറിയുക.",card4Title:"മനോദർശിനി",card4Text:"നിങ്ങളുടെ ചിന്തകൾ, വികാരങ്ങൾ, ആഗ്രഹങ്ങൾ, അഹങ്കാരം എന്നിവ നിരീക്ഷിക്കുക.",card5Title:"ജ്ഞാനദീപം",card5Text:"ഭാരതീയ തത്വശാസ്ത്ര ഗ്രന്ഥങ്ങളും ആത്മീയ ആശയങ്ങളും അറിയുക.",card6Title:"സാധനാ പഥം",card6Text:"ദിവസേനയുള്ള ആത്മവിചാരണ, സേവനം, സാധന എന്നിവയോടെ മുന്നേറുക.",start:"ആരംഭിക്കുക →",pageTitle:"അന്തര്യാമി | നിങ്ങളെത്തന്നെ അറിയുക"},
-bn:{brand:"অন্তর্যামী",heading:"অন্তর্যামীতে স্বাগতম",line1:"নিজের সম্পর্কে পৃথিবীকে জিজ্ঞাসা করবেন না...",line2:"নিজেকে চিনুন!",description:"আত্মঅনুসন্ধানের মাধ্যমে নিজের প্রকৃত সত্তাকে জানার যাত্রা।",mainButton:"যাত্রা শুরু করুন",journeyTitle:"আপনি কোথা থেকে আপনার যাত্রা শুরু করতে চান?",footerLine:"🪔 নিজেকে জানাই আসল যাত্রা",footerBrand:"অন্তর্যামী",card1Title:"AI অন্তরঙ্গ বন্ধু",card1Text:"আপনার ভাবনা ভাগ করুন এবং নিজেকে আরও ভালোভাবে বুঝুন।",card2Title:"আত্মঅনুসন্ধান",card2Text:"প্রশ্নের মাধ্যমে নিজের প্রকৃত সত্তাকে অন্বেষণ করুন।",card3Title:"জ্যোতিষ",card3Text:"প্রচলিত জ্যোতিষশাস্ত্রের জ্ঞান জানুন।",card7Title:"বিবাহ মিলন",card7Text:"বর ও কনের কুণ্ডলী মিলন জানুন।",card8Title:"শুভ মুহূর্ত",card8Text:"তারা বল ও চন্দ্র বলসহ শুভ মুহূর্ত জানুন।",card4Title:"মনোদর্শিনী",card4Text:"আপনার চিন্তা, অনুভূতি, ইচ্ছা ও অহংকার লক্ষ্য করুন।",card5Title:"জ্ঞানদীపম",card5Text:"ভারতীয় দার্শনিক গ্রন্থ ও আধ্যাত্মিক ধারণা জানুন।",card6Title:"সাধনা পথ",card6Text:"প্রতিদিন আত্মঅনুসন্ধান, সেবা ও সাধনা নিয়ে এগিয়ে যান।",start:"শুরু করুন →",pageTitle:"অন্তর্যামী | নিজেকে চিনুন"},
-mr:{brand:"अंतर्यामी",heading:"अंतर्यामीमध्ये आपले स्वागत आहे",line1:"स्वतःबद्दल जगाला विचारू नका...",line2:"स्वतःला ओळखा!",description:"आत्मचिंतनातून स्वतःचे खरे स्वरूप जाणून घेण्याचा प्रवास.",mainButton:"प्रवास सुरू करा",journeyTitle:"तुम्ही तुमचा प्रवास कुठून सुरू करू इच्छिता?",footerLine:"🪔 स्वतःला ओळखणेच खरा प्रवास आहे",footerBrand:"अंतर्यामी",card1Title:"AI अंतर्मित्र",card1Text:"तुमचे विचार शेअर करा आणि स्वतःला अधिक चांगल्या प्रकारे समजून घ्या.",card2Title:"आत्मचिंतन",card2Text:"प्रश्नांच्या माध्यमातून स्वतःचे खरे स्वरूप शोधा.",card3Title:"ज्योतिष दर्शन",card3Text:"पारंपरिक ज्योतिष ज्ञान जाणून घ्या.",card7Title:"विवाह जुळणी",card7Text:"वर आणि वधूची कुंडली जुळणी जाणून घ्या.",card8Title:"शुभ मुहूर्त",card8Text:"तारा बळ आणि चंद्र बळासह शुभ मुहूर्त जाणून घ्या.",card4Title:"मनोदर्शिनी",card4Text:"तुमचे विचार, भावना, इच्छा आणि अहंकार पहा.",card5Title:"ज्ञानदीपम",card5Text:"भारतीय तात्त्विक ग्रंथ आणि आध्यात्मिक संकल्पना जाणून घ्या.",card6Title:"साधना पथ",card6Text:"रोज आत्मचिंतन, सेवा आणि साधनेने पुढे जा.",start:"सुरू करा →",pageTitle:"अंतर्यामी | स्वतःला ओळखा"}
+te:{brand:"అంతర్యామి",caption:"మనసు దాటి, ఆత్మ వరకు",heading:"స్వాగతం అంతర్యామికి",line1:"నీ గురించి ప్రపంచాన్ని అడగకు...",line2:"మనసు దాటి, ఆత్మ వరకు!",description:"ఆత్మవిచారణ ద్వారా నీ నిజమైన స్వరూపాన్ని తెలుసుకునే ప్రయాణం.",mainButton:"ప్రయాణం ప్రారంభించు",journeyTitle:"జ్యోతిషం దారి చూపుతుంది, సాధన గమ్యానికి చేరుస్తుంది",card3Title:"జ్యోతిష దర్శిని",card3Text:"సంప్రదాయ జ్యోతిష జ్ఞానాన్ని తెలుసుకో.",card7Title:"వివాహ పొంతన",card7Text:"వరుడు, వధువు జాతక పొంతన, అన్యోన్యత తెలుసుకో.",card8Title:"శుభ ముహూర్తాలు",card8Text:"తారాబలం, చంద్రబలంతో శుభకార్యాలకు మంచి ముహూర్తాలు తెలుసుకో.",card6Title:"సాధనా పథం",card6Text:"రోజువారీ ఆత్మవిచారణ, సేవ, సాధనతో ముందుకు సాగు.",start:"ప్రారంభించండి →",footerLine:"🪔 నిన్ను నువ్వు తెలుసుకోవడమే నిజమైన ప్రయాణం",footerBrand:"అంతర్యామి",pageTitle:"అంతర్యామి | మనసు దాటి, ఆత్మ వరకు"},
+en:{brand:"ANTARYAMI",caption:"Beyond the mind, to the soul",heading:"Welcome to Antaryami",line1:"Don't ask the world about yourself...",line2:"Beyond the mind, to the soul!",description:"A journey to discover your true self through self-inquiry.",mainButton:"Begin Your Journey",journeyTitle:"Astrology shows the way, sadhana takes you to the destination",card3Title:"Astrology",card3Text:"Discover the wisdom of traditional astrology.",card7Title:"Marriage Matching",card7Text:"Know groom and bride horoscope matching and compatibility.",card8Title:"Shubha Muhurthalu",card8Text:"Find auspicious muhurthams with tara balam and chandra balam.",card6Title:"Sadhana Patham",card6Text:"Move forward with daily self-inquiry, service, and practice.",start:"Get Started →",footerLine:"🪔 Knowing yourself is the real journey",footerBrand:"ANTARYAMI",pageTitle:"ANTARYAMI | Beyond the Mind, to the Soul"},
+hi:{brand:"अंतर्यामी",caption:"मन से आगे, आत्मा तक",heading:"अंतर्यामी में आपका स्वागत है",line1:"अपने बारे में दुनिया से मत पूछो...",line2:"मन से आगे, आत्मा तक!",description:"आत्मचिंतन के माध्यम से अपने वास्तविक स्वरूप को जानने की यात्रा।",mainButton:"यात्रा शुरू करें",journeyTitle:"ज्योतिष रास्ता दिखाता है, साधना मंज़िल तक पहुँचाती है",card3Title:"ज्योतिष दर्शन",card3Text:"पारंपरिक ज्योतिष ज्ञान को जानें।",card7Title:"विवाह मिलान",card7Text:"वर और वधू की कुंडली मिलान और अनुकूलता जानें।",card8Title:"शुभ मुहूर्त",card8Text:"तारा बल और चंद्र बल के साथ शुभ मुहूर्त जानें।",card6Title:"साधना पथ",card6Text:"रोज़ आत्मचिंतन, सेवा और साधना के साथ आगे बढ़ें।",start:"शुरू करें →",footerLine:"🪔 खुद को जानना ही असली यात्रा है",footerBrand:"अंतर्यामी",pageTitle:"अंतर्यामी | मन से आगे, आत्मा तक"},
+ta:{brand:"அந்தர்யாமி",caption:"மனதைத் தாண்டி, ஆன்மா வரை",heading:"அந்தர்யாமிக்கு வரவேற்கிறோம்",line1:"உங்களைப் பற்றி உலகத்திடம் கேட்காதீர்கள்...",line2:"மனதைத் தாண்டி, ஆன்மா வரை!",description:"சுய விசாரணை மூலம் உங்கள் உண்மையான இயல்பை அறியும் பயணம்.",mainButton:"பயணத்தைத் தொடங்குங்கள்",journeyTitle:"ஜோதிடம் வழி காட்டுகிறது, சாதனை இலக்கை அடைவிக்கிறது",card3Title:"ஜோதிடம்",card3Text:"பாரம்பரிய ஜோதிட அறிவை அறிந்துகொள்ளுங்கள்.",card7Title:"திருமண பொருத்தம்",card7Text:"மணமகன், மணமகள் ஜாதக பொருத்தத்தை அறியுங்கள்.",card8Title:"சுப முகூர்த்தங்கள்",card8Text:"தாரா பலம், சந்திர பலத்துடன் சுப முகூர்த்தங்களை அறியுங்கள்.",card6Title:"சாதனா பாதை",card6Text:"தினசரி சுய விசாரணை, சேவை, சாதனையுடன் முன்னேறுங்கள்.",start:"தொடங்குங்கள் →",footerLine:"🪔 உங்களை அறிவதே உண்மையான பயணம்",footerBrand:"அந்தர்யாமி",pageTitle:"அந்தர்யாமி | மனதைத் தாண்டி, ஆன்மா வரை"},
+kn:{brand:"ಅಂತರ್‌ಯಾಮಿ",caption:"ಮನಸ್ಸನ್ನು ದಾಟಿ, ಆತ್ಮದವರೆಗೆ",heading:"ಅಂತರ್‌ಯಾಮಿಗೆ ಸ್ವಾಗತ",line1:"ನಿಮ್ಮ ಬಗ್ಗೆ ಜಗತ್ತನ್ನು ಕೇಳಬೇಡಿ...",line2:"ಮನಸ್ಸನ್ನು ದಾಟಿ, ಆತ್ಮದವರೆಗೆ!",description:"ಆತ್ಮವಿಚಾರಣೆಯ ಮೂಲಕ ನಿಮ್ಮ ನಿಜವಾದ ಸ್ವರೂಪವನ್ನು ಅರಿಯುವ ಪ್ರಯಾಣ.",mainButton:"ಪ್ರಯಾಣ ಪ್ರಾರಂಭಿಸಿ",journeyTitle:"ಜ್ಯೋತಿಷ್ಯ ದಾರಿ ತೋರಿಸುತ್ತದೆ, ಸಾಧನೆ ಗಮ್ಯಕ್ಕೆ ತಲುಪಿಸುತ್ತದೆ",card3Title:"ಜ್ಯೋತಿಷ್ಯ",card3Text:"ಸಾಂಪ್ರದಾಯಿಕ ಜ್ಯೋತಿಷ್ಯ ಜ್ಞಾನವನ್ನು ತಿಳಿಯಿರಿ.",card7Title:"ವಿವಾಹ ಪೊಂತನ",card7Text:"ವರ, ವಧುವಿನ ಜಾತಕ ಹೊಂದಾಣಿಕೆ ತಿಳಿಯಿರಿ.",card8Title:"ಶುಭ ಮುಹೂರ್ತಗಳು",card8Text:"ತಾರಾಬಲ, ಚಂದ್ರಬಲದೊಂದಿಗೆ ಶುಭ ಮುಹೂರ್ತಗಳನ್ನು ತಿಳಿಯಿರಿ.",card6Title:"ಸಾಧನಾ ಪಥಂ",card6Text:"ದಿನನಿತ್ಯ ಆತ್ಮವಿಚಾರಣೆ, ಸೇವೆ, ಸಾಧನೆಯೊಂದಿಗೆ ಮುಂದೆ ಸಾಗಿ.",start:"ಪ್ರಾರಂಭಿಸಿ →",footerLine:"🪔 ನಿಮ್ಮನ್ನು ತಿಳಿಯುವುದೇ ನಿಜವಾದ ಪ್ರಯಾಣ",footerBrand:"ಅಂತರ್‌ಯಾಮಿ",pageTitle:"ಅಂತರ್‌ಯಾಮಿ | ಮನಸ್ಸನ್ನು ದಾಟಿ, ಆತ್ಮದವರೆಗೆ"},
+ml:{brand:"അന്തര്യാമി",caption:"മനസ്സിനെ കടന്ന്, ആത്മാവിലേക്ക്",heading:"അന്തര്യാമിയിലേക്ക് സ്വാഗതം",line1:"നിങ്ങളെക്കുറിച്ച് ലോകത്തോട് ചോദിക്കരുത്...",line2:"മനസ്സിനെ കടന്ന്, ആത്മാവിലേക്ക്!",description:"ആത്മവിചാരണയിലൂടെ നിങ്ങളുടെ യഥാർത്ഥ സ്വഭാവം കണ്ടെത്താനുള്ള യാത്ര.",mainButton:"യാത്ര ആരംഭിക്കുക",journeyTitle:"ജ്യോതിഷം വഴി കാണിക്കുന്നു, സാധന ലക്ഷ്യത്തിൽ എത്തിക്കുന്നു",card3Title:"ജ്യോതിഷം",card3Text:"പരമ്പരാഗത ജ്യോതിഷ അറിവ് അറിയുക.",card7Title:"വിവാഹ പൊരുത്തം",card7Text:"വരന്റെയും വധുവിന്റെയും ജാതക പൊരുത്തം അറിയുക.",card8Title:"ശുഭ മുഹൂർത്തങ്ങൾ",card8Text:"താരാബലവും ചന്ദ്രബലവുമുള്ള ശുഭ മുഹൂർത്തങ്ങൾ അറിയുക.",card6Title:"സാധനാ പഥം",card6Text:"ദിവസേനയുള്ള ആത്മവിചാരണ, സേവനം, സാധന എന്നിവയോടെ മുന്നേറുക.",start:"ആരംഭിക്കുക →",footerLine:"🪔 നിങ്ങളെത്തന്നെ അറിയുന്നതാണ് യഥാർത്ഥ യാത്ര",footerBrand:"അന്തര്യാമി",pageTitle:"അന്തര്യാമി | മനസ്സിനെ കടന്ന്, ആത്മാവിലേക്ക്"},
+bn:{brand:"অন্তর্যামী",caption:"মন পেরিয়ে, আত্মা পর্যন্ত",heading:"অন্তর্যামীতে স্বাগতম",line1:"নিজের সম্পর্কে পৃথিবীকে জিজ্ঞাসা করবেন না...",line2:"মন পেরিয়ে, আত্মা পর্যন্ত!",description:"আত্মঅনুসন্ধানের মাধ্যমে নিজের প্রকৃত সত্তাকে জানার যাত্রা।",mainButton:"যাত্রা শুরু করুন",journeyTitle:"জ্যোতিষ পথ দেখায়, সাধনা গন্তব্যে পৌঁছে দেয়",card3Title:"জ্যোতিষ",card3Text:"প্রচলিত জ্যোতিষশাস্ত্রের জ্ঞান জানুন।",card7Title:"বিবাহ মিলন",card7Text:"বর ও কনের কুণ্ডলী মিলন জানুন।",card8Title:"শুভ মুহূর্ত",card8Text:"তারা বল ও চন্দ্র বলসহ শুভ মুহূর্ত জানুন।",card6Title:"সাধনা পথ",card6Text:"প্রতিদিন আত্মঅনুসন্ধান, সেবা ও সাধনা নিয়ে এগিয়ে যান।",start:"শুরু করুন →",footerLine:"🪔 নিজেকে জানাই আসল যাত্রা",footerBrand:"অন্তর্যামী",pageTitle:"অন্তর্যামী | মন পেরিয়ে, আত্মা পর্যন্ত"},
+mr:{brand:"अंतर्यामी",caption:"मनाच्या पलीकडे, आत्म्यापर्यंत",heading:"अंतर्यामीमध्ये आपले स्वागत आहे",line1:"स्वतःबद्दल जगाला विचारू नका...",line2:"मनाच्या पलीकडे, आत्म्यापर्यंत!",description:"आत्मचिंतनातून स्वतःचे खरे स्वरूप जाणून घेण्याचा प्रवास.",mainButton:"प्रवास सुरू करा",journeyTitle:"ज्योतिष वाट दाखवते, साधना ध्येयापर्यंत पोहोचवते",card3Title:"ज्योतिष दर्शन",card3Text:"पारंपरिक ज्योतिष ज्ञान जाणून घ्या.",card7Title:"विवाह जुळणी",card7Text:"वर आणि वधूची कुंडली जुळणी जाणून घ्या.",card8Title:"शुभ मुहूर्त",card8Text:"तारा बळ आणि चंद्र बळासह शुभ मुहूर्त जाणून घ्या.",card6Title:"साधना पथ",card6Text:"रोज आत्मचिंतन, सेवा आणि साधनेने पुढे जा.",start:"सुरू करा →",footerLine:"🪔 स्वतःला ओळखणेच खरा प्रवास आहे",footerBrand:"अंतर्यामी",pageTitle:"अंतर्यामी | मनाच्या पलीकडे, आत्म्यापर्यंत"}
 };
 function changeLanguage(){
 const language=document.getElementById("language").value;
@@ -117,40 +207,32 @@ localStorage.setItem("antaryami-lang",language);
 const t=translations[language];
 document.documentElement.lang=language;
 document.title=t.pageTitle;
+document.getElementById("logoImg").src=language==="te"?"logo-te.png":"logo-en.png";
 Object.keys(t).forEach(key=>{const element=document.getElementById(key);if(element)element.textContent=t[key];});
-["card1Button","card2Button","card3Button","card7Button","card8Button","card4Button","card5Button","card6Button"].forEach(id=>{document.getElementById(id).textContent=t.start;});
+document.querySelectorAll(".startBtn").forEach(btn=>btn.textContent=t.start);
 }
 let savedLang=localStorage.getItem("antaryami-lang");
-if(savedLang&&translations[savedLang]){
-document.getElementById("language").value=savedLang;
-changeLanguage();
-}
-
+if(savedLang&&translations[savedLang]){document.getElementById("language").value=savedLang;changeLanguage();}
 const shlokas=[
 {verse:"కర్మణ్యేవాధికారస్తే మా ఫలేషు కదాచన",meaning:"నీ పని చెయ్యడమే నీ చేతిలో ఉంది, ఫలితం కాదు. — భగవద్గీత"},
 {verse:"తత్ త్వమ్ అసి",meaning:"అదే నువ్వు. నువ్వు వెతుకుతున్న సత్యం నువ్వే."},
 {verse:"అహం బ్రహ్మాస్మి",meaning:"నేనే బ్రహ్మం. నాలో ఉన్న ఎరుకే సత్యం."},
 {verse:"యోగః కర్మసు కౌశలమ్",meaning:"పనిని నేర్పుగా చెయ్యడమే యోగం. — భగవద్గీత"},
 {verse:"అయమాత్మా బ్రహ్మ",meaning:"ఈ ఆత్మే బ్రహ్మం. లోపల ఉన్నదే అంతా."},
-{verse:"మన ఏవ మనుష్యాణాం కారణం బంధమోక్షయోః",meaning:"మనసే బంధానికి కారణం, మనసే మోక్షానికి కారణం."},
+{verse:"మన ఏవ మనుష్యాణాం కారణం బంధమోక్షయోః",meaning:"మనసే బంధానికి కారణం, మనసే మోక్షానికి కారణం."}
 ];
 let dayNumber=Math.floor(Date.now()/(24*60*60*1000));
 let todayShloka=shlokas[dayNumber%shlokas.length];
 document.getElementById("homeVerse").textContent="🪔 "+todayShloka.verse;
 document.getElementById("homeMeaning").textContent=todayShloka.meaning;
-
 function dateKey(d){return "sadhana-"+d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
-function isDayDone(d){
-try{let c=JSON.parse(localStorage.getItem(dateKey(d)))||[];return c.filter(Boolean).length>=3;}
-catch(e){return false;}
-}
+function isDayDone(d){try{let c=JSON.parse(localStorage.getItem(dateKey(d)))||[];return c.filter(Boolean).length>=3;}catch(e){return false;}}
 let xp=Number(localStorage.getItem("gyanaXP"))||0;
 let level=xp>=200?"🏆 జ్ఞాని":xp>=100?"🪔 సాధకుడు":xp>=40?"🌿 జిజ్ఞాసువు":"🌱 మొదలు";
 let streak=0,d=new Date();
 if(!isDayDone(d))d.setDate(d.getDate()-1);
 while(isDayDone(d)){streak++;d.setDate(d.getDate()-1);}
-document.getElementById("progressBox").innerHTML=
-"⭐ "+xp+" XP | "+level+"<br>🔥 "+streak+" రోజుల streak";
+document.getElementById("progressBox").innerHTML="⭐ "+xp+" XP | "+level+"<br>🔥 "+streak+" రోజుల streak";
 </script>
 </body>
 </html>
