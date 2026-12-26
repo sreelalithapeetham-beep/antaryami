@@ -91,7 +91,7 @@ app.get("/api/panchangam", async (req, res) => {
     try {
         const date = /^\d{4}-\d{2}-\d{2}$/.test(req.query.date || "") ? req.query.date : istDate();
         let saved = await PanchangamDay.findOne({ date: date });
-        if (saved && saved.data && saved.data.rahukalam && saved.data.lagna && saved.katha) {
+        if (saved && saved.data && saved.data.aparahnaKalam && saved.katha) {
             return res.json({ date, ...saved.data, pratyekatha: saved.pratyekatha, katha: saved.katha, puja: saved.puja, pujaVivaram: saved.pujaVivaram });
         }
         const url = "https://fatcalendar.com/api/v1/calendar/day?tradition=telugu&lang=te&date=" + date + "&lat=17.6868&lon=83.2185&tz=Asia/Kolkata";
@@ -142,6 +142,15 @@ app.get("/api/panchangam", async (req, res) => {
             amruthaGadiyalu: win("amrita"),
             abhijit: win("abhijit"),
             vijayaMuhurtham: win("vijaya"),
+            aparahnaKalam: (() => {
+                const toMin = (t) => { const parts = String(t).split(":"); return Number(parts[0]) * 60 + Number(parts[1] || 0); };
+                const toTime = (m) => ampm(Math.floor(m / 60) + ":" + String(Math.round(m % 60)).padStart(2, "0"));
+                if (!raw.sun) return win("aparahna");
+                const rise = toMin(raw.sun.sunrise.local);
+                const set = toMin(raw.sun.sunset.local);
+                const part = (set - rise) / 5;
+                return toTime(rise + part * 3) + " - " + toTime(rise + part * 4);
+            })(),
             panduga: (raw.festivals || []).map(f => f.name || f.label || f).join(", "),
             lagna: lagna,
             grahalu: grahalu
