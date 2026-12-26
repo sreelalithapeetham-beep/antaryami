@@ -16,7 +16,7 @@ input{width:100%;padding:14px;border:2px solid #fdba74;border-radius:14px;font-s
 button{width:100%;padding:14px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border:none;border-radius:14px;font-size:17px;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif}
 #msg{text-align:center;font-weight:bold;color:#b91c1c;margin-top:14px}
 #data{display:none}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
 .stat{background:#7c2d12;color:#fde68a;border-radius:16px;padding:16px;text-align:center;font-weight:bold;font-size:17px;line-height:1.7}
 .stat b{display:block;font-size:30px;color:#fff}
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
@@ -26,7 +26,7 @@ td{padding:12px;border-top:1px solid #fed7aa;font-weight:bold;word-break:break-w
 .pager{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0}
 .pager button{width:auto;min-width:42px;padding:9px 13px;font-size:15px;background:#fff;color:#7f1d1d;border:2px solid #d97706}
 .pager button.active{background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff}
-@media(max-width:650px){.box{padding:20px 14px}h1{font-size:34px}.stats{grid-template-columns:1fr 1fr}th,td{padding:9px;font-size:14px}}
+@media(max-width:650px){.box{padding:20px 14px}h1{font-size:34px}th,td{padding:9px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -107,10 +107,6 @@ const a=data.analytics||{};
 document.getElementById("stats").innerHTML=
 "<div class='stat'><b>"+data.count+"</b>Mottam Users</div>"+
 "<div class='stat'><b>"+(a.todayUsers||0)+"</b>Eroju Kotha Users</div>"+
-"<div class='stat'><b>"+(a.totalChats||0)+"</b>Mottam Chats</div>"+
-"<div class='stat'><b>"+(a.todayChats||0)+"</b>Eroju Chats</div>"+
-"<div class='stat'><b>"+(a.totalSadhana||0)+"</b>Mottam Sadhana</div>"+
-"<div class='stat'><b>"+(a.todaySadhana||0)+"</b>Eroju Sadhana</div>"+
 "<div class='stat'><b>"+(a.totalFeedbacks||0)+"</b>Feedbacks</div>"+
 "<div class='stat'><b>⭐ "+(a.avgRating||0)+"</b>Average Rating</div>";
 
