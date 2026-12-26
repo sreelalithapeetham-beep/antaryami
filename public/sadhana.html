@@ -156,5 +156,87 @@ texts.forEach(t=>{let v=t.nodeValue;keys.forEach(k=>{v=v.split(k).join(dict[k]);
 new MutationObserver(()=>translateSadhana()).observe(document.body,{childList:true,subtree:true});
 translateSadhana();
 </script>
+<script>
+(function(){
+  function getLoginUser(){
+    let name = "", email = "";
+    const nameKeys = ["name","userName","username","antaryami-name","user-name"];
+    const emailKeys = ["email","userEmail","antaryami-email","user-email"];
+    nameKeys.forEach(k => { if(!name && localStorage.getItem(k)) name = localStorage.getItem(k); });
+    emailKeys.forEach(k => { if(!email && localStorage.getItem(k)) email = localStorage.getItem(k); });
+
+    for(let i=0; i<localStorage.length; i++){
+      let key = localStorage.key(i);
+      let val = localStorage.getItem(key) || "";
+
+      if(!email){
+        let m = val.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
+        if(m) email = m[0];
+      }
+      try{
+        let obj = JSON.parse(val);
+        if(obj && typeof obj === "object"){
+          if(!name && obj.name) name = obj.name;
+          if(!email && obj.email) email = obj.email;
+        }
+      }catch(e){}
+
+      if(!name && val.split(".").length === 3){
+        try{
+          let payload = JSON.parse(atob(val.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));
+          if(payload.name) name = payload.name;
+          if(payload.email) email = payload.email;
+        }catch(e){}
+      }
+    }
+    return { name: name || "Guest", email: email || "" };
+  }
+
+  const originalFetch = window.fetch;
+  window.fetch = function(url, options){
+    options = options || {};
+    if(typeof url === "string" && (url.includes("/api/chat") || url.includes("/api/sadhana")) && options.body){
+      try{
+        let body = JSON.parse(options.body);
+        let user = getLoginUser();
+        body.userName = user.name;
+        body.userEmail = user.email;
+        options.body = JSON.stringify(body);
+      }catch(e){}
+    }
+    return originalFetch(url, options);
+  };
+})();
+</script>
+<script>
+function sendSadhanaToAdmin(){
+  try{
+    let checked = loadChecked();
+    let doneTasks = todayTasks.filter((t,i) => checked[i]);
+    fetch("/api/sadhana", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        date: saveKey,
+        done: doneTasks.length,
+        total: todayTasks.length,
+        tasks: doneTasks
+      })
+    }).catch(()=>{});
+  }catch(e){}
+}
+
+const oldToggleTask = toggleTask;
+toggleTask = function(i, box){
+  oldToggleTask(i, box);
+  sendSadhanaToAdmin();
+};
+
+const oldCompleteSadhana = completeSadhana;
+completeSadhana = function(){
+  oldCompleteSadhana();
+  sendSadhanaToAdmin();
+};
+</script>
 </body>
 </html>
