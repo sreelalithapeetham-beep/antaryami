@@ -61,6 +61,22 @@ const panchangamSchema = new mongoose.Schema({
 });
 const PanchangamDay = mongoose.model("PanchangamDay", panchangamSchema);
 
+const bookingSchema = new mongoose.Schema({
+    date: { type: String, default: "" },
+    puja: { type: String, default: "" },
+    gotram: { type: String, required: true },
+    peru: { type: String, required: true },
+    nakshatram: { type: String, default: "" },
+    family: { type: String, default: "" },
+    phone: { type: String, required: true },
+    sankalpam: { type: String, default: "" },
+    utr: { type: String, required: true },
+    amount: { type: Number, default: 99 },
+    status: { type: String, default: "pending" },
+    createdAt: { type: Date, default: Date.now }
+});
+const Booking = mongoose.model("Booking", bookingSchema);
+
 function istDate() {
     return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 }
@@ -196,6 +212,20 @@ app.get("/api/panchangam", async (req, res) => {
     }
 });
 
+app.post("/api/booking", async (req, res) => {
+    try {
+        const { date, puja, gotram, peru, nakshatram, family, phone, sankalpam, utr } = req.body;
+        if (!gotram || !peru || !phone || !utr) {
+            return res.status(400).json({ message: "Gotram, peru, phone, UTR tappakunda ivvandi" });
+        }
+        await new Booking({ date, puja, gotram, peru, nakshatram, family, phone, sankalpam, utr }).save();
+        res.json({ message: "Booking save ayindi" });
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({ message: "Booking error vachindi" });
+    }
+});
+
 app.post("/api/signup", async (req, res) => {
     try {
         const { name, email, password } = req.body;
@@ -322,15 +352,17 @@ app.post("/api/admin/users", async (req, res) => {
         const feedbacks = await Feedback.find().sort({ createdAt: -1 }).limit(100);
         const chats = await Chat.find().sort({ createdAt: -1 }).limit(100);
         const sadhanas = await Sadhana.find().sort({ createdAt: -1 }).limit(100);
+        const bookings = await Booking.find().sort({ createdAt: -1 }).limit(100);
         const today = new Date(); today.setHours(0,0,0,0);
         const todayUsers = users.filter(u => u.createdAt >= today).length;
         const todayChats = await Chat.countDocuments({ createdAt: { $gte: today } });
         const totalChats = await Chat.countDocuments();
         const todaySadhana = await Sadhana.countDocuments({ createdAt: { $gte: today } });
         const totalSadhana = await Sadhana.countDocuments();
+        const totalBookings = await Booking.countDocuments();
         const avgRating = feedbacks.length ? (feedbacks.reduce((s,f)=>s+f.rating,0)/feedbacks.length).toFixed(1) : 0;
-        res.json({ count: users.length, users, feedbacks, chats, sadhanas,
-            analytics: { todayUsers, todayChats, totalChats, todaySadhana, totalSadhana, totalFeedbacks: feedbacks.length, avgRating } });
+        res.json({ count: users.length, users, feedbacks, chats, sadhanas, bookings,
+            analytics: { todayUsers, todayChats, totalChats, todaySadhana, totalSadhana, totalBookings, totalFeedbacks: feedbacks.length, avgRating } });
     } catch (err) {
         console.log(err);
         res.status(500).json({ message: "Admin data error vachindi" });
