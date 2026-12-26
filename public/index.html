@@ -31,7 +31,9 @@ body.home-page{background:#fff3d6;color:#4a1710;text-align:left;font-family:'Man
 .home-page .hero p{margin-left:0;max-width:560px;color:#5b3a2e;font-weight:bold}
 .home-page button.main-btn{background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;box-shadow:0 8px 20px #9a341244;font-family:'Mandali',sans-serif;padding:14px 26px;border:none;border-radius:14px;font-size:17px;font-weight:bold;cursor:pointer}
 .progress-strip{max-width:1400px;margin:0 auto 10px;padding:0 25px;display:grid;grid-template-columns:1fr 2fr;gap:16px}
-.progress-box{background:linear-gradient(135deg,#7c2d12,#991b1b);color:#fde68a;border-radius:20px;padding:20px 24px;font-weight:bold;font-size:17px;box-shadow:0 14px 30px #9a341233;line-height:1.9}
+.panchangam-box{background:linear-gradient(135deg,#7c2d12,#991b1b);color:#fde68a;border-radius:20px;padding:20px 24px;font-weight:bold;font-size:17px;box-shadow:0 14px 30px #9a341233;line-height:1.9;cursor:pointer}
+.panchangam-box .title{color:#fff;font-family:'Suranna',serif;font-size:27px;font-weight:normal}
+.panchangam-box .view-more{color:#fff;text-decoration:underline}
 .shloka-strip{background:linear-gradient(135deg,#fff8ec,#fef3c7);border:2px solid #d97706;border-radius:20px;padding:20px 24px;box-shadow:0 14px 30px #9a341222}
 .shloka-strip .verse{color:#7c2d12;font-size:19px;font-weight:bold;line-height:1.8}
 .shloka-strip .meaning{color:#92400e;font-weight:bold;line-height:1.8}
@@ -88,6 +90,7 @@ body.home-page{background:#fff3d6;color:#4a1710;text-align:left;font-family:'Man
 <div class="home-dropdown" id="homeDropdown">
 <a href="index.html">🏠 Home</a>
 <a href="chat.html">🪔 అంతర్మిత్రుడు</a>
+<a href="panchangam.html">📿 ఈరోజు పంచాంగం</a>
 <a href="astrology.html">✨ జ్యోతిష దర్శిని</a>
 <a href="vivaha.html">💍 వివాహ పొంతన</a>
 <a href="muhurtham.html">📅 శుభ ముహూర్తాలు</a>
@@ -121,7 +124,11 @@ body.home-page{background:#fff3d6;color:#4a1710;text-align:left;font-family:'Man
 </section>
 
 <div class="progress-strip">
-<div class="progress-box" id="progressBox"></div>
+<div class="panchangam-box" onclick="location.href='panchangam.html'">
+<div class="title">📿 ఈరోజు పంచాంగం</div>
+<div id="panchangamSummary">పంచాంగం తెస్తున్నాం...</div>
+<div class="view-more">View More →</div>
+</div>
 <div class="shloka-strip">
 <div class="verse" id="homeVerse"></div>
 <div class="meaning" id="homeMeaning"></div>
@@ -235,14 +242,22 @@ let dayNumber=Math.floor(Date.now()/(24*60*60*1000));
 let todayShloka=shlokas[dayNumber%shlokas.length];
 document.getElementById("homeVerse").textContent="🪔 "+todayShloka.verse;
 document.getElementById("homeMeaning").textContent=todayShloka.meaning;
-function dateKey(d){return "sadhana-"+d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
-function isDayDone(d){try{let c=JSON.parse(localStorage.getItem(dateKey(d)))||[];return c.filter(Boolean).length>=3;}catch(e){return false;}}
-let xp=Number(localStorage.getItem("gyanaXP"))||0;
-let level=xp>=200?"🏆 జ్ఞాని":xp>=100?"🪔 సాధకుడు":xp>=40?"🌿 జిజ్ఞాసువు":"🌱 మొదలు";
-let streak=0,d=new Date();
-if(!isDayDone(d))d.setDate(d.getDate()-1);
-while(isDayDone(d)){streak++;d.setDate(d.getDate()-1);}
-document.getElementById("progressBox").innerHTML="⭐ "+xp+" XP | "+level+"<br>🔥 "+streak+" రోజుల streak";
+async function loadPanchangamSummary(){
+const box=document.getElementById("panchangamSummary");
+try{
+const res=await fetch("/api/panchangam");
+const data=await res.json();
+if(!res.ok)throw new Error();
+box.innerHTML=
+(data.vaaram?data.vaaram+"<br>":"")+
+(data.tithi?"తిథి: "+data.tithi+"<br>":"")+
+(data.nakshatram?"నక్షత్రం: "+data.nakshatram:"");
+if(!data.tithi&&!data.nakshatram)box.textContent="ఈరోజు తిథి, నక్షత్రం, శుభ సమయాలు చూడండి";
+}catch(err){
+box.textContent="ఈరోజు తిథి, నక్షత్రం, శుభ సమయాలు చూడండి";
+}
+}
+loadPanchangamSummary();
 </script>
 <script>
 (function(){
@@ -252,11 +267,9 @@ document.getElementById("progressBox").innerHTML="⭐ "+xp+" XP | "+level+"<br>�
     const emailKeys = ["email","userEmail","antaryami-email","user-email"];
     nameKeys.forEach(k => { if(!name && localStorage.getItem(k)) name = localStorage.getItem(k); });
     emailKeys.forEach(k => { if(!email && localStorage.getItem(k)) email = localStorage.getItem(k); });
-
     for(let i=0; i<localStorage.length; i++){
       let key = localStorage.key(i);
       let val = localStorage.getItem(key) || "";
-
       if(!email){
         let m = val.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
         if(m) email = m[0];
@@ -268,7 +281,6 @@ document.getElementById("progressBox").innerHTML="⭐ "+xp+" XP | "+level+"<br>�
           if(!email && obj.email) email = obj.email;
         }
       }catch(e){}
-
       if(!name && val.split(".").length === 3){
         try{
           let payload = JSON.parse(atob(val.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));
@@ -279,7 +291,6 @@ document.getElementById("progressBox").innerHTML="⭐ "+xp+" XP | "+level+"<br>�
     }
     return { name: name || "Guest", email: email || "" };
   }
-
   const originalFetch = window.fetch;
   window.fetch = function(url, options){
     options = options || {};
