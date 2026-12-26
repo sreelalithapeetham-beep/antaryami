@@ -28,6 +28,8 @@ h2{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;font-size:31px;m
 .rasi .graha{color:#b91c1c;font-size:14px}
 .rasi.lagnam{background:#fef3c7;box-shadow:inset 0 0 0 3px #d97706}
 .center-cell{grid-column:2/4;grid-row:2/4;border:1px solid #991b1b;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:14px;font-weight:bold;color:#8b1e12;line-height:1.8;background:#fff8ec}
+.qr-box{text-align:center;margin:16px 0}
+.qr-box img{max-width:280px;width:100%;border:2px solid #d97706;border-radius:16px}
 input,textarea{width:100%;padding:13px;margin:8px 0;border:2px solid #fdba74;border-radius:14px;font-size:16px;font-family:'Mandali',sans-serif;background:#fff}
 button{width:100%;padding:15px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border:none;border-radius:14px;font-size:17px;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif;margin-top:10px}
 .home-btn{width:auto;padding:11px 24px}
@@ -71,6 +73,12 @@ button{width:100%;padding:15px;background:linear-gradient(135deg,#b91c1c,#ea580c
 <textarea id="family" rows="3" placeholder="కుటుంబ సభ్యుల పేర్లు, నక్షత్రాలు"></textarea>
 <input id="phone" placeholder="మీ ఫోన్ నంబర్">
 <textarea id="sankalpam" rows="3" placeholder="మీ సంకల్పం, ఏ కోరికతో పూజ చేయించాలనుకుంటున్నారు"></textarea>
+<div class="qr-box">
+<p><b>₹99 ఈ QR scan చేసి PhonePe / UPI తో pay చేయండి</b></p>
+<img src="qr.png" alt="PhonePe QR">
+<p>Thatavarthi Appalaraju Sharma</p>
+</div>
+<input id="utr" placeholder="Payment తర్వాత వచ్చిన UTR / Transaction ID">
 <button onclick="bookPuja()">₹99 తో పూజ బుక్ చేయండి</button>
 <div id="msg"></div>
 </div>
@@ -192,16 +200,39 @@ document.getElementById("headerLine").textContent="పంచాంగం రా�
 }
 }
 
-function bookPuja(){
+async function bookPuja(){
 const gotram=document.getElementById("gotram").value.trim();
 const peru=document.getElementById("peru").value.trim();
 const phone=document.getElementById("phone").value.trim();
+const utr=document.getElementById("utr").value.trim();
 const msg=document.getElementById("msg");
-if(!gotram||!peru||!phone){
-msg.textContent="గోత్రం, పేరు, ఫోన్ నంబర్ తప్పకుండా ఇవ్వండి";
+if(!gotram||!peru||!phone||!utr){
+msg.textContent="గోత్రం, పేరు, ఫోన్ నంబర్, UTR తప్పకుండా ఇవ్వండి";
 return;
 }
-msg.textContent="🪔 ధన్యవాదాలు "+peru+" గారు. Payment వివరాలు త్వరలో ఇక్కడే వస్తాయి.";
+msg.textContent="Booking save చేస్తున్నాం...";
+try{
+const res=await fetch("/api/booking",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+date:currentDate,
+puja:todayPuja,
+gotram:gotram,
+peru:peru,
+nakshatram:document.getElementById("nakshatram").value.trim(),
+family:document.getElementById("family").value.trim(),
+phone:phone,
+sankalpam:document.getElementById("sankalpam").value.trim(),
+utr:utr
+})
+});
+const d=await res.json();
+if(!res.ok)throw new Error(d.message);
+msg.textContent="🪔 ధన్యవాదాలు "+peru+" గారు. మీ గోత్ర నామాలు, UTR save అయ్యాయి. పూజ confirm చేసి phone చేస్తాం.";
+}catch(err){
+msg.textContent="Booking save కాలేదు, మళ్ళీ try చేయండి";
+}
 }
 
 loadPanchangam(todayStr());
