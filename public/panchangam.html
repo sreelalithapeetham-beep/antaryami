@@ -35,7 +35,7 @@ input,textarea{width:100%;padding:13px;margin:8px 0;border:2px solid #fdba74;bor
 button{width:100%;padding:15px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border:none;border-radius:14px;font-size:17px;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif;margin-top:10px}
 .home-btn{width:auto;padding:11px 24px}
 .center{text-align:center;margin-top:26px}
-#msg{text-align:center;font-weight:bold;color:#b91c1c;margin-top:12px;line-height:1.8}
+#msg{text-align:center;font-weight:bold;color:#15803d;margin-top:16px;line-height:1.9;font-size:19px}
 @media(max-width:650px){.box{padding:20px 14px}h1{font-size:34px}.grid{grid-template-columns:1fr}.rasi{min-height:70px;font-size:13px}}
 </style>
 </head>
@@ -78,10 +78,9 @@ button{width:100%;padding:15px;background:linear-gradient(135deg,#b91c1c,#ea580c
 <p><b>₹99 ఈ QR scan చేసి PhonePe / UPI తో pay చేయండి</b></p>
 <img src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=upi%3A%2F%2Fpay%3Fpa%3Dsree.raju.rs3%40ibl%26pn%3DThatavarthi%2520Appalaraju%2520Sharma%26am%3D99%26cu%3DINR%26tn%3DAntaryami%2520Puja%2520Booking" alt="UPI QR">
 <p>Thatavarthi Appalaraju Sharma</p>
-<a class="pay-btn" href="upi://pay?pa=sree.raju.rs3@ibl&pn=Thatavarthi%20Appalaraju%20Sharma&am=99&cu=INR&tn=Antaryami%20Puja%20Booking">📱 PhonePe / UPI lo ₹99 Pay Cheyyandi</a>
+<a class="pay-btn" href="#" onclick="payAndBook(event)">📱 PhonePe / UPI lo ₹99 Pay చేసి Book చేయండి</a>
 </div>
-<input id="utr" placeholder="Payment తర్వాత వచ్చిన UTR / Transaction ID">
-<button onclick="bookPuja()">₹99 తో పూజ బుక్ చేయండి</button>
+<button onclick="bookPuja()">QR Scan చేసి Pay చేశాను, Book చేయండి</button>
 <div id="msg"></div>
 </div>
 
@@ -202,18 +201,16 @@ document.getElementById("headerLine").textContent="పంచాంగం రా�
 }
 }
 
-async function bookPuja(){
+async function saveBooking(){
 const gotram=document.getElementById("gotram").value.trim();
 const peru=document.getElementById("peru").value.trim();
 const phone=document.getElementById("phone").value.trim();
-const utr=document.getElementById("utr").value.trim();
 const msg=document.getElementById("msg");
-if(!gotram||!peru||!phone||!utr){
-msg.textContent="గోత్రం, పేరు, ఫోన్ నంబర్, UTR తప్పకుండా ఇవ్వండి";
-return;
+if(!gotram||!peru||!phone){
+msg.style.color="#b91c1c";
+msg.textContent="గోత్రం, పేరు, ఫోన్ నంబర్ తప్పకుండా ఇవ్వండి";
+return null;
 }
-msg.textContent="Booking save చేస్తున్నాం...";
-try{
 const res=await fetch("/api/booking",{
 method:"POST",
 headers:{"Content-Type":"application/json"},
@@ -225,15 +222,38 @@ peru:peru,
 nakshatram:document.getElementById("nakshatram").value.trim(),
 family:document.getElementById("family").value.trim(),
 phone:phone,
-sankalpam:document.getElementById("sankalpam").value.trim(),
-utr:utr
+sankalpam:document.getElementById("sankalpam").value.trim()
 })
 });
-const d=await res.json();
-if(!res.ok)throw new Error(d.message);
-msg.textContent="🪔 ధన్యవాదాలు "+peru+" గారు. మీ గోత్ర నామాలు, UTR save అయ్యాయి. పూజ confirm చేసి phone చేస్తాం.";
+if(!res.ok)throw new Error();
+return peru;
+}
+function showSuccess(peru){
+const msg=document.getElementById("msg");
+msg.style.color="#15803d";
+msg.innerHTML="🪔 ధన్యవాదాలు <b>"+esc(peru)+"</b> గారు!<br>✅ Puja Booking Successful";
+msg.scrollIntoView({behavior:"smooth"});
+}
+async function bookPuja(){
+try{
+const peru=await saveBooking();
+if(!peru)return;
+showSuccess(peru);
 }catch(err){
-msg.textContent="Booking save కాలేదు, మళ్ళీ try చేయండి";
+document.getElementById("msg").textContent="Booking save కాలేదు, మళ్ళీ try చేయండి";
+}
+}
+async function payAndBook(e){
+e.preventDefault();
+try{
+const peru=await saveBooking();
+if(!peru)return;
+showSuccess(peru);
+setTimeout(function(){
+window.location.href="upi://pay?pa=sree.raju.rs3@ibl&pn=Thatavarthi%20Appalaraju%20Sharma&am=99&cu=INR&tn=Antaryami%20Puja%20Booking";
+},800);
+}catch(err){
+document.getElementById("msg").textContent="Booking save కాలేదు, మళ్ళీ try చేయండి";
 }
 }
 
