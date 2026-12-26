@@ -5,10 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | అంతర్యామి</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Suranna&family=Mandali&display=swap" rel="stylesheet">
+    <style>
+    body{background:#fff3d6;color:#4a1710;font-family:'Mandali',sans-serif;text-align:center;margin:0}
+    header{color:#8b1e12;font-family:'Suranna',serif;font-size:36px;text-align:center;padding:16px}
+    #logoImg{width:190px;max-width:58vw;height:auto;display:block;margin:0 auto 8px;border-radius:22px;box-shadow:0 14px 32px #9a341233}
+    .caption{color:#9a3412;font-family:'Suranna',serif;font-size:25px;margin-bottom:12px}
+    .hero{max-width:850px;margin:10px auto 50px;padding:35px 30px 45px;background:linear-gradient(160deg,#fff8ec,#ffe4c7);border:2px solid #ffffff;border-radius:28px;box-shadow:0 18px 40px #9a341226}
+    h1{color:#8b1e12;font-size:52px;font-family:'Suranna',serif;font-weight:normal;margin:0 0 6px}
+    h2{color:#c2410c;font-family:'Suranna',serif;font-weight:normal;font-size:30px}
+    button{background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;box-shadow:0 8px 20px #9a341244;font-family:'Mandali',sans-serif;border:none;border-radius:14px;padding:13px 28px;font-weight:bold;cursor:pointer}
+    input{box-sizing:border-box;border:2px solid #fdba74;background:#fff;color:#431407;font-family:'Mandali',sans-serif}
+    #message{color:#b91c1c;font-weight:bold}
+    @media(max-width:650px){.hero{margin:8px;padding:28px 18px 35px}h1{font-size:42px}}
+    </style>
 </head>
 <body>
 
-<header id="siteTitle">అంతర్యామి</header>
+<header>
+<img id="logoImg" src="logo-te.png" alt="Antaryami">
+<div class="caption" id="caption">మనసు దాటి, ఆత్మ వరకు</div>
+<div id="siteTitle">అంతర్యామి</div>
+</header>
 
 <section class="hero">
 
@@ -48,13 +66,13 @@
 
 <script>
 const texts = {
-te:{site:"అంతర్యామి",sub:"నీ ప్రయాణం ఇక్కడి నుంచి మొదలు",name:"నీ పేరు",login:"Login",signup:"Signup",toSignup:"Account లేదా? Signup చెయ్యి",toLogin:"Account ఉందా? Login చెయ్యి",home:"Home Page",needName:"దయచేసి నీ పేరు రాయండి.",needEmail:"దయచేసి Email, Password రాయండి.",err:"ఏదో తప్పు జరిగింది. మళ్ళీ ప్రయత్నించండి.",signupDone:"Signup అయింది. ఇప్పుడు Login చెయ్యి.",serverErr:"Server కి connect కాలేదు. Server run అవుతుందా చూడు."},
-roman:{site:"Antaryami",sub:"Nee prayanam ikkadi nunchi modalu",name:"Nee peru",login:"Login",signup:"Signup",toSignup:"Account leda? Signup cheyyi",toLogin:"Account unda? Login cheyyi",home:"Home Page",needName:"Dayachesi nee peru rayandi.",needEmail:"Dayachesi Email, Password rayandi.",err:"Edo tappu jarigindi. Malli prayatninchandi.",signupDone:"Signup ayindi. Ippudu Login cheyyi.",serverErr:"Server ki connect kaledu. Server run avuthunda chudu."},
-en:{site:"Antaryami",sub:"Your journey begins here",name:"Your name",login:"Login",signup:"Signup",toSignup:"No account? Sign up",toLogin:"Have an account? Login",home:"Home Page",needName:"Please enter your name.",needEmail:"Please enter Email and Password.",err:"Something went wrong. Please try again.",signupDone:"Signup done. Now please Login.",serverErr:"Could not connect to server. Check if server is running."},
-hi:{site:"अन्तर्यामी",sub:"तुम्हारी यात्रा यहाँ से शुरू होती है",name:"तुम्हारा नाम",login:"Login",signup:"Signup",toSignup:"Account नहीं है? Signup करो",toLogin:"Account है? Login करो",home:"Home Page",needName:"कृपया अपना नाम लिखो।",needEmail:"कृपया Email, Password लिखो।",err:"कुछ गलत हो गया। फिर से कोशिश करो।",signupDone:"Signup हो गया। अब Login करो।",serverErr:"Server से connect नहीं हुआ। Server चल रहा है क्या देखो।"},
-ta:{site:"அந்தர்யாமி",sub:"உன் பயணம் இங்கிருந்து தொடங்குகிறது",name:"உன் பெயர்",login:"Login",signup:"Signup",toSignup:"Account இல்லையா? Signup செய்",toLogin:"Account இருக்கிறதா? Login செய்",home:"Home Page",needName:"தயவுசெய்து உன் பெயரை எழுது.",needEmail:"தயவுசெய்து Email, Password எழுது.",err:"ஏதோ தவறு நடந்தது. மீண்டும் முயற்சி செய்.",signupDone:"Signup ஆனது. இப்போது Login செய்.",serverErr:"Server உடன் connect ஆகவில்லை. Server run ஆகிறதா பார்."},
-kn:{site:"ಅಂತರ್ಯಾಮಿ",sub:"ನಿನ್ನ ಪ್ರಯಾಣ ಇಲ್ಲಿಂದ ಪ್ರಾರಂಭ",name:"ನಿನ್ನ ಹೆಸರು",login:"Login",signup:"Signup",toSignup:"Account ಇಲ್ಲವಾ? Signup ಮಾಡು",toLogin:"Account ಇದೆಯಾ? Login ಮಾಡು",home:"Home Page",needName:"ದಯವಿಟ್ಟು ನಿನ್ನ ಹೆಸರು ಬರೆ.",needEmail:"ದಯವಿಟ್ಟು Email, Password ಬರೆ.",err:"ಏನೋ ತಪ್ಪಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸು.",signupDone:"Signup ಆಯಿತು. ಈಗ Login ಮಾಡು.",serverErr:"Server ಗೆ connect ಆಗಲಿಲ್ಲ. Server run ಆಗುತ್ತಿದೆಯಾ ನೋಡು."},
-ml:{site:"അന്തര്യാമി",sub:"നിന്റെ യാത്ര ഇവിടെ നിന്ന് തുടങ്ങുന്നു",name:"നിന്റെ പേര്",login:"Login",signup:"Signup",toSignup:"Account ഇല്ലേ? Signup ചെയ്യൂ",toLogin:"Account ഉണ്ടോ? Login ചെയ്യൂ",home:"Home Page",needName:"ദയവായി നിന്റെ പേര് എഴുതൂ.",needEmail:"ദയവായി Email, Password എഴുതൂ.",err:"എന്തോ തെറ്റ് സംഭവിച്ചു. വീണ്ടും ശ്രമിക്കൂ.",signupDone:"Signup ആയി. ഇപ്പോൾ Login ചെയ്യൂ.",serverErr:"Server-ലേക്ക് connect ആയില്ല. Server run ചെയ്യുന്നുണ്ടോ നോക്കൂ."}
+te:{site:"అంతర్యామి",caption:"మనసు దాటి, ఆత్మ వరకు",sub:"నీ ప్రయాణం ఇక్కడి నుంచి మొదలు",name:"నీ పేరు",login:"Login",signup:"Signup",toSignup:"Account లేదా? Signup చెయ్యి",toLogin:"Account ఉందా? Login చెయ్యి",home:"Home Page",needName:"దయచేసి నీ పేరు రాయండి.",needEmail:"దయచేసి Email, Password రాయండి.",err:"ఏదో తప్పు జరిగింది. మళ్ళీ ప్రయత్నించండి.",signupDone:"Signup అయింది. ఇప్పుడు Login చెయ్యి.",serverErr:"Server కి connect కాలేదు. Server run అవుతుందా చూడు."},
+roman:{site:"Antaryami",caption:"Manasu daati, aatma varaku",sub:"Nee prayanam ikkadi nunchi modalu",name:"Nee peru",login:"Login",signup:"Signup",toSignup:"Account leda? Signup cheyyi",toLogin:"Account unda? Login cheyyi",home:"Home Page",needName:"Dayachesi nee peru rayandi.",needEmail:"Dayachesi Email, Password rayandi.",err:"Edo tappu jarigindi. Malli prayatninchandi.",signupDone:"Signup ayindi. Ippudu Login cheyyi.",serverErr:"Server ki connect kaledu. Server run avuthunda chudu."},
+en:{site:"Antaryami",caption:"Beyond the mind, to the soul",sub:"Your journey begins here",name:"Your name",login:"Login",signup:"Signup",toSignup:"No account? Sign up",toLogin:"Have an account? Login",home:"Home Page",needName:"Please enter your name.",needEmail:"Please enter Email and Password.",err:"Something went wrong. Please try again.",signupDone:"Signup done. Now please Login.",serverErr:"Could not connect to server. Check if server is running."},
+hi:{site:"अन्तर्यामी",caption:"मन से आगे, आत्मा तक",sub:"तुम्हारी यात्रा यहाँ से शुरू होती है",name:"तुम्हारा नाम",login:"Login",signup:"Signup",toSignup:"Account नहीं है? Signup करो",toLogin:"Account है? Login करो",home:"Home Page",needName:"कृपया अपना नाम लिखो।",needEmail:"कृपया Email, Password लिखो।",err:"कुछ गलत हो गया। फिर से कोशिश करो।",signupDone:"Signup हो गया। अब Login करो।",serverErr:"Server से connect नहीं हुआ। Server चल रहा है क्या देखो।"},
+ta:{site:"அந்தர்யாமி",caption:"மனதைத் தாண்டி, ஆன்மா வரை",sub:"உன் பயணம் இங்கிருந்து தொடங்குகிறது",name:"உன் பெயர்",login:"Login",signup:"Signup",toSignup:"Account இல்லையா? Signup செய்",toLogin:"Account இருக்கிறதா? Login செய்",home:"Home Page",needName:"தயவுசெய்து உன் பெயரை எழுது.",needEmail:"தயவுசெய்து Email, Password எழுது.",err:"ஏதோ தவறு நடந்தது. மீண்டும் முயற்சி செய்.",signupDone:"Signup ஆனது. இப்போது Login செய்.",serverErr:"Server உடன் connect ஆகவில்லை. Server run ஆகிறதா பார்."},
+kn:{site:"ಅಂತರ್ಯಾಮಿ",caption:"ಮನಸ್ಸನ್ನು ದಾಟಿ, ಆತ್ಮದವರೆಗೆ",sub:"ನಿನ್ನ ಪ್ರಯಾಣ ಇಲ್ಲಿಂದ ಪ್ರಾರಂಭ",name:"ನಿನ್ನ ಹೆಸರು",login:"Login",signup:"Signup",toSignup:"Account ಇಲ್ಲವಾ? Signup ಮಾಡು",toLogin:"Account ಇದೆಯಾ? Login ಮಾಡು",home:"Home Page",needName:"ದಯವಿಟ್ಟು ನಿನ್ನ ಹೆಸರು ಬರೆ.",needEmail:"ದಯವಿಟ್ಟು Email, Password ಬರೆ.",err:"ಏನೋ ತಪ್ಪಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸು.",signupDone:"Signup ಆಯಿತು. ಈಗ Login ಮಾಡು.",serverErr:"Server ಗೆ connect ಆಗಲಿಲ್ಲ. Server run ಆಗುತ್ತಿದೆಯಾ ನೋಡು."},
+ml:{site:"അന്തര്യാമി",caption:"മനസ്സിനെ കടന്ന്, ആത്മാവിലേക്ക്",sub:"നിന്റെ യാത്ര ഇവിടെ നിന്ന് തുടങ്ങുന്നു",name:"നിന്റെ പേര്",login:"Login",signup:"Signup",toSignup:"Account ഇല്ലേ? Signup ചെയ്യൂ",toLogin:"Account ഉണ്ടോ? Login ചെയ്യൂ",home:"Home Page",needName:"ദയവായി നിന്റെ പേര് എഴുതൂ.",needEmail:"ദയവായി Email, Password എഴുതൂ.",err:"എന്തോ തെറ്റ് സംഭവിച്ചു. വീണ്ടും ശ്രമിക്കൂ.",signupDone:"Signup ആയി. ഇപ്പോൾ Login ചെയ്യൂ.",serverErr:"Server-ലേക്ക് connect ആയില്ല. Server run ചെയ്യുന്നുണ്ടോ നോക്കൂ."}
 };
 
 function normalizeLang(v){
@@ -68,9 +86,12 @@ function normalizeLang(v){
     return "te";
 }
 
-const t = texts[normalizeLang(localStorage.getItem("antaryami-lang"))];
+const langCode = normalizeLang(localStorage.getItem("antaryami-lang"));
+const t = texts[langCode];
 
+document.getElementById("logoImg").src = langCode === "te" ? "logo-te.png" : "logo-en.png";
 document.getElementById("siteTitle").innerText = t.site;
+document.getElementById("caption").innerText = t.caption;
 document.getElementById("subTitle").innerText = t.sub;
 document.getElementById("name").placeholder = t.name;
 document.getElementById("homeBtn").innerText = t.home;
@@ -114,7 +135,8 @@ async function submitForm() {
         if (data.token) {
             localStorage.setItem("token", data.token);
             localStorage.setItem("name", data.name || (data.user && data.user.name) || name || email);
-            window.location.href = "chat.html";
+            localStorage.setItem("email", data.email || email);
+            window.location.href = "index.html";
         } else {
             document.getElementById("message").innerText = data.message || t.signupDone;
             if (isSignup) toggleForm();

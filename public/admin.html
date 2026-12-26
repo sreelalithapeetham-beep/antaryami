@@ -29,10 +29,14 @@ td{padding:12px;border-top:1px solid #fed7aa;font-weight:bold;word-break:break-w
 <body>
 <div class="box">
 <h1>🪔 Admin Panel</h1>
-<p>Users, feedback, chat history chudataniki admin password ivvu</p>
-<input type="password" id="adminPassword" placeholder="Admin password">
-<button onclick="loadData()">Data Chupinchu</button>
+
+<div id="loginBox">
+<p>Admin password ivvu</p>
+<input type="password" id="adminPassword" placeholder="Admin password" onkeydown="if(event.key==='Enter')loadData()">
+<button onclick="loadData()">Submit</button>
 <div id="msg"></div>
+</div>
+
 <div id="data">
 <div class="stats" id="stats"></div>
 <h2>👥 Register Ayina Vallu</h2>
@@ -41,15 +45,20 @@ td{padding:12px;border-top:1px solid #fed7aa;font-weight:bold;word-break:break-w
 <div id="feedbackBox"></div>
 <h2>💬 Chat History</h2>
 <div id="chatsBox"></div>
+<h2>🌿 Sadhana Padam History</h2>
+<div id="sadhanaBox"></div>
 </div>
+
 </div>
 <script>
 function esc(t){const d=document.createElement("div");d.textContent=t||"";return d.innerHTML;}
 function dateText(d){return d?new Date(d).toLocaleString("en-IN"):"-";}
+
 async function loadData(){
 const password=document.getElementById("adminPassword").value;
 const msg=document.getElementById("msg");
-msg.textContent="Data theesthunnanu...";
+if(!password){msg.textContent="Password ivvu";return;}
+msg.textContent="Wait cheyyi...";
 try{
 const res=await fetch("/api/admin/users",{
 method:"POST",
@@ -58,29 +67,42 @@ body:JSON.stringify({password:password})
 });
 const data=await res.json();
 if(!res.ok){msg.textContent=data.message;return;}
-msg.textContent="";
+
 const a=data.analytics||{};
 document.getElementById("stats").innerHTML=
 "<div class='stat'><b>"+data.count+"</b>Mottam Users</div>"+
 "<div class='stat'><b>"+(a.todayUsers||0)+"</b>Eroju Kotha Users</div>"+
 "<div class='stat'><b>"+(a.totalChats||0)+"</b>Mottam Chats</div>"+
 "<div class='stat'><b>"+(a.todayChats||0)+"</b>Eroju Chats</div>"+
+"<div class='stat'><b>"+(a.totalSadhana||0)+"</b>Mottam Sadhana</div>"+
+"<div class='stat'><b>"+(a.todaySadhana||0)+"</b>Eroju Sadhana</div>"+
 "<div class='stat'><b>"+(a.totalFeedbacks||0)+"</b>Feedbacks</div>"+
 "<div class='stat'><b>⭐ "+(a.avgRating||0)+"</b>Average Rating</div>";
+
 document.getElementById("usersBox").innerHTML=data.users.length?
 "<table><thead><tr><th>#</th><th>Peru</th><th>Email</th><th>Date</th></tr></thead><tbody>"+
 data.users.map((u,i)=>"<tr><td>"+(i+1)+"</td><td>"+esc(u.name)+"</td><td>"+esc(u.email)+"</td><td>"+dateText(u.createdAt)+"</td></tr>").join("")+
 "</tbody></table>":"<div class='empty'>Inka users leru</div>";
+
 const feedbacks=data.feedbacks||[];
 document.getElementById("feedbackBox").innerHTML=feedbacks.length?
 "<table><thead><tr><th>Peru</th><th>Rating</th><th>Feedback</th><th>Date</th></tr></thead><tbody>"+
 feedbacks.map(f=>"<tr><td>"+esc(f.name)+"</td><td>"+"⭐".repeat(f.rating)+" "+f.rating+"/5</td><td>"+esc(f.text)+"</td><td>"+dateText(f.createdAt)+"</td></tr>").join("")+
 "</tbody></table>":"<div class='empty'>Inka feedback raledhu</div>";
+
 const chats=data.chats||[];
 document.getElementById("chatsBox").innerHTML=chats.length?
 "<table><thead><tr><th>User</th><th>Question</th><th>Reply</th><th>Date</th></tr></thead><tbody>"+
 chats.map(c=>"<tr><td>"+esc(c.userName)+"<br>"+esc(c.userEmail)+"</td><td>"+esc(c.question)+"</td><td>"+esc(c.reply)+"</td><td>"+dateText(c.createdAt)+"</td></tr>").join("")+
-"</tbody></table>":"<div class='empty'>Inka chat history ledhu, chat.html nunchi save cheyyali</div>";
+"</tbody></table>":"<div class='empty'>Inka chat history ledhu</div>";
+
+const sadhanas=data.sadhanas||[];
+document.getElementById("sadhanaBox").innerHTML=sadhanas.length?
+"<table><thead><tr><th>User</th><th>Complete</th><th>Tasks</th><th>Date</th></tr></thead><tbody>"+
+sadhanas.map(s=>"<tr><td>"+esc(s.userName)+"<br>"+esc(s.userEmail)+"</td><td>"+s.done+" / "+s.total+"</td><td>"+(s.tasks||[]).map(t=>"✅ "+esc(t)).join("<br>")+"</td><td>"+dateText(s.createdAt)+"</td></tr>").join("")+
+"</tbody></table>":"<div class='empty'>Inka sadhana history ledhu</div>";
+
+document.getElementById("loginBox").style.display="none";
 document.getElementById("data").style.display="block";
 }catch(err){
 msg.textContent="Server error vachindi, malli try cheyyi";

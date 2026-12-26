@@ -238,5 +238,37 @@ completeSadhana = function(){
   sendSadhanaToAdmin();
 };
 </script>
+<script>
+function sendSadhanaToAdmin(){
+  try{
+    let checked = loadChecked();
+    let doneTasks = todayTasks.filter((t,i) => checked[i]);
+    fetch("/api/sadhana", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        userName: localStorage.getItem("name") || "Guest",
+        userEmail: localStorage.getItem("email") || "",
+        date: saveKey,
+        done: doneTasks.length,
+        total: todayTasks.length,
+        tasks: doneTasks
+      })
+    }).catch(()=>{});
+  }catch(e){}
+}
+
+const oldToggleTask = toggleTask;
+toggleTask = function(i, box){
+  oldToggleTask(i, box);
+  sendSadhanaToAdmin();
+};
+
+const oldCompleteSadhana = completeSadhana;
+completeSadhana = function(){
+  oldCompleteSadhana();
+  sendSadhanaToAdmin();
+};
+</script>
 </body>
 </html>
