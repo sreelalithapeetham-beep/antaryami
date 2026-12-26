@@ -368,6 +368,28 @@ app.post("/api/admin/users", async (req, res) => {
     }
 });
 
+app.post("/api/admin/delete", async (req, res) => {
+    try {
+        if (!process.env.ADMIN_PASSWORD || req.body.password !== process.env.ADMIN_PASSWORD) {
+            return res.status(401).json({ message: "Admin password tappu" });
+        }
+        const models = { bookings: Booking, users: User, feedbacks: Feedback, chats: Chat, sadhanas: Sadhana };
+        const Model = models[req.body.type];
+        if (!Model) return res.status(400).json({ message: "Type tappu" });
+        if (req.body.id === "all") {
+            await Model.deleteMany({});
+        } else if (req.body.id === "pending" && req.body.type === "bookings") {
+            await Booking.deleteMany({ status: "pending" });
+        } else {
+            await Model.findByIdAndDelete(req.body.id);
+        }
+        res.json({ message: "Delete ayindi" });
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({ message: "Delete error vachindi" });
+    }
+});
+
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
