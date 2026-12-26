@@ -64,52 +64,12 @@ const PanchangamDay = mongoose.model("PanchangamDay", panchangamSchema);
 function istDate() {
     return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 }
-function findValue(obj, words) {
-    if (!obj || typeof obj !== "object") return "";
-    for (const key of Object.keys(obj)) {
-        const k = key.toLowerCase();
-        if (words.some(w => k.includes(w))) {
-            const v = obj[key];
-            if (typeof v === "string" || typeof v === "number") return String(v);
-            if (v && typeof v === "object") {
-                if (v.name || v.label) return v.name || v.label;
-                if (v.start && v.end) return v.start + " - " + v.end;
-                if (Array.isArray(v) && v.length) {
-                    const first = v[0];
-                    if (typeof first === "string") return v.join(", ");
-                    if (first && (first.name || first.label)) return v.map(x => x.name || x.label).join(", ");
-                    if (first && first.start && first.end) return v.map(x => x.start + " - " + x.end).join(", ");
-                }
-            }
-        }
-    }
-    for (const key of Object.keys(obj)) {
-        const found = findValue(obj[key], words);
-        if (found) return found;
-    }
-    return "";
-}
-function timeText(v) {
-    if (!v) return "";
-    return String(v).replace(/T(\d{2}:\d{2}).*?( - |$)/g, "$1$2").replace(/\d{4}-\d{2}-\d{2} ?/g, "");
-}
 
-app.get("/api/panchangam/raw", async (req, res) => {
-    try {
-        const date = istDate();
-        const url = "https://fatcalendar.com/api/v1/calendar/day?tradition=telugu&lang=te&date=" + date + "&lat=17.6868&lon=83.2185&tz=Asia/Kolkata";
-        const response = await fetch(url);
-        const raw = await response.json();
-        res.json(raw);
-    } catch (err) {
-        res.status(500).json({ message: err.message });
-    }
-});
 app.get("/api/panchangam", async (req, res) => {
     try {
         const date = istDate();
         let saved = await PanchangamDay.findOne({ date: date });
-        if (saved && saved.data && saved.data.tithi) {
+        if (saved && saved.data && saved.data.rahukalam && saved.katha) {
             return res.json({ date, ...saved.data, pratyekatha: saved.pratyekatha, katha: saved.katha, puja: saved.puja, pujaVivaram: saved.pujaVivaram });
         }
         const url = "https://fatcalendar.com/api/v1/calendar/day?tradition=telugu&lang=te&date=" + date + "&lat=17.6868&lon=83.2185&tz=Asia/Kolkata";
@@ -117,49 +77,65 @@ app.get("/api/panchangam", async (req, res) => {
         const raw = await response.json();
         if (!response.ok) return res.status(500).json({ message: "Panchangam raledhu" });
 
+        const p = raw.panchang || {};
+        const win = (id) => (raw.windows || [])
+            .filter(w => w.id === id)
+            .map(w => w.start.local + " - " + w.end.local)
+            .join(", ");
+        const withEnd = (x) => x ? x.value + (x.endsAt ? " (" + x.endsAt.local + " varaku)" : "") : "";
+
         const data = {
-            vaaram: findValue(raw, ["vara", "weekday"]),
-            tithi: findValue(raw, ["tithi"]),
-            nakshatram: findValue(raw, ["nakshatra"]),
-            yogam: findValue(raw, ["yoga"]),
-            karanam: findValue(raw, ["karana"]),
-            masam: findValue(raw, ["lunar_month", "month_name", "masam"]),
-            paksham: findValue(raw, ["paksha"]),
-            samvatsaram: findValue(raw, ["samvatsara"]),
-            suryodayam: timeText(findValue(raw, ["sunrise"])),
-            suryastamayam: timeText(findValue(raw, ["sunset"])),
-            rahukalam: timeText(findValue(raw, ["rahu"])),
-            yamagandam: timeText(findValue(raw, ["yamaganda", "yama_ganda"])),
-            gulikakalam: timeText(findValue(raw, ["gulika"])),
-            durmuhurtham: timeText(findValue(raw, ["durmuhurta", "durmuhurtha"])),
-            varjyam: timeText(findValue(raw, ["varjya", "varjyam"])),
-            amruthaGadiyalu: timeText(findValue(raw, ["amrita", "amrutha"])),
-            abhijit: timeText(findValue(raw, ["abhijit"])),
-            panduga: findValue(raw, ["festival", "holiday"])
+            vaaram: p.vara || "",
+            tithi: withEnd(p.tithi),
+            nakshatram: withEnd(p.nakshatra),
+            yogam: withEnd(p.yoga),
+            karanam: withEnd(p.karana),
+            masam: p.lunarMonth || "",
+            paksham: p.paksha || "",
+            samvatsaram: p.samvatsara || "",
+            suryodayam: raw.sun ? raw.sun.sunrise.local : "",
+            suryastamayam: raw.sun ? raw.sun.sunset.local : "",
+            chandrodayam: raw.sun && raw.sun.moonrise ? raw.sun.moonrise.local : "",
+            chandrastamayam: raw.sun && raw.sun.moonset ? raw.sun.moonset.local : "",
+            brahmaMuhurtham: win("brahma"),
+            rahukalam: win("rahu_kalam"),
+            yamagandam: win("yamagandam"),
+            gulikakalam: win("gulika_kalam"),
+            durmuhurtham: win("durmuhurtham"),
+            varjyam: win("varjyam"),
+            amruthaGadiyalu: win("amrita"),
+            abhijit: win("abhijit"),
+            vijayaMuhurtham: win("vijaya"),
+            panduga: (raw.festivals || []).map(f => f.name || f.label || f).join(", ")
         };
 
         let story = { pratyekatha: "", katha: "", puja: "", pujaVivaram: "" };
-        try {
-            const aiRes = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent", {
-                method: "POST",
-                headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
-                body: JSON.stringify({
-                    contents: [{ role: "user", parts: [{ text:
-                        "Ee Telugu panchangam vivaralu chusi, Hindu dharmam prakaram eroju pratyekatha Telugu script lone cheppu. " +
-                        "Panchangam: " + JSON.stringify(data) + ". Date: " + date + ". " +
-                        "Kevalam JSON matrame ivvu, vere text vaddu: " +
-                        "{\"pratyekatha\":\"eroju enduku pratyekam 2 vakyaalu\",\"katha\":\"chinna katha roopam lo 6-8 vakyaalu\",\"puja\":\"eroju cheyyalsina pratyeka puja peru\",\"pujaVivaram\":\"aa puja enduku, ela cheyyali 3 vakyaalu\"}. " +
-                        "Tappudu katha srushtinchaku, teliyakapothe vaaram, tithi pratyekatha matrame cheppu."
-                    }] }],
-                    generationConfig: { maxOutputTokens: 2048, temperature: 0.7 }
-                })
-            });
-            const aiData = await aiRes.json();
-            if (aiRes.ok) {
-                const text = aiData.candidates[0].content.parts[0].text.replace(/```json|```/g, "").trim();
-                story = JSON.parse(text);
-            }
-        } catch (e) { console.log("Katha error:", e.message); }
+        for (let attempt = 1; attempt <= 3 && !story.katha; attempt++) {
+            try {
+                const aiRes = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + (attempt === 1 ? "gemini-3.5-flash-lite" : "gemini-3.1-flash-lite") + ":generateContent", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
+                    body: JSON.stringify({
+                        contents: [{ role: "user", parts: [{ text:
+                            "Ee Telugu panchangam vivaralu chusi, Hindu dharmam prakaram eroju pratyekatha Telugu script lone cheppu. " +
+                            "Panchangam: " + JSON.stringify(data) + ". Date: " + date + ". " +
+                            "Kevalam JSON matrame ivvu, vere text vaddu: " +
+                            "{\"pratyekatha\":\"eroju enduku pratyekam 2 vakyaalu\",\"katha\":\"chinna katha roopam lo 6-8 vakyaalu\",\"puja\":\"eroju cheyyalsina pratyeka puja peru\",\"pujaVivaram\":\"aa puja enduku, ela cheyyali 3 vakyaalu\"}. " +
+                            "Tappudu katha srushtinchaku, teliyakapothe vaaram, tithi pratyekatha matrame cheppu."
+                        }] }],
+                        generationConfig: { maxOutputTokens: 2048, temperature: 0.7 }
+                    })
+                });
+                const aiData = await aiRes.json();
+                if (aiRes.ok) {
+                    const text = aiData.candidates[0].content.parts[0].text.replace(/```json|```/g, "").trim();
+                    story = JSON.parse(text);
+                } else {
+                    console.log("Katha attempt", attempt, "failed:", aiData.error && aiData.error.message);
+                }
+            } catch (e) { console.log("Katha error:", e.message); }
+            if (!story.katha && attempt < 3) await new Promise(r => setTimeout(r, 2000));
+        }
 
         saved = await PanchangamDay.findOneAndUpdate(
             { date: date },
@@ -353,11 +329,17 @@ app.post("/api/admin/users", async (req, res) => {
         }
         const users = await User.find().select("name email createdAt").sort({ createdAt: -1 });
         const feedbacks = await Feedback.find().sort({ createdAt: -1 }).limit(100);
+        const chats = await Chat.find().sort({ createdAt: -1 }).limit(100);
+        const sadhanas = await Sadhana.find().sort({ createdAt: -1 }).limit(100);
         const today = new Date(); today.setHours(0,0,0,0);
         const todayUsers = users.filter(u => u.createdAt >= today).length;
+        const todayChats = await Chat.countDocuments({ createdAt: { $gte: today } });
+        const totalChats = await Chat.countDocuments();
+        const todaySadhana = await Sadhana.countDocuments({ createdAt: { $gte: today } });
+        const totalSadhana = await Sadhana.countDocuments();
         const avgRating = feedbacks.length ? (feedbacks.reduce((s,f)=>s+f.rating,0)/feedbacks.length).toFixed(1) : 0;
-        res.json({ count: users.length, users, feedbacks,
-            analytics: { todayUsers, totalFeedbacks: feedbacks.length, avgRating } });
+        res.json({ count: users.length, users, feedbacks, chats, sadhanas,
+            analytics: { todayUsers, todayChats, totalChats, todaySadhana, totalSadhana, totalFeedbacks: feedbacks.length, avgRating } });
     } catch (err) {
         console.log(err);
         res.status(500).json({ message: "Admin data error vachindi" });
