@@ -359,9 +359,10 @@ app.post("/api/admin/users", async (req, res) => {
         const todaySadhana = await Sadhana.countDocuments({ createdAt: { $gte: today } });
         const totalSadhana = await Sadhana.countDocuments();
         const totalBookings = await Booking.countDocuments();
+        const confirmedBookings = await Booking.countDocuments({ status: "confirmed" });
         const avgRating = feedbacks.length ? (feedbacks.reduce((s,f)=>s+f.rating,0)/feedbacks.length).toFixed(1) : 0;
         res.json({ count: users.length, users, feedbacks, chats, sadhanas, bookings,
-            analytics: { todayUsers, todayChats, totalChats, todaySadhana, totalSadhana, totalBookings, totalFeedbacks: feedbacks.length, avgRating } });
+            analytics: { todayUsers, todayChats, totalChats, todaySadhana, totalSadhana, totalBookings, confirmedBookings, totalFeedbacks: feedbacks.length, avgRating } });
     } catch (err) {
         console.log(err);
         res.status(500).json({ message: "Admin data error vachindi" });
@@ -387,6 +388,20 @@ app.post("/api/admin/delete", async (req, res) => {
     } catch (err) {
         console.log(err);
         res.status(500).json({ message: "Delete error vachindi" });
+    }
+});
+
+app.post("/api/admin/booking-status", async (req, res) => {
+    try {
+        if (!process.env.ADMIN_PASSWORD || req.body.password !== process.env.ADMIN_PASSWORD) {
+            return res.status(401).json({ message: "Admin password tappu" });
+        }
+        const status = req.body.status === "confirmed" ? "confirmed" : "pending";
+        await Booking.findByIdAndUpdate(req.body.id, { status: status });
+        res.json({ message: "Status marchamu" });
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({ message: "Status error vachindi" });
     }
 });
 
