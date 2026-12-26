@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ఈరోజు పంచాంగం | అంతర్యామి</title>
+<link href="https://fonts.googleapis.com/css2?family=Suranna&family=Mandali&family=Noto+Sans+Telugu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{background:#fff3d6;color:#4a1710;font-family:'Mandali','Noto Sans Telugu',sans-serif;margin:0;padding:20px}
+.box{max-width:900px;margin:25px auto;background:linear-gradient(160deg,#fff8ec,#ffe4c7);border:3px solid #d97706;border-radius:24px;padding:28px;box-shadow:0 18px 40px #9a341226}
+h1{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;text-align:center;font-size:44px;margin:0 0 6px}
+h2{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;font-size:31px;margin:32px 0 10px}
+.date{text-align:center;font-weight:bold;color:#9a3412;font-size:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.item{background:#fff;border:2px solid #fed7aa;border-radius:16px;padding:15px;font-weight:bold;line-height:1.7}
+.item span{display:block;color:#9a3412;font-size:15px}
+.good{border-color:#86efac;background:#f0fdf4}
+.bad{border-color:#fca5a5;background:#fef2f2}
+.story{background:#fff;border:2px solid #d97706;border-radius:18px;padding:20px;font-weight:bold;line-height:2;font-size:17px}
+.puja{background:linear-gradient(135deg,#7c2d12,#991b1b);color:#fde68a;border-radius:18px;padding:22px;line-height:2;font-weight:bold}
+.puja .name{color:#fff;font-family:'Suranna',serif;font-size:30px;font-weight:normal}
+input,textarea{width:100%;padding:13px;margin:8px 0;border:2px solid #fdba74;border-radius:14px;font-size:16px;font-family:'Mandali',sans-serif;background:#fff}
+button{width:100%;padding:15px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border:none;border-radius:14px;font-size:17px;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif;margin-top:10px}
+.home-btn{width:auto;padding:11px 24px}
+.center{text-align:center;margin-top:26px}
+#msg{text-align:center;font-weight:bold;color:#b91c1c;margin-top:12px;line-height:1.8}
+@media(max-width:650px){.box{padding:20px 14px}h1{font-size:35px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>📿 ఈరోజు పంచాంగం</h1>
+<div class="date" id="dateBox">పంచాంగం తెస్తున్నాం...</div>
+
+<div class="grid" id="panchangamGrid"></div>
+
+<h2>✨ ఈరోజు ప్రత్యేకత</h2>
+<div class="story" id="storyBox">కథ తెస్తున్నాం...</div>
+
+<h2>🪔 ఈరోజు ప్రత్యేక పూజ</h2>
+<div class="puja" id="pujaBox">పూజ వివరాలు తెస్తున్నాం...</div>
+
+<h2>🙏 గోత్ర నామాలు సమర్పించండి</h2>
+<div class="story">
+<input id="gotram" placeholder="మీ గోత్రం">
+<input id="peru" placeholder="మీ పేరు">
+<input id="nakshatram" placeholder="మీ నక్షత్రం">
+<textarea id="family" rows="3" placeholder="కుటుంబ సభ్యుల పేర్లు, నక్షత్రాలు"></textarea>
+<input id="phone" placeholder="మీ ఫోన్ నంబర్">
+<textarea id="sankalpam" rows="3" placeholder="మీ సంకల్పం, ఏ కోరికతో పూజ చేయించాలనుకుంటున్నారు"></textarea>
+<button onclick="bookPuja()">₹99 తో పూజ బుక్ చేయండి</button>
+<div id="msg"></div>
+</div>
+
+<div class="center">
+<button class="home-btn" onclick="location.href='index.html'">🏠 Home Page</button>
+</div>
+</div>
+
+<script>
+function esc(t){const d=document.createElement("div");d.textContent=t||"";return d.innerHTML;}
+let todayPuja="";
+
+function item(label,value,cls){
+if(!value)return "";
+return "<div class='item "+(cls||"")+"'><span>"+label+"</span>"+esc(value)+"</div>";
+}
+
+async function loadPanchangam(){
+try{
+const res=await fetch("/api/panchangam");
+const d=await res.json();
+if(!res.ok)throw new Error();
+
+document.getElementById("dateBox").textContent=
+(d.vaaram?d.vaaram+" | ":"")+(d.date||"")+(d.samvatsaram?" | "+d.samvatsaram+" నామ సంవత్సరం":"");
+
+document.getElementById("panchangamGrid").innerHTML=
+item("🌙 తిథి",d.tithi)+
+item("⭐ నక్షత్రం",d.nakshatram)+
+item("🗓️ మాసం",d.masam)+
+item("🌗 పక్షం",d.paksham)+
+item("✨ యోగం",d.yogam)+
+item("📿 కరణం",d.karanam)+
+item("🌅 సూర్యోదయం",d.suryodayam)+
+item("🌇 సూర్యాస్తమయం",d.suryastamayam)+
+item("🌿 అమృత ఘడియలు",d.amruthaGadiyalu,"good")+
+item("🪔 అభిజిత్ ముహూర్తం",d.abhijit,"good")+
+item("⛔ వర్జ్యం",d.varjyam,"bad")+
+item("⚠️ దుర్ముహూర్తం",d.durmuhurtham,"bad")+
+item("🐍 రాహుకాలం",d.rahukalam,"bad")+
+item("⚡ యమగండం",d.yamagandam,"bad")+
+item("🕸️ గుళికకాలం",d.gulikakalam,"bad")+
+item("🎉 పండుగ / ప్రత్యేకం",d.panduga,"good");
+
+document.getElementById("storyBox").innerHTML=
+(d.pratyekatha?"<b>"+esc(d.pratyekatha)+"</b><br><br>":"")+
+esc(d.katha||"ఈరోజు కథ త్వరలో వస్తుంది.");
+
+todayPuja=d.puja||"";
+document.getElementById("pujaBox").innerHTML=
+"<div class='name'>"+esc(d.puja||"ఈరోజు పూజ")+"</div>"+
+esc(d.pujaVivaram||"")+
+"<br><b>రుసుము: ₹99 మాత్రమే</b>";
+}catch(err){
+document.getElementById("dateBox").textContent="పంచాంగం రాలేదు, కొంచెం సేపు ఆగి మళ్ళీ చూడండి";
+document.getElementById("storyBox").textContent="";
+document.getElementById("pujaBox").textContent="";
+}
+}
+
+function bookPuja(){
+const gotram=document.getElementById("gotram").value.trim();
+const peru=document.getElementById("peru").value.trim();
+const phone=document.getElementById("phone").value.trim();
+const msg=document.getElementById("msg");
+if(!gotram||!peru||!phone){
+msg.textContent="గోత్రం, పేరు, ఫోన్ నంబర్ తప్పకుండా ఇవ్వండి";
+return;
+}
+msg.textContent="🪔 ధన్యవాదాలు "+peru+" గారు. Payment వివరాలు త్వరలో ఇక్కడే వస్తాయి.";
+}
+
+loadPanchangam();
+</script>
+</body>
+</html>
