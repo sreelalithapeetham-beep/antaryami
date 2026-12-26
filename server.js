@@ -94,6 +94,17 @@ function timeText(v) {
     return String(v).replace(/T(\d{2}:\d{2}).*?( - |$)/g, "$1$2").replace(/\d{4}-\d{2}-\d{2} ?/g, "");
 }
 
+app.get("/api/panchangam/raw", async (req, res) => {
+    try {
+        const date = istDate();
+        const url = "https://fatcalendar.com/api/v1/calendar/day?tradition=telugu&lang=te&date=" + date + "&lat=17.6868&lon=83.2185&tz=Asia/Kolkata";
+        const response = await fetch(url);
+        const raw = await response.json();
+        res.json(raw);
+    } catch (err) {
+        res.status(500).json({ message: err.message });
+    }
+});
 app.get("/api/panchangam", async (req, res) => {
     try {
         const date = istDate();
