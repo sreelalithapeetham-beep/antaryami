@@ -70,7 +70,6 @@ const bookingSchema = new mongoose.Schema({
     family: { type: String, default: "" },
     phone: { type: String, required: true },
     sankalpam: { type: String, default: "" },
-    utr: { type: String, required: true },
     amount: { type: Number, default: 99 },
     status: { type: String, default: "pending" },
     createdAt: { type: Date, default: Date.now }
@@ -214,11 +213,11 @@ app.get("/api/panchangam", async (req, res) => {
 
 app.post("/api/booking", async (req, res) => {
     try {
-        const { date, puja, gotram, peru, nakshatram, family, phone, sankalpam, utr } = req.body;
-        if (!gotram || !peru || !phone || !utr) {
-            return res.status(400).json({ message: "Gotram, peru, phone, UTR tappakunda ivvandi" });
+        const { date, puja, gotram, peru, nakshatram, family, phone, sankalpam } = req.body;
+        if (!gotram || !peru || !phone) {
+            return res.status(400).json({ message: "Gotram, peru, phone tappakunda ivvandi" });
         }
-        await new Booking({ date, puja, gotram, peru, nakshatram, family, phone, sankalpam, utr }).save();
+        await new Booking({ date, puja, gotram, peru, nakshatram, family, phone, sankalpam }).save();
         res.json({ message: "Booking save ayindi" });
     } catch (err) {
         console.log(err);
