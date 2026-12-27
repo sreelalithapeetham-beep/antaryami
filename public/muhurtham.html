@@ -7,30 +7,32 @@
 <link href="https://fonts.googleapis.com/css2?family=Suranna&family=Mandali&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{background:#0b0618;color:#fde68a;font-family:'Mandali',sans-serif;text-align:center;margin:0;padding:15px}
-header{max-width:1100px;margin:auto;color:#fbbf24;font-family:'Suranna',serif;font-size:36px;text-align:left}
-.hero{max-width:950px;margin:10px auto 50px;padding:35px 22px;background:linear-gradient(160deg,#2a0a2e,#1e1033);border:3px solid #b45309;border-radius:28px;box-shadow:0 18px 40px #00000099}
-h1{color:#fbbf24;font-size:54px;line-height:1.35;margin:5px 0;font-family:'Suranna',serif;font-weight:normal;text-shadow:0 0 18px #f59e0b}
-h2{color:#f9a8d4;font-family:'Suranna',serif;font-weight:normal;font-size:30px}
-h3{color:#fbbf24;font-family:'Suranna',serif;font-weight:normal;font-size:27px}
-p{font-weight:bold;font-size:17px;line-height:1.9;color:#fef3c7}
-label{display:block;text-align:left;color:#fcd34d;font-weight:bold;margin-top:14px;font-size:17px}
-input,select{width:100%;padding:14px;margin:8px 0;border:2px solid #b45309;border-radius:14px;background:#241243;color:#fff7ed;font-size:16px;font-family:'Mandali',sans-serif;font-weight:bold}
-button{background:linear-gradient(135deg,#b91c1c,#ea580c,#f59e0b);color:#fff;font-family:'Mandali',sans-serif;padding:15px 30px;border:none;border-radius:14px;font-size:18px;font-weight:bold;cursor:pointer}
+body{background:#fff3d6;color:#7f1d1d;font-family:'Mandali',sans-serif;text-align:center;margin:0;padding:15px}
+header{max-width:1100px;margin:auto;color:#991b1b;font-family:'Suranna',serif;font-size:36px;text-align:left}
+.hero{max-width:950px;margin:10px auto 50px;padding:35px 22px;background:linear-gradient(160deg,#fffbeb,#ffedd5);border:3px solid #d97706;border-radius:28px;box-shadow:0 18px 40px #92400e55}
+h1{color:#991b1b;font-size:54px;line-height:1.35;margin:5px 0;font-family:'Suranna',serif;font-weight:normal;text-shadow:0 0 18px #f59e0b66}
+h2{color:#c2410c;font-family:'Suranna',serif;font-weight:normal;font-size:30px}
+h3{color:#991b1b;font-family:'Suranna',serif;font-weight:normal;font-size:27px}
+p{font-weight:bold;font-size:17px;line-height:1.9;color:#7f1d1d}
+label{display:block;text-align:left;color:#991b1b;font-weight:bold;margin-top:14px;font-size:17px}
+input,select{width:100%;padding:14px;margin:8px 0;border:2px solid #d97706;border-radius:14px;background:#fff7ed;color:#7f1d1d;font-size:16px;font-family:'Mandali',sans-serif;font-weight:bold}
+button{background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;font-family:'Mandali',sans-serif;padding:15px 30px;border:none;border-radius:14px;font-size:18px;font-weight:bold;cursor:pointer}
+.share-btn{background:linear-gradient(135deg,#128c4a,#25D366)!important}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .contact{margin:18px auto;padding:18px;background:linear-gradient(135deg,#7f1d1d,#b91c1c,#ea580c);border:3px solid #fbbf24;border-radius:20px;color:#fff;font-size:20px;font-weight:bold;line-height:1.7;box-shadow:0 0 25px #f59e0b}
 .contact a{color:#fff;text-decoration:none;font-size:28px}
 .wa-btn{display:inline-block;margin-top:10px;padding:13px 26px;background:#25D366;color:#fff!important;border-radius:30px;font-size:20px!important;font-weight:bold;text-decoration:none}
 .muh-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
-.muh-card{padding:20px 16px;background:linear-gradient(160deg,#241243,#160b2b);border:3px solid #fbbf24;border-radius:22px;text-align:left;box-shadow:0 0 18px #f59e0b55}
-.muh-card .date{font-size:24px;color:#fbbf24;font-weight:bold}
+.muh-card{padding:20px 16px;background:linear-gradient(160deg,#ffffff,#fff7ed);border:3px solid #d97706;border-radius:22px;text-align:left;box-shadow:0 0 18px #f59e0b55}
+.muh-card .date{font-size:24px;color:#b91c1c;font-weight:bold}
 .muh-card p{font-size:15px;margin:6px 0}
-details.vivaranam{margin:12px 0;padding:12px;background:#ffffff14;border:2px solid #fbbf24;border-radius:14px;text-align:left}
-details.vivaranam summary{cursor:pointer;color:#fbbf24;font-weight:bold;font-size:17px}
+details.vivaranam{margin:12px 0;padding:12px;background:#fffbeb;border:2px solid #d97706;border-radius:14px;text-align:left}
+details.vivaranam summary{cursor:pointer;color:#991b1b;font-weight:bold;font-size:17px}
 details.vivaranam p{font-size:15px;margin:6px 0}
 .scroll-wrap{max-width:760px;margin:24px auto}
 .scroll-closed{padding:44px 24px;background:linear-gradient(160deg,#7f1d1d,#450a0a);border:4px solid #d97706;border-radius:26px;color:#fde68a;box-shadow:0 0 34px #b91c1c}
 .scroll-closed h2{color:#fbbf24;font-size:40px}
+.scroll-closed p{color:#fff7ed}
 .scroll-open{display:none;overflow:hidden}
 .scroll-open.show{display:block;animation:unroll 1.4s ease both;transform-origin:top}
 @keyframes unroll{from{max-height:0;opacity:0;transform:scaleY(.2)}to{max-height:5000px;opacity:1;transform:scaleY(1)}}
@@ -142,10 +144,15 @@ function janmaRashi(nak,pada){return Math.floor(((nak*4)+(pada-1))*(10/3)/30)%12
 function tara(j,d){let t=(((d-j+27)%27)%9)+1;return{t,name:taraNames[t],good:[2,4,6,8,9].includes(t)};}
 function chandra(j,m){let house=((m-j+12)%12)+1;return{house,good:[1,3,6,7,10,11].includes(house)};}
 function samvatsara(date){const list=["ప్రభవ","విభవ","శుక్ల","ప్రమోదూత","ప్రజోత్పత్తి","ఆంగీరస","శ్రీముఖ","భావ","యువ","ధాతు","ఈశ్వర","బహుధాన్య","ప్రమాథి","విక్రమ","వృష","చిత్రభాను","స్వభాను","తారణ","పార్థివ","వ్యయ","సర్వజిత్తు","సర్వధారి","విరోధి","వికృతి","ఖర","నందన","విజయ","జయ","మన్మథ","దుర్ముఖి","హేవిళంబి","విళంబి","వికారి","శార్వరి","ప్లవ","శుభకృతు","శోభకృతు","క్రోధి","విశ్వావసు","పరాభవ","ప్లవంగ","కీలక","సౌమ్య","సాధారణ","విరోధికృతు","పరీధావి","ప్రమాదీచ","ఆనంద","రాక్షస","నల","పింగళ","కాళయుక్తి","సిద్ధార్థి","రౌద్రి","దుర్మతి","దుందుభి","రుధిరోద్గారి","రక్తాక్షి","క్రోధన","అక్షయ"];let y=date.getFullYear();if(date.getMonth()<3)y--;return list[((y-2026+39)%60+60)%60];}
-let found=[],userInfo={},placeLat=0,placeLon=0;
+let found=[],userInfo={},placeLat=0,placeLon=0,shareText="";
+async function shareMuhurtham(){
+if(navigator.share){
+try{await navigator.share({title:"శుభ ముహూర్తాలు | అంతర్యామి",text:shareText,url:location.href});return;}catch(e){}
+}
+window.open("https://wa.me/?text="+encodeURIComponent(shareText+"\n"+location.href),"_blank");
+}
 function personInfo(who){let name=document.getElementById(who+"Name").value;if(document.getElementById(who+"Mode").value==="nama"){let nn=namaNakshatra(name);return{name,nak:nn.nak,pada:nn.pada,mode:"నామ నక్షత్రం"};}return{name,nak:+document.getElementById(who+"Nak").value,pada:+document.getElementById(who+"Pada").value,mode:"జన్మ నక్షత్రం"};}
 function badTime(date){let mins=date.getHours()*60+date.getMinutes();if(mins<360||mins>=1080)return false;let part=Math.floor((mins-360)/90)+1;const rahu=[8,2,7,5,6,4,3],yama=[5,4,3,2,1,7,6];return part===rahu[date.getDay()]||part===yama[date.getDay()];}
-/* Chandra maasam: gatha Amavasya roju Suryudu unna raasi batti */
 function chandraMasa(date){
 let prev=null;
 for(let h=0;h<=24*32;h++){
@@ -256,6 +263,7 @@ function selectMuhurtham(i){
 let f=found[i],{karyam,karyamName,persons}=userInfo;
 let boy=persons[0],girl=persons[1],child=persons[2];
 let paksha=f.tithi<=15?"శుక్ల":"బహుళ";
+shareText="🪔 శుభ ముహూర్త పత్రం\n"+persons.map(p=>p.name).join(", ")+"\n"+karyamName+"\n📅 "+fmtDate(f.date)+"\n⭐ "+nakNames[f.nak]+" నక్షత్రం, "+rasiNames[f.lagna]+" లగ్నం\n"+masaNames[f.masa]+" "+paksha+" "+tithiNames[(f.tithi-1)%15]+"\n\nమీ ముహూర్తం కూడా చూసుకోండి, శుభ ముహూర్తాలు, అంతర్యామి";
 let extra="";
 if(karyam==="vivaham"||karyam==="upanayanam"){
 let rataDay=new Date(f.date);rataDay.setDate(rataDay.getDate()-3);
@@ -298,6 +306,7 @@ ${contactHTML}
 </div>
 <div class="roller"></div>
 <br><button onclick="window.print()">📄 పిడిఎఫ్ డౌన్‌లోడ్</button>
+<button class="share-btn" onclick="shareMuhurtham()">📤 Share చేయండి</button>
 </div>
 </div>`;
 document.getElementById("patram").scrollIntoView({behavior:"smooth"});
