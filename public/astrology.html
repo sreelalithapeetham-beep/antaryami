@@ -32,22 +32,26 @@ body.astro-page{background:#0b0618;color:#fde68a;font-family:'Mandali',sans-seri
 .left{text-align:left;margin-top:20px}
 details{margin:10px 0;border:2px solid #b45309;border-radius:12px;padding:10px;background:#1c0f38}
 summary{color:#fbbf24;cursor:pointer;font-weight:bold}
-@media(max-width:700px){.astro-page h1{font-size:44px}.cell{min-height:68px;font-size:12px}}
-@media print{header,form,button,.langbar{display:none!important}body.astro-page{background:#fff;color:#000}.astro-page #result p,.cell{color:#000;background:#fff}.contact{color:#000;background:#fff;box-shadow:none}.contact a{color:#000}}
+.vishleshanam{margin:14px 0;padding:16px;background:#1c0f38;border:2px solid #fbbf24;border-radius:16px;text-align:left}
+.vishleshanam h4{color:#fbbf24;font-size:21px;margin:6px 0}
+.chat-box{margin:20px 0;padding:18px;background:#160b2b;border:3px solid #7c3aed;border-radius:20px;text-align:left}
+.chat-box h3{text-align:center}
+.chat-msg{margin:10px 0;padding:12px 14px;border-radius:14px;line-height:1.9;font-weight:bold;white-space:pre-wrap}
+.chat-user{background:#7f1d1d;color:#fff8ec;text-align:right}
+.chat-ai{background:#241243;color:#fef3c7;border:2px solid #b45309}
+.chat-row{display:flex;gap:8px}
+.chat-row input{flex:1}
+@media(max-width:700px){.astro-page h1{font-size:44px}.cell{min-height:68px;font-size:12px}.chat-row{flex-direction:column}}
+@media print{header,form,button,.langbar,.chat-box{display:none!important}body.astro-page{background:#fff;color:#000}.astro-page #result p,.cell{color:#000;background:#fff}.contact{color:#000;background:#fff;box-shadow:none}.contact a{color:#000}}
 </style>
 </head>
 <body class="astro-page">
 <header id="brand">అంతర్యామి</header>
 <div class="langbar">
 <select id="langSelect" onchange="setLang(this.value)" style="width:auto;padding:10px 18px;border-radius:24px;background:#7f1d1d;color:#fff;border:2px solid #fbbf24;font-size:17px;font-weight:bold">
-<option value="te">తెలుగు</option>
-<option value="en">English</option>
-<option value="hi">हिन्दी</option>
-<option value="ta">தமிழ்</option>
-<option value="kn">ಕನ್ನಡ</option>
-<option value="ml">മലയാളം</option>
-<option value="bn">বাংলা</option>
-<option value="mr">मराठी</option>
+<option value="te">తెలుగు</option><option value="en">English</option><option value="hi">हिन्दी</option>
+<option value="ta">தமிழ்</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option>
+<option value="bn">বাংলা</option><option value="mr">मराठी</option>
 </select>
 </div>
 <section class="hero">
@@ -66,7 +70,6 @@ summary{color:#fbbf24;cursor:pointer;font-weight:bold}
 </form><div id="result"></div></div>
 <br><button onclick="location.href='index.html'" data-t="home">హోమ్ పేజీ</button>
 </section>
-
 <script>
 let LANG=localStorage.getItem("antaryami-lang")||"te";
 if(!["te","en","hi"].includes(LANG))LANG="te";
@@ -91,14 +94,14 @@ const luckyData={Sun:{num:1,te:["ఆదివారం","తూర్పు"],en
 const dignityText={te:{exalt:"ఉచ్ఛ స్థితి ⭐",debil:"నీచ స్థితి ⚠️",own:"స్వక్షేత్రం ✅",friend:"మిత్ర క్షేత్రం 🌿",enemy:"శత్రు క్షేత్రం 🔸",neutral:"సమ క్షేత్రం",kendra:"కేంద్రం",kona:"కోణం",dusthana:"దుస్థానం",upachaya:"ఉపచయం",maraka:"మారక స్థానం",normal:"సాధారణ స్థానం",balamStrong:"ఈ గ్రహం బలంగా ఉంది, దీని మంచి ఫలితాలు జీవితంలో స్పష్టంగా కనిపిస్తాయి.",balamWeak:"ఈ గ్రహం బలహీనంగా ఉంది, దీని విషయాల్లో ఆలస్యం, కష్టం రావచ్చు. పరిహారం, సాధన అవసరం.",balamFriend:"ఈ గ్రహం స్నేహపూర్వకంగా ఉంది, సాధారణంగా మంచి ఫలితాలు ఇస్తుంది.",balamEnemy:"ఈ గ్రహం కొంచెం ఇబ్బందిగా ఉంది, దీని విషయాల్లో ఓర్పు అవసరం.",balamMid:"ఈ గ్రహం మధ్యస్థంగా ఉంది, మీ ప్రయత్నాన్ని బట్టి ఫలితం ఉంటుంది."},en:{exalt:"Exalted ⭐",debil:"Debilitated ⚠️",own:"Own sign ✅",friend:"Friendly sign 🌿",enemy:"Enemy sign 🔸",neutral:"Neutral sign",kendra:"Kendra",kona:"Kona",dusthana:"Dusthana",upachaya:"Upachaya",maraka:"Maraka",normal:"Normal",balamStrong:"This planet is strong, its good results show clearly in life.",balamWeak:"This planet is weak, its matters may face delay and difficulty. Remedy and sadhana are needed.",balamFriend:"This planet is friendly, generally gives good results.",balamEnemy:"This planet is a little difficult, patience is needed in its matters.",balamMid:"This planet is medium, result depends on your effort."},hi:{exalt:"उच्च स्थिति ⭐",debil:"नीच स्थिति ⚠️",own:"स्वक्षेत्र ✅",friend:"मित्र क्षेत्र 🌿",enemy:"शत्रु क्षेत्र 🔸",neutral:"सम क्षेत्र",kendra:"केंद्र",kona:"कोण",dusthana:"दुस्थान",upachaya:"उपचय",maraka:"मारक स्थान",normal:"सामान्य स्थान",balamStrong:"यह ग्रह बलवान है, इसके अच्छे फल जीवन में स्पष्ट दिखते हैं।",balamWeak:"यह ग्रह कमज़ोर है, इसके विषयों में देरी, कष्ट आ सकता है। उपाय, साधना आवश्यक है।",balamFriend:"यह ग्रह मित्रवत है, सामान्यतः अच्छे फल देता है।",balamEnemy:"यह ग्रह थोड़ा कठिन है, इसके विषयों में धैर्य आवश्यक है।",balamMid:"यह ग्रह मध्यम है, फल आपके प्रयास पर निर्भर है।"}};
 function setLang(l){LANG=l;localStorage.setItem("antaryami-lang",l);applyLang();}
 function applyLang(){
-  document.getElementById("brand").textContent=t("brand");
-  document.getElementById("title").textContent=t("title");
-  document.getElementById("subtitle").textContent=t("subtitle");
-  document.getElementById("enterDetails").textContent=t("enterDetails");
-  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
-  let g=document.getElementById("gender");
-  g.options[0].textContent=t("male");g.options[1].textContent=t("female");
-  document.getElementById("langSelect").value=LANG;
+document.getElementById("brand").textContent=t("brand");
+document.getElementById("title").textContent=t("title");
+document.getElementById("subtitle").textContent=t("subtitle");
+document.getElementById("enterDetails").textContent=t("enterDetails");
+document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
+let g=document.getElementById("gender");
+g.options[0].textContent=t("male");g.options[1].textContent=t("female");
+document.getElementById("langSelect").value=LANG;
 }
 const F={name:document.getElementById("name"),gender:document.getElementById("gender"),dob:document.getElementById("dob"),time:document.getElementById("birthTime"),place:document.getElementById("place")};
 function saveAstroDetails(){localStorage.setItem("antaryami-astro",JSON.stringify({name:F.name.value,gender:F.gender.value,dob:F.dob.value,time:F.time.value,place:F.place.value}));}
@@ -106,7 +109,6 @@ function clearAstroDetails(){localStorage.removeItem("antaryami-astro");F.name.v
 try{const s=JSON.parse(localStorage.getItem("antaryami-astro")||"null");if(s){F.name.value=s.name||"";F.gender.value=s.gender||"male";F.dob.value=s.dob||"";F.time.value=s.time||"";F.place.value=s.place||"";}}catch(e){}
 Object.values(F).forEach(el=>{el.addEventListener("input",saveAstroDetails);el.addEventListener("change",saveAstroDetails);});
 applyLang();
-
 const signs=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
 const order=["Pisces","Aries","Taurus","Gemini","Aquarius","Cancer","Capricorn","Leo","Sagittarius","Scorpio","Libra","Virgo"];
 const pos={Pisces:[1,1],Aries:[1,2],Taurus:[1,3],Gemini:[1,4],Aquarius:[2,1],Cancer:[2,4],Capricorn:[3,1],Leo:[3,4],Sagittarius:[4,1],Scorpio:[4,2],Libra:[4,3],Virgo:[4,4]};
@@ -118,192 +120,241 @@ const friends={Sun:["Moon","Mars","Jupiter"],Moon:["Sun","Mercury"],Mars:["Sun",
 const enemies={Sun:["Venus","Saturn"],Moon:[],Mars:["Mercury"],Mercury:["Moon"],Jupiter:["Mercury","Venus"],Venus:["Sun","Moon"],Saturn:["Sun","Moon","Mars"],Rahu:["Sun","Moon","Mars"],Ketu:["Sun","Moon"]};
 const nakOrder=["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
 const contactHTML=`<div class="contact">🪔 మరిన్ని వివరాల కోసం సంప్రదించండి<br>Contact for More Details | अधिक जानकारी के लिए संपर्क करें<br>లలితా పీఠం / Lalitha Peetam<br><a href="tel:9640153693">📞 9640153693</a><br><a class="wa-btn" href="https://wa.me/919640153693?text=Namaskaram%2C%20naaku%20jathakam%20gurinchi%20telusukovalani%20undi" target="_blank">💬 WhatsApp Chat</a></div>`;
-
 function lon(p){return signs.indexOf(p.sign)*30+(p.degree_in_sign||0);}
 function navamsaSign(p){return signs[Math.floor(lon(p)/(30/9))%12];}
 function fmt(d){return d.toISOString().slice(0,10);}
 function addYears(d,y){return new Date(d.getTime()+y*365.25*24*60*60*1000);}
 function dignity(p){let d=dignityText[LANG];
-  if(exalt[p.name]===p.sign)return{t:d.exalt,s:3};
-  if(debil[p.name]===p.sign)return{t:d.debil,s:-3};
-  if(own[p.name].includes(p.sign))return{t:d.own,s:2};
-  let lord=lordOf[p.sign];
-  if(friends[p.name].includes(lord))return{t:d.friend,s:1};
-  if(enemies[p.name].includes(lord))return{t:d.enemy,s:-1};
-  return{t:d.neutral,s:0};}
+if(exalt[p.name]===p.sign)return{t:d.exalt,s:3};
+if(debil[p.name]===p.sign)return{t:d.debil,s:-3};
+if(own[p.name].includes(p.sign))return{t:d.own,s:2};
+let lord=lordOf[p.sign];
+if(friends[p.name].includes(lord))return{t:d.friend,s:1};
+if(enemies[p.name].includes(lord))return{t:d.enemy,s:-1};
+return{t:d.neutral,s:0};}
 function sthanaType(h){let d=dignityText[LANG],x=[];
-  if([1,4,7,10].includes(h))x.push(d.kendra);
-  if([1,5,9].includes(h))x.push(d.kona);
-  if([6,8,12].includes(h))x.push(d.dusthana);
-  if([3,6,10,11].includes(h))x.push(d.upachaya);
-  if([2,7].includes(h))x.push(d.maraka);
-  return x.join(", ")||d.normal;}
+if([1,4,7,10].includes(h))x.push(d.kendra);
+if([1,5,9].includes(h))x.push(d.kona);
+if([6,8,12].includes(h))x.push(d.dusthana);
+if([3,6,10,11].includes(h))x.push(d.upachaya);
+if([2,7].includes(h))x.push(d.maraka);
+return x.join(", ")||d.normal;}
 function makeChart(cells,title){let c='<div class="chart"><div class="cell center">🪔 '+title+'</div>';order.forEach(s=>{c+=`<div class="cell" style="grid-row:${pos[s][0]};grid-column:${pos[s][1]}"><b>${R(s)}</b>${cells[s].join("<br>")}</div>`;});return c+"</div>";}
 async function getKundli(dob,time,place){
-  let geo=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(place)).then(r=>r.json());
-  if(!geo.length)throw"place";
-  return await fetch(`https://navagraha.app/api/v1/kundli?dob=${dob}&tob=${time}&lat=${geo[0].lat}&lon=${geo[0].lon}&tz=Asia/Kolkata`).then(r=>r.json());}
+let geo=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(place)).then(r=>r.json());
+if(!geo.length)throw"place";
+return await fetch(`https://navagraha.app/api/v1/kundli?dob=${dob}&tob=${time}&lat=${geo[0].lat}&lon=${geo[0].lon}&tz=Asia/Kolkata`).then(r=>r.json());}
 function dashaPeriods(d,dob,time){
-  const seq=[["Ketu",7],["Venus",20],["Sun",6],["Moon",10],["Mars",7],["Rahu",18],["Jupiter",16],["Saturn",19],["Mercury",17]];
-  let nakIndex=nakOrder.indexOf(d.moon.nakshatra),moonLon=lon(d.moon);
-  if(nakIndex<0)nakIndex=Math.floor(moonLon/(360/27));
-  let start=nakIndex%9,frac=(moonLon%(360/27))/(360/27);
-  if(Math.floor(moonLon/(360/27))!==nakIndex)frac=((d.moon.pada||1)-0.5)/4;
-  let birth=new Date(dob+"T"+time+":00"),limit=addYears(birth,100);
-  let cursor=addYears(birth,-frac*seq[start][1]),periods=[];
-  for(let i=0;cursor<limit;i++){
-    let [lord,years]=seq[(start+i)%9],mStart=new Date(cursor),mEnd=addYears(cursor,years),antars=[],aCursor=new Date(mStart);
-    for(let j=0;j<9;j++){let [aLord,aYears]=seq[(start+i+j)%9],aStart=new Date(aCursor),aEnd=addYears(aCursor,years*aYears/120);antars.push({lord:aLord,start:aStart,end:aEnd});aCursor=aEnd;}
-    periods.push({lord,start:mStart,end:mEnd,antars});cursor=mEnd;}
-  return{periods,birth,limit};}
+const seq=[["Ketu",7],["Venus",20],["Sun",6],["Moon",10],["Mars",7],["Rahu",18],["Jupiter",16],["Saturn",19],["Mercury",17]];
+let nakIndex=nakOrder.indexOf(d.moon.nakshatra),moonLon=lon(d.moon);
+if(nakIndex<0)nakIndex=Math.floor(moonLon/(360/27));
+let start=nakIndex%9,frac=(moonLon%(360/27))/(360/27);
+if(Math.floor(moonLon/(360/27))!==nakIndex)frac=((d.moon.pada||1)-0.5)/4;
+let birth=new Date(dob+"T"+time+":00"),limit=addYears(birth,100);
+let cursor=addYears(birth,-frac*seq[start][1]),periods=[];
+for(let i=0;cursor<limit;i++){
+let [lord,years]=seq[(start+i)%9],mStart=new Date(cursor),mEnd=addYears(cursor,years),antars=[],aCursor=new Date(mStart);
+for(let j=0;j<9;j++){let [aLord,aYears]=seq[(start+i+j)%9],aStart=new Date(aCursor),aEnd=addYears(aCursor,years*aYears/120);antars.push({lord:aLord,start:aStart,end:aEnd});aCursor=aEnd;}
+periods.push({lord,start:mStart,end:mEnd,antars});cursor=mEnd;}
+return{periods,birth,limit};}
 function whenPlanet(periods,birth,planets){let out=[];periods.forEach(p=>{if(planets.includes(p.lord)&&p.end>birth)out.push(`${G(p.lord)} ${t("mahadasha")} (${fmt(p.start<birth?birth:p.start)} ${t("from")} ${fmt(p.end)} ${t("until")})`);});return out.length?out.join(", "):t("dashaFar");}
 function dashaHTML(periods,birth,limit){let now=new Date();
-  return periods.filter(p=>p.end>birth&&p.start<limit).map(p=>{
-    let antar=p.antars.filter(a=>a.end>birth).map(a=>`<p><b>${G(p.lord)} - ${G(a.lord)}:</b> ${fmt(a.start<birth?birth:a.start)} ${t("from")} ${fmt(a.end)} ${t("until")}${now>=a.start&&now<a.end?" "+t("running"):""}<br>${dashaText[LANG][a.lord]}</p>`).join("");
-    return `<details ${now>=p.start&&now<p.end?"open":""}><summary>${G(p.lord)} ${t("mahadasha")}: ${fmt(p.start<birth?birth:p.start)} ${t("from")} ${fmt(p.end)} ${t("until")}</summary><p>${dashaText[LANG][p.lord]}</p>${antar}</details>`;}).join("");}
+return periods.filter(p=>p.end>birth&&p.start<limit).map(p=>{
+let antar=p.antars.filter(a=>a.end>birth).map(a=>`<p><b>${G(p.lord)} - ${G(a.lord)}:</b> ${fmt(a.start<birth?birth:a.start)} ${t("from")} ${fmt(a.end)} ${t("until")}${now>=a.start&&now<a.end?" "+t("running"):""}<br>${dashaText[LANG][a.lord]}</p>`).join("");
+return `<details ${now>=p.start&&now<p.end?"open":""}><summary>${G(p.lord)} ${t("mahadasha")}: ${fmt(p.start<birth?birth:p.start)} ${t("from")} ${fmt(p.end)} ${t("until")}</summary><p>${dashaText[LANG][p.lord]}</p>${antar}</details>`;}).join("");}
 function grahaHTML(d,P){let lagnaIndex=signs.indexOf(d.lagna.sign),dt=dignityText[LANG];
-  return d.planets.map(p=>{let dig=dignity(p),lordHouses=[];
-    for(let h=1;h<=12;h++){if(lordOf[signs[(lagnaIndex+h-1)%12]]===p.name)lordHouses.push(h);}
-    let balam=dig.s>=2?dt.balamStrong:dig.s<=-2?dt.balamWeak:dig.s===1?dt.balamFriend:dig.s===-1?dt.balamEnemy:dt.balamMid;
-    return `<details><summary>${G(p.name)}: ${R(p.sign)}, ${p.house}${t("house")} (${sthanaType(p.house)}), ${dig.t}, ${t("inNavamsa")} ${R(navamsaSign(p))}</summary>
-    <p><b>${t("karakatva")}:</b> ${karakaText[LANG][p.name]}</p>
-    <p><b>${t("result")}:</b> ${G(p.name)} ${p.house}${t("inHouse")} ${bhavaText[LANG][p.house]}. ${balam}</p>
-    ${lordHouses.length?`<p><b>${t("lordship")}:</b> ${t("lordText")} ${lordHouses.join(", ")}${t("lordText2")} ${lordHouses.map(h=>bhavaText[LANG][h]).join("; ")} ${t("lordText3")}</p>`:""}
-    <p><b>${t("dashaResult")}:</b> ${G(p.name)} ${t("inDasha")} ${dashaText[LANG][p.name]}</p>
-    <p><b>${t("parihara")}:</b> ${pariharaText[LANG][p.name]}</p></details>`;}).join("");}
+return d.planets.map(p=>{let dig=dignity(p),lordHouses=[];
+for(let h=1;h<=12;h++){if(lordOf[signs[(lagnaIndex+h-1)%12]]===p.name)lordHouses.push(h);}
+let balam=dig.s>=2?dt.balamStrong:dig.s<=-2?dt.balamWeak:dig.s===1?dt.balamFriend:dig.s===-1?dt.balamEnemy:dt.balamMid;
+return `<details><summary>${G(p.name)}: ${R(p.sign)}, ${p.house}${t("house")} (${sthanaType(p.house)}), ${dig.t}, ${t("inNavamsa")} ${R(navamsaSign(p))}</summary>
+<p><b>${t("karakatva")}:</b> ${karakaText[LANG][p.name]}</p>
+<p><b>${t("result")}:</b> ${G(p.name)} ${p.house}${t("inHouse")} ${bhavaText[LANG][p.house]}. ${balam}</p>
+${lordHouses.length?`<p><b>${t("lordship")}:</b> ${t("lordText")} ${lordHouses.join(", ")}${t("lordText2")} ${lordHouses.map(h=>bhavaText[LANG][h]).join("; ")} ${t("lordText3")}</p>`:""}
+<p><b>${t("dashaResult")}:</b> ${G(p.name)} ${t("inDasha")} ${dashaText[LANG][p.name]}</p>
+<p><b>${t("parihara")}:</b> ${pariharaText[LANG][p.name]}</p></details>`;}).join("");}
 function bhavaHTML(d,P){let lagnaIndex=signs.indexOf(d.lagna.sign),html="";
-  for(let h=1;h<=12;h++){let sign=signs[(lagnaIndex+h-1)%12],lord=lordOf[sign],lordP=P[lord],inBhava=d.planets.filter(p=>p.house===h),score=dignity(lordP).s;
-    if([1,4,5,7,9,10,11].includes(lordP.house))score+=1;
-    if([6,8,12].includes(lordP.house))score-=1;
-    inBhava.forEach(p=>score+=dignity(p).s>0?1:dignity(p).s<0?-1:0);
-    let balam=score>=2?t("strong"):score<=-2?t("weak"):t("medium");
-    html+=`<details><summary>${h}${t("house")} (${R(sign)}) : ${bhavaText[LANG][h]} ${balam}</summary>
-    <p>${t("placeWord")}: ${sthanaType(h)}. ${t("bhavaLord")} ${G(lord)} ${lordP.house}${t("house")}, ${R(lordP.sign)} ${t("inWord")}, ${dignity(lordP).t}.</p>
-    <p>${t("planetsInBhava")}: ${inBhava.length?inBhava.map(p=>`${G(p.name)} (${dignity(p).t})`).join(", "):t("noPlanet")}.</p>
-    <p>${t("result")}: ${bhavaText[LANG][h]} ${score>=2?t("bhavaGood"):score<=-2?t("bhavaBad"):t("bhavaMid")} ${G(lord)} ${t("bhavaDasha")}</p></details>`;}
-  return html;}
+for(let h=1;h<=12;h++){let sign=signs[(lagnaIndex+h-1)%12],lord=lordOf[sign],lordP=P[lord],inBhava=d.planets.filter(p=>p.house===h),score=dignity(lordP).s;
+if([1,4,5,7,9,10,11].includes(lordP.house))score+=1;
+if([6,8,12].includes(lordP.house))score-=1;
+inBhava.forEach(p=>score+=dignity(p).s>0?1:dignity(p).s<0?-1:0);
+let balam=score>=2?t("strong"):score<=-2?t("weak"):t("medium");
+html+=`<details><summary>${h}${t("house")} (${R(sign)}) : ${bhavaText[LANG][h]} ${balam}</summary>
+<p>${t("placeWord")}: ${sthanaType(h)}. ${t("bhavaLord")} ${G(lord)} ${lordP.house}${t("house")}, ${R(lordP.sign)} ${t("inWord")}, ${dignity(lordP).t}.</p>
+<p>${t("planetsInBhava")}: ${inBhava.length?inBhava.map(p=>`${G(p.name)} (${dignity(p).t})`).join(", "):t("noPlanet")}.</p>
+<p>${t("result")}: ${bhavaText[LANG][h]} ${score>=2?t("bhavaGood"):score<=-2?t("bhavaBad"):t("bhavaMid")} ${G(lord)} ${t("bhavaDasha")}</p></details>`;}
+return html;}
 function yogaDoshaHTML(d,P,periods,birth){let yogas=[],doshas=[];
-  let diff=(a,b)=>((signs.indexOf(P[a].sign)-signs.indexOf(P[b].sign)+12)%12)+1;
-  let Y={te:["గజకేసరి యోగం","గౌరవం, తెలివి, మంచి పేరు.","బుధాదిత్య యోగం","తెలివి, మాట బలం, విద్య.","చంద్ర మంగళ యోగం","సంపాదన పట్టుదల.","ధన యోగం","ధనం, లాభం వచ్చే సూచన.","మహాపురుష యోగ సూచన","ఉచ్ఛలో కేంద్రంలో ఉన్నాడు.","కుజ దోషం","వివాహంలో కోపం, తొందరపాటు గమనించాలి.","కాలసర్ప దోష సూచన","ఆకస్మిక మార్పులు, ఆలస్యం తర్వాత ఎదుగుదల.","శని 7వ భావంలో","వివాహం, భాగస్వామ్యంలో ఓర్పు అవసరం.","నీచ స్థితి","బలహీనంగా ఉన్నాడు, ఆ గ్రహ విషయాల్లో కష్టం రావచ్చు."],
-  en:["Gajakesari Yoga","Honour, intelligence, good name.","Budhaditya Yoga","Intelligence, speech power, education.","Chandra Mangala Yoga","Earning determination.","Dhana Yoga","Sign of wealth and profit.","Mahapurusha Yoga sign","exalted in a kendra.","Kuja Dosha","Watch anger and haste in marriage.","Kala Sarpa Dosha sign","Sudden changes, growth after delay.","Saturn in 7th house","Patience needed in marriage and partnership.","Debilitated","is weak, difficulty may come in its matters."],
-  hi:["गजकेसरी योग","सम्मान, बुद्धि, अच्छा नाम।","बुधादित्य योग","बुद्धि, वाणी बल, शिक्षा।","चंद्र मंगल योग","कमाई का संकल्प।","धन योग","धन, लाभ का संकेत।","महापुरुष योग संकेत","उच्च में केंद्र में है।","कुज दोष","विवाह में क्रोध, जल्दबाज़ी देखें।","कालसर्प दोष संकेत","अचानक परिवर्तन, देरी के बाद उन्नति।","शनि 7वें भाव में","विवाह, साझेदारी में धैर्य आवश्यक।","नीच स्थिति","कमज़ोर है, उसके विषयों में कष्ट आ सकता है।"]}[LANG];
-  if([1,4,7,10].includes(diff("Jupiter","Moon")))yogas.push([Y[0],Y[1],["Jupiter","Moon"]]);
-  if(P.Sun.sign===P.Mercury.sign)yogas.push([Y[2],Y[3],["Sun","Mercury"]]);
-  if(P.Moon.sign===P.Mars.sign)yogas.push([Y[4],Y[5],["Moon","Mars"]]);
-  if([2,11].includes(P.Venus.house)||[2,11].includes(P.Jupiter.house))yogas.push([Y[6],Y[7],["Venus","Jupiter"]]);
-  d.planets.forEach(p=>{if(exalt[p.name]===p.sign&&[1,4,7,10].includes(p.house))yogas.push([Y[8],G(p.name)+" "+Y[9],[p.name]]);});
-  if([1,2,4,7,8,12].includes(P.Mars.house))doshas.push([Y[10],G("Mars")+" "+P.Mars.house+t("house")+". "+Y[11],["Mars"],"Mars"]);
-  let rahu=lon(P.Rahu),others=d.planets.filter(p=>!["Rahu","Ketu"].includes(p.name));
-  if(others.every(p=>((lon(p)-rahu+360)%360)<180)||others.every(p=>((lon(p)-rahu+360)%360)>180))
-    doshas.push([Y[12],Y[13],["Rahu","Ketu"],"Rahu"]);
-  if(P.Saturn.house===7)doshas.push([Y[14],Y[15],["Saturn"],"Saturn"]);
-  d.planets.forEach(p=>{if(debil[p.name]===p.sign)doshas.push([G(p.name)+" "+Y[16],G(p.name)+" "+Y[17],[p.name],p.name]);});
-  return{yHtml:yogas.length?yogas.map(y=>`<p>✅ <b>${y[0]}:</b> ${y[1]}<br>${t("fruitTime")}: ${whenPlanet(periods,birth,y[2])}</p>`).join(""):`<p>${t("noYoga")}</p>`,
-         dHtml:doshas.length?doshas.map(y=>`<p>🔸 <b>${y[0]}:</b> ${y[1]}<br>${t("hardTime")}: ${whenPlanet(periods,birth,y[2])}<br>🪔 ${t("parihara")}: ${pariharaText[LANG][y[3]]}</p>`).join(""):`<p>${t("noDosha")}</p>`};}
-
+let diff=(a,b)=>((signs.indexOf(P[a].sign)-signs.indexOf(P[b].sign)+12)%12)+1;
+let Y={te:["గజకేసరి యోగం","గౌరవం, తెలివి, మంచి పేరు.","బుధాదిత్య యోగం","తెలివి, మాట బలం, విద్య.","చంద్ర మంగళ యోగం","సంపాదన పట్టుదల.","ధన యోగం","ధనం, లాభం వచ్చే సూచన.","మహాపురుష యోగ సూచన","ఉచ్ఛలో కేంద్రంలో ఉన్నాడు.","కుజ దోషం","వివాహంలో కోపం, తొందరపాటు గమనించాలి.","కాలసర్ప దోష సూచన","ఆకస్మిక మార్పులు, ఆలస్యం తర్వాత ఎదుగుదల.","శని 7వ భావంలో","వివాహం, భాగస్వామ్యంలో ఓర్పు అవసరం.","నీచ స్థితి","బలహీనంగా ఉన్నాడు, ఆ గ్రహ విషయాల్లో కష్టం రావచ్చు."],
+en:["Gajakesari Yoga","Honour, intelligence, good name.","Budhaditya Yoga","Intelligence, speech power, education.","Chandra Mangala Yoga","Earning determination.","Dhana Yoga","Sign of wealth and profit.","Mahapurusha Yoga sign","exalted in a kendra.","Kuja Dosha","Watch anger and haste in marriage.","Kala Sarpa Dosha sign","Sudden changes, growth after delay.","Saturn in 7th house","Patience needed in marriage and partnership.","Debilitated","is weak, difficulty may come in its matters."],
+hi:["गजकेसरी योग","सम्मान, बुद्धि, अच्छा नाम।","बुधादित्य योग","बुद्धि, वाणी बल, शिक्षा।","चंद्र मंगल योग","कमाई का संकल्प।","धन योग","धन, लाभ का संकेत।","महापुरुष योग संकेत","उच्च में केंद्र में है।","कुज दोष","विवाह में क्रोध, जल्दबाज़ी देखें।","कालसर्प दोष संकेत","अचानक परिवर्तन, देरी के बाद उन्नति।","शनि 7वें भाव में","विवाह, साझेदारी में धैर्य आवश्यक।","नीच स्थिति","कमज़ोर है, उसके विषयों में कष्ट आ सकता है।"]}[LANG];
+if([1,4,7,10].includes(diff("Jupiter","Moon")))yogas.push([Y[0],Y[1],["Jupiter","Moon"]]);
+if(P.Sun.sign===P.Mercury.sign)yogas.push([Y[2],Y[3],["Sun","Mercury"]]);
+if(P.Moon.sign===P.Mars.sign)yogas.push([Y[4],Y[5],["Moon","Mars"]]);
+if([2,11].includes(P.Venus.house)||[2,11].includes(P.Jupiter.house))yogas.push([Y[6],Y[7],["Venus","Jupiter"]]);
+d.planets.forEach(p=>{if(exalt[p.name]===p.sign&&[1,4,7,10].includes(p.house))yogas.push([Y[8],G(p.name)+" "+Y[9],[p.name]]);});
+if([1,2,4,7,8,12].includes(P.Mars.house))doshas.push([Y[10],G("Mars")+" "+P.Mars.house+t("house")+". "+Y[11],["Mars"],"Mars"]);
+let rahu=lon(P.Rahu),others=d.planets.filter(p=>!["Rahu","Ketu"].includes(p.name));
+if(others.every(p=>((lon(p)-rahu+360)%360)<180)||others.every(p=>((lon(p)-rahu+360)%360)>180))
+doshas.push([Y[12],Y[13],["Rahu","Ketu"],"Rahu"]);
+if(P.Saturn.house===7)doshas.push([Y[14],Y[15],["Saturn"],"Saturn"]);
+d.planets.forEach(p=>{if(debil[p.name]===p.sign)doshas.push([G(p.name)+" "+Y[16],G(p.name)+" "+Y[17],[p.name],p.name]);});
+return{yHtml:yogas.length?yogas.map(y=>`<p>✅ <b>${y[0]}:</b> ${y[1]}<br>${t("fruitTime")}: ${whenPlanet(periods,birth,y[2])}</p>`).join(""):`<p>${t("noYoga")}</p>`,
+dHtml:doshas.length?doshas.map(y=>`<p>🔸 <b>${y[0]}:</b> ${y[1]}<br>${t("hardTime")}: ${whenPlanet(periods,birth,y[2])}<br>🪔 ${t("parihara")}: ${pariharaText[LANG][y[3]]}</p>`).join(""):`<p>${t("noDosha")}</p>`};}
+let astroSummary="",astroHistory=[];
+const shubhaGrahalu=["Jupiter","Venus","Mercury","Moon"];
+function vishleshanamHTML(d){
+let uccha=d.planets.filter(p=>exalt[p.name]===p.sign);
+let neecha=d.planets.filter(p=>debil[p.name]===p.sign);
+let kendra=d.planets.filter(p=>[1,4,7,10].includes(p.house));
+let kona=d.planets.filter(p=>[1,5,9].includes(p.house));
+function line(p,extra){
+return `<p>🪐 <b>${G(p.name)}</b> ${R(p.sign)} లో, ${p.house}వ భావంలో (${sthanaType(p.house)}). ${shubhaGrahalu.includes(p.name)?"శుభ గ్రహం":"పాప గ్రహం"}.<br>${karakaText[LANG][p.name]} విషయాల్లో ${extra}</p>`;
+}
+function section(title,list,extra,empty){
+return `<div class="vishleshanam"><h4>${title}</h4>${list.length?list.map(p=>line(p,extra)).join(""):`<p>${empty}</p>`}</div>`;
+}
+return `<h3>🔍 ఉచ్చ, నీచ, కేంద్ర, కోణ విశ్లేషణ</h3>`+
+section("⭐ ఉచ్చ స్థానంలో ఉన్న గ్రహాలు",uccha,"బలం ఎక్కువ, మంచి ఫలితాలు స్పష్టంగా కనిపిస్తాయి.","ఉచ్చలో గ్రహం లేదు.")+
+section("⚠️ నీచ స్థానంలో ఉన్న గ్రహాలు",neecha,"బలం తక్కువ, ఆలస్యం, కష్టం రావచ్చు, పరిహారం, సాధన అవసరం.","నీచలో గ్రహం లేదు, మంచి విషయం.")+
+section("🏛️ కేంద్ర స్థానాలు (1,4,7,10) లో ఉన్న గ్రహాలు",kendra,"జీవితంలో ముఖ్యమైన ప్రభావం చూపిస్తాయి, ఆ భావం ఫలితం బలంగా ఉంటుంది.","కేంద్రంలో గ్రహం లేదు.")+
+section("🔺 కోణ స్థానాలు (1,5,9) లో ఉన్న గ్రహాలు",kona,"అదృష్టం, పుణ్య ఫలం, జ్ఞానం వైపు తీసుకెళ్తాయి.","కోణంలో గ్రహం లేదు.");
+}
+async function sendAstroChat(){
+let input=document.getElementById("astroQuestion");
+let q=input.value.trim();if(!q)return;
+let box=document.getElementById("astroChat");
+box.innerHTML+=`<div class="chat-msg chat-user">${q}</div>`;
+input.value="";
+box.innerHTML+=`<div class="chat-msg chat-ai" id="astroWaiting">🪔 జాతకాన్ని పరిశీలిస్తున్నాను...</div>`;
+astroHistory.push({role:"user",text:q});
+try{
+const res=await fetch("/api/astro-chat",{method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({summary:astroSummary,history:astroHistory})});
+const data=await res.json();
+document.getElementById("astroWaiting").remove();
+box.innerHTML+=`<div class="chat-msg chat-ai">${data.reply}</div>`;
+astroHistory.push({role:"model",text:data.reply});
+}catch(e){
+document.getElementById("astroWaiting").textContent="సమాధానం రాలేదు, మళ్ళీ అడగండి.";
+}
+box.lastElementChild.scrollIntoView({behavior:"smooth"});
+}
 document.getElementById("astroForm").addEventListener("submit",async function(e){
-  e.preventDefault();saveAstroDetails();
-  const result=document.getElementById("result");
-  result.innerHTML="<p>"+t("calculating")+"</p>";
-  try{
-    let d=await getKundli(F.dob.value,F.time.value,F.place.value);
-    let P={};d.planets.forEach(p=>P[p.name]=p);
-    let cells={},d9={};order.forEach(s=>{cells[s]=[];d9[s]=[];});
-    d.planets.forEach(p=>{cells[p.sign].push(G(p.name));d9[navamsaSign(p)].push(G(p.name));});
-    cells[d.lagna.sign].unshift(t("lagna"));d9[navamsaSign(d.lagna)].unshift(t("lagna"));
-    let {periods,birth,limit}=dashaPeriods(d,F.dob.value,F.time.value);
-    let now=new Date(),cur=periods.find(p=>now>=p.start&&now<p.end);
-    let curAntar=cur?cur.antars.find(a=>now>=a.start&&now<a.end):null;
-    const dashaLords=["Ketu","Venus","Sun","Moon","Mars","Rahu","Jupiter","Saturn","Mercury"];
-    let nakLord=dashaLords[nakOrder.indexOf(d.moon.nakshatra)%9];
-    let lagnaLord=lordOf[d.lagna.sign];
-    const dashaYears={Ketu:7,Venus:20,Sun:6,Moon:10,Mars:7,Rahu:18,Jupiter:16,Saturn:19,Mercury:17};
-    let dashaTotal=String(dashaYears[nakLord]).split("").reduce((a,b)=>a+Number(b),0);
-    while(dashaTotal>9)dashaTotal=String(dashaTotal).split("").reduce((a,b)=>a+Number(b),0);
-    let yd=yogaDoshaHTML(d,P,periods,birth);
-    result.innerHTML=`<h3>🪔 ${F.name.value}${t("chartOf")}</h3>
-    <p>${t(F.gender.value)} | ${F.dob.value} | ${F.time.value} | ${F.place.value}</p>
-    <button onclick="window.print()">${t("pdf")}</button>
-    ${contactHTML}
-    <p>🌟 ${t("nakshatra")}: <b>${N(d.moon.nakshatra)}</b> ${d.moon.pada}${t("pada")}</p>
-    <p>🌙 ${t("rashi")}: <b>${R(d.moon.sign)}</b> | ⬆️ ${t("lagna")}: <b>${R(d.lagna.sign)}</b></p>
-    <p>🕰️ ${t("curDasha")}: <b>${cur?G(cur.lord)+" "+t("mahadasha"):""}${curAntar?" - "+G(curAntar.lord)+" "+t("antardasha")+" ("+fmt(curAntar.end)+" "+t("until")+")":""}</b></p>
-    <h3>${t("birthChart")}</h3>${makeChart(cells,t("birthChart"))}
-    <h3>${t("navamsa")}</h3>${makeChart(d9,t("navamsa"))}
-    <div class="left">
-    <h3>${t("grahaHead")}</h3>${grahaHTML(d,P)}
-    <h3>${t("bhavaHead")}</h3>${bhavaHTML(d,P)}
-    <h3>${t("dashaHead")}</h3>${dashaHTML(periods,birth,limit)}
-    <h3>${t("yogaHead")}</h3>${yd.yHtml}
-    <h3>${t("doshaHead")}</h3>${yd.dHtml}
-    <h3>${t("stoneHead")}</h3>
-    <p><b>${t("lifeStone")}:</b> ${t("nakLord")} ${G(nakLord)} ${t("forWord")} ${stoneText[LANG][nakLord]}</p>
-    <p><b>${t("dashaStone")}:</b> ${cur?G(cur.lord)+" "+t("forWord")+" "+stoneText[LANG][cur.lord]:""}</p>
-    <p>${t("stoneNote")}</p>
-    <h3>${t("luckyHead")}</h3>
-    <p><b>${t("luckyNum")}:</b> ${luckyData[nakLord].num} (${t("nakLord")} ${G(nakLord)} ${t("basedOn")})</p>
-    <p><b>${t("luckyNum2")}:</b> ${dashaTotal} (${G(nakLord)} ${t("mahadasha")} ${dashaYears[nakLord]} ${t("years")}, ${t("totalWord")} ${dashaTotal})</p>
-    <p><b>${t("luckyDay")}:</b> ${luckyData[nakLord][LANG][0]}</p>
-    <p><b>${t("luckyDir")}:</b> ${luckyData[nakLord][LANG][1]}</p>
-    <h3>${t("stotraHead")}</h3>
-    <p>${t("lagnaLord")} ${G(lagnaLord)} ${t("stotraText")} <b>${stotraText[LANG][lagnaLord]}</b> ${t("stotraText2")}</p>
-    <h3>${t("pariharaHead")}</h3>
-    <p><b>${t("forCurDasha")}:</b> ${cur?pariharaText[LANG][cur.lord]:""}</p>
-    <p>${t("sadhana")}</p>
-    <p>${t("note")}</p>
-    ${contactHTML}
-    <button onclick="window.print()">${t("pdf")}</button></div>`;
-    result.scrollIntoView({behavior:"smooth"});
-  }catch(err){result.innerHTML="<p>"+t("placeError")+"</p>";}
+e.preventDefault();saveAstroDetails();
+const result=document.getElementById("result");
+result.innerHTML="<p>"+t("calculating")+"</p>";
+try{
+let d=await getKundli(F.dob.value,F.time.value,F.place.value);
+let P={};d.planets.forEach(p=>P[p.name]=p);
+let cells={},d9={};order.forEach(s=>{cells[s]=[];d9[s]=[];});
+d.planets.forEach(p=>{cells[p.sign].push(G(p.name));d9[navamsaSign(p)].push(G(p.name));});
+cells[d.lagna.sign].unshift(t("lagna"));d9[navamsaSign(d.lagna)].unshift(t("lagna"));
+let {periods,birth,limit}=dashaPeriods(d,F.dob.value,F.time.value);
+let now=new Date(),cur=periods.find(p=>now>=p.start&&now<p.end);
+let curAntar=cur?cur.antars.find(a=>now>=a.start&&now<a.end):null;
+const dashaLords=["Ketu","Venus","Sun","Moon","Mars","Rahu","Jupiter","Saturn","Mercury"];
+let nakLord=dashaLords[nakOrder.indexOf(d.moon.nakshatra)%9];
+let lagnaLord=lordOf[d.lagna.sign];
+const dashaYears={Ketu:7,Venus:20,Sun:6,Moon:10,Mars:7,Rahu:18,Jupiter:16,Saturn:19,Mercury:17};
+let dashaTotal=String(dashaYears[nakLord]).split("").reduce((a,b)=>a+Number(b),0);
+while(dashaTotal>9)dashaTotal=String(dashaTotal).split("").reduce((a,b)=>a+Number(b),0);
+let yd=yogaDoshaHTML(d,P,periods,birth);
+let age=Math.floor((now-birth)/(365.25*24*60*60*1000));
+astroHistory=[];
+astroSummary="Peru: "+F.name.value+", Vayasu: "+age+", Lagnam: "+d.lagna.sign+", Rashi: "+d.moon.sign+", Nakshatram: "+d.moon.nakshatra+" "+d.moon.pada+"va padam, Present dasha: "+(cur?cur.lord:"")+" mahadasha, "+(curAntar?curAntar.lord+" antardasha "+fmt(curAntar.end)+" varaku":"")+". Grahalu: "+d.planets.map(p=>p.name+" "+p.sign+" "+p.house+"va bhavam, "+dignity(p).t+", "+sthanaType(p.house)+", "+(shubhaGrahalu.includes(p.name)?"shubha graham":"papa graham")).join("; ");
+result.innerHTML=`<h3>🪔 ${F.name.value}${t("chartOf")}</h3>
+<p>${t(F.gender.value)} | ${F.dob.value} | ${F.time.value} | ${F.place.value}</p>
+<button onclick="window.print()">${t("pdf")}</button>
+${contactHTML}
+<p>🌟 ${t("nakshatra")}: <b>${N(d.moon.nakshatra)}</b> ${d.moon.pada}${t("pada")}</p>
+<p>🌙 ${t("rashi")}: <b>${R(d.moon.sign)}</b> | ⬆️ ${t("lagna")}: <b>${R(d.lagna.sign)}</b></p>
+<p>🎂 వయస్సు: <b>${age} సంవత్సరాలు</b></p>
+<p>🕰️ ${t("curDasha")}: <b>${cur?G(cur.lord)+" "+t("mahadasha"):""}${curAntar?" - "+G(curAntar.lord)+" "+t("antardasha")+" ("+fmt(curAntar.end)+" "+t("until")+")":""}</b></p>
+<h3>${t("birthChart")}</h3>${makeChart(cells,t("birthChart"))}
+<h3>${t("navamsa")}</h3>${makeChart(d9,t("navamsa"))}
+<div class="left">
+${vishleshanamHTML(d)}
+<h3>${t("grahaHead")}</h3>${grahaHTML(d,P)}
+<h3>${t("bhavaHead")}</h3>${bhavaHTML(d,P)}
+<h3>${t("dashaHead")}</h3>${dashaHTML(periods,birth,limit)}
+<h3>${t("yogaHead")}</h3>${yd.yHtml}
+<h3>${t("doshaHead")}</h3>${yd.dHtml}
+<h3>${t("stoneHead")}</h3>
+<p><b>${t("lifeStone")}:</b> ${t("nakLord")} ${G(nakLord)} ${t("forWord")} ${stoneText[LANG][nakLord]}</p>
+<p><b>${t("dashaStone")}:</b> ${cur?G(cur.lord)+" "+t("forWord")+" "+stoneText[LANG][cur.lord]:""}</p>
+<p>${t("stoneNote")}</p>
+<h3>${t("luckyHead")}</h3>
+<p><b>${t("luckyNum")}:</b> ${luckyData[nakLord].num} (${t("nakLord")} ${G(nakLord)} ${t("basedOn")})</p>
+<p><b>${t("luckyNum2")}:</b> ${dashaTotal} (${G(nakLord)} ${t("mahadasha")} ${dashaYears[nakLord]} ${t("years")}, ${t("totalWord")} ${dashaTotal})</p>
+<p><b>${t("luckyDay")}:</b> ${luckyData[nakLord][LANG][0]}</p>
+<p><b>${t("luckyDir")}:</b> ${luckyData[nakLord][LANG][1]}</p>
+<h3>${t("stotraHead")}</h3>
+<p>${t("lagnaLord")} ${G(lagnaLord)} ${t("stotraText")} <b>${stotraText[LANG][lagnaLord]}</b> ${t("stotraText2")}</p>
+<h3>${t("pariharaHead")}</h3>
+<p><b>${t("forCurDasha")}:</b> ${cur?pariharaText[LANG][cur.lord]:""}</p>
+<p>${t("sadhana")}</p>
+<p>${t("note")}</p>
+<div class="chat-box">
+<h3>🪔 జాతకాన్ని అడగండి</h3>
+<p>మీరు అడిగిన ప్రశ్నకు, మీ జాతకం, ఇప్పుడు నడుస్తున్న దశ చూసి సమాధానం చెప్తాను.</p>
+<div id="astroChat"></div>
+<div class="chat-row">
+<input id="astroQuestion" placeholder="మీ ప్రశ్న రాయండి, ఉదా: నాకు ఉద్యోగం ఎప్పుడు వస్తుంది?" onkeydown="if(event.key==='Enter')sendAstroChat()">
+<button onclick="sendAstroChat()">అడగండి</button>
+</div></div>
+${contactHTML}
+<button onclick="window.print()">${t("pdf")}</button></div>`;
+result.scrollIntoView({behavior:"smooth"});
+}catch(err){result.innerHTML="<p>"+t("placeError")+"</p>";}
 });
 </script>
-
 <script>
 const oldSetLang=setLang;
-let curLang=LANG, translating=false;
+let curLang=LANG,translating=false;
 const origText=new Map();
 const transCache=JSON.parse(localStorage.getItem("antaryami-trans")||"{}");
 async function translateOne(text,lang){
-  let key=lang+"|"+text;
-  if(transCache[key])return transCache[key];
-  try{
-    let r=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(text.slice(0,450))+"&langpair=te|"+lang).then(x=>x.json());
-    let out=r.responseData.translatedText||text;
-    transCache[key]=out;
-    localStorage.setItem("antaryami-trans",JSON.stringify(transCache));
-    return out;
-  }catch(e){return text;}
+let key=lang+"|"+text;
+if(transCache[key])return transCache[key];
+try{
+let r=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(text.slice(0,450))+"&langpair=te|"+lang).then(x=>x.json());
+let out=r.responseData.translatedText||text;
+transCache[key]=out;
+localStorage.setItem("antaryami-trans",JSON.stringify(transCache));
+return out;
+}catch(e){return text;}
 }
 function textNodes(){
-  let walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
-    if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
-    if(["SCRIPT","STYLE","OPTION"].includes(n.parentNode.tagName))return NodeFilter.FILTER_REJECT;
-    return NodeFilter.FILTER_ACCEPT;}});
-  let nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
-  return nodes;
+let walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+if(["SCRIPT","STYLE","OPTION"].includes(n.parentNode.tagName))return NodeFilter.FILTER_REJECT;
+return NodeFilter.FILTER_ACCEPT;}});
+let nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+return nodes;
 }
 async function translateAll(lang){
-  if(translating)return;translating=true;
-  let nodes=textNodes();
-  nodes.forEach(n=>{if(!origText.has(n))origText.set(n,n.nodeValue);});
-  let texts=[...new Set(nodes.map(n=>origText.get(n).trim()))];
-  let map={};
-  for(let tx of texts){map[tx]=await translateOne(tx,lang);}
-  nodes.forEach(n=>{let o=origText.get(n);n.nodeValue=o.replace(o.trim(),map[o.trim()]||o.trim());});
-  translating=false;
+if(translating)return;translating=true;
+let nodes=textNodes();
+nodes.forEach(n=>{if(!origText.has(n))origText.set(n,n.nodeValue);});
+let texts=[...new Set(nodes.map(n=>origText.get(n).trim()))];
+let map={};
+for(let tx of texts){map[tx]=await translateOne(tx,lang);}
+nodes.forEach(n=>{let o=origText.get(n);n.nodeValue=o.replace(o.trim(),map[o.trim()]||o.trim());});
+translating=false;
 }
 function restoreOrig(){origText.forEach((v,n)=>{n.nodeValue=v;});origText.clear();}
 window.setLang=async function(l){
-  curLang=l;
-  document.getElementById("langSelect").value=l;
-  if(["te","en","hi"].includes(l)){restoreOrig();oldSetLang(l);}
-  else{restoreOrig();oldSetLang("te");document.getElementById("langSelect").value=l;await translateAll(l);}
+curLang=l;
+document.getElementById("langSelect").value=l;
+if(["te","en","hi"].includes(l)){restoreOrig();oldSetLang(l);}
+else{restoreOrig();oldSetLang("te");document.getElementById("langSelect").value=l;await translateAll(l);}
 };
 let obsTimer;
 new MutationObserver(()=>{
-  if(!["ta","kn","ml","bn","mr"].includes(curLang)||translating)return;
-  clearTimeout(obsTimer);
-  obsTimer=setTimeout(()=>translateAll(curLang),600);
+if(!["ta","kn","ml","bn","mr"].includes(curLang)||translating)return;
+clearTimeout(obsTimer);
+obsTimer=setTimeout(()=>translateAll(curLang),600);
 }).observe(document.body,{childList:true,subtree:true});
 </script>
 </body>
