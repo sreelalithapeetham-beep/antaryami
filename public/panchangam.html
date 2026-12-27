@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>పంచాంగం | అంతర్యామి</title>
 <link href="https://fonts.googleapis.com/css2?family=Suranna&family=Mandali&family=Noto+Sans+Telugu:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <style>
 *{box-sizing:border-box}
 body{background:#fff3d6;color:#4a1710;font-family:'Mandali','Noto Sans Telugu',sans-serif;margin:0;padding:20px}
@@ -28,20 +29,44 @@ h2{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;font-size:31px;m
 .rasi .graha{color:#b91c1c;font-size:14px}
 .rasi.lagnam{background:#fef3c7;box-shadow:inset 0 0 0 3px #d97706}
 .center-cell{grid-column:2/4;grid-row:2/4;border:1px solid #991b1b;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:14px;font-weight:bold;color:#8b1e12;line-height:1.8;background:#fff8ec}
-.qr-box{text-align:center;margin:16px 0}
-.qr-box img{max-width:280px;width:100%;border:2px solid #d97706;border-radius:16px}
-.pay-btn{display:block;padding:15px;background:linear-gradient(135deg,#5f259f,#7c3aed);color:#fff;border-radius:14px;font-size:17px;font-weight:bold;text-decoration:none;margin-top:10px}
 input,textarea{width:100%;padding:13px;margin:8px 0;border:2px solid #fdba74;border-radius:14px;font-size:16px;font-family:'Mandali',sans-serif;background:#fff}
 button{width:100%;padding:15px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border:none;border-radius:14px;font-size:17px;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif;margin-top:10px}
 .home-btn{width:auto;padding:11px 24px}
 .center{text-align:center;margin-top:26px}
 #msg{text-align:center;font-weight:bold;color:#15803d;margin-top:16px;line-height:1.9;font-size:19px}
+.icon-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.icon-btn{width:auto;padding:16px 22px;font-size:18px;border-radius:18px}
+.share-btn{background:linear-gradient(135deg,#15803d,#16a34a)}
+#pujaSection{display:none}
 @media(max-width:650px){.box{padding:20px 14px}h1{font-size:34px}.grid{grid-template-columns:1fr}.rasi{min-height:70px;font-size:13px}}
 </style>
 </head>
 <body>
 <div class="box">
 <h1>📿 పంచాంగం</h1>
+
+<div class="icon-row">
+<button class="icon-btn" onclick="togglePuja()">🪔 Special Puja Booking</button>
+<button class="icon-btn share-btn" onclick="sharePanchangam()">📤 Panchangam Share</button>
+</div>
+
+<div id="pujaSection">
+<h2>🪔 ఈరోజు ప్రత్యేక పూజ</h2>
+<div class="puja" id="pujaBox">పూజ వివరాలు తెస్తున్నాం...</div>
+
+<h2>🙏 గోత్ర నామాలు సమర్పించండి</h2>
+<div class="story">
+<input id="gotram" placeholder="మీ గోత్రం">
+<input id="peru" placeholder="మీ పేరు">
+<input id="nakshatram" placeholder="మీ నక్షత్రం">
+<textarea id="family" rows="3" placeholder="కుటుంబ సభ్యుల పేర్లు, నక్షత్రాలు"></textarea>
+<input id="phone" placeholder="మీ ఫోన్ నంబర్">
+<textarea id="sankalpam" rows="3" placeholder="మీ సంకల్పం, ఏ కోరికతో పూజ చేయించాలనుకుంటున్నారు"></textarea>
+<button onclick="payAndBook()">🪔 ₹99 Pay చేసి Puja Book చేయండి</button>
+<p style="text-align:center">PhonePe / GPay / UPI / Card అన్నీ పని చేస్తాయి</p>
+<div id="msg"></div>
+</div>
+</div>
 
 <div class="calendar">
 <button onclick="changeDay(-1)">◀ నిన్న</button>
@@ -63,25 +88,8 @@ button{width:100%;padding:15px;background:linear-gradient(135deg,#b91c1c,#ea580c
 <h2>✨ ఈరోజు ప్రత్యేకత</h2>
 <div class="story" id="storyBox">కథ తెస్తున్నాం...</div>
 
-<h2>🪔 ఈరోజు ప్రత్యేక పూజ</h2>
-<div class="puja" id="pujaBox">పూజ వివరాలు తెస్తున్నాం...</div>
-
-<h2>🙏 గోత్ర నామాలు సమర్పించండి</h2>
-<div class="story">
-<input id="gotram" placeholder="మీ గోత్రం">
-<input id="peru" placeholder="మీ పేరు">
-<input id="nakshatram" placeholder="మీ నక్షత్రం">
-<textarea id="family" rows="3" placeholder="కుటుంబ సభ్యుల పేర్లు, నక్షత్రాలు"></textarea>
-<input id="phone" placeholder="మీ ఫోన్ నంబర్">
-<textarea id="sankalpam" rows="3" placeholder="మీ సంకల్పం, ఏ కోరికతో పూజ చేయించాలనుకుంటున్నారు"></textarea>
-<div class="qr-box">
-<p><b>₹99 ఈ QR scan చేసి PhonePe / UPI తో pay చేయండి</b></p>
-<img src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=upi%3A%2F%2Fpay%3Fpa%3Dsree.raju.rs3%40ibl%26pn%3DThatavarthi%2520Appalaraju%2520Sharma%26am%3D99%26cu%3DINR%26tn%3DAntaryami%2520Puja%2520Booking" alt="UPI QR">
-<p>Thatavarthi Appalaraju Sharma</p>
-<a class="pay-btn" href="#" onclick="payAndBook(event)">📱 PhonePe / UPI lo ₹99 Pay చేసి Book చేయండి</a>
-</div>
-<button onclick="bookPuja()">QR Scan చేసి Pay చేశాను, Book చేయండి</button>
-<div id="msg"></div>
+<div class="icon-row">
+<button class="icon-btn share-btn" onclick="sharePanchangam()">📤 Panchangam Share చేయండి</button>
 </div>
 
 <div class="center">
@@ -95,6 +103,7 @@ let todayPuja="";
 let currentDate="";
 let lagnaData=[];
 let grahaData=[];
+let shareText="";
 
 const rasiOrder=["మీనం","మేషం","వృషభం","మిథునం","కుంభం","","","కర్కాటకం","మకరం","","","సింహం","ధనుస్సు","వృశ్చికం","తుల","కన్య"];
 
@@ -105,6 +114,24 @@ function changeDay(n){
 const d=new Date(currentDate+"T12:00:00");
 d.setDate(d.getDate()+n);
 loadPanchangam(d.toLocaleDateString("en-CA"));
+}
+function ayanam(dateStr){
+const parts=dateStr.split("-");
+const m=Number(parts[1]),d=Number(parts[2]);
+if((m===1&&d>=14)||(m>1&&m<7)||(m===7&&d<=16))return "ఉత్తరాయణం";
+return "దక్షిణాయనం";
+}
+function togglePuja(){
+const s=document.getElementById("pujaSection");
+s.style.display=s.style.display==="block"?"none":"block";
+if(s.style.display==="block")s.scrollIntoView({behavior:"smooth"});
+}
+async function sharePanchangam(){
+const text=shareText||("📿 అంతర్యామి పంచాంగం\n"+location.href);
+if(navigator.share){
+try{await navigator.share({title:"అంతర్యామి పంచాంగం",text:text});return;}catch(e){}
+}
+window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
 }
 function item(label,value,cls){
 if(!value)return "";
@@ -154,7 +181,7 @@ const d=await res.json();
 if(!res.ok)throw new Error();
 
 document.getElementById("headerLine").innerHTML=
-"స్వస్తి శ్రీ చాంద్రమాన శ్రీ "+esc(d.samvatsaram)+" నామ సంవత్సరం<br>"+
+"స్వస్తి శ్రీ చాంద్రమాన శ్రీ "+esc(d.samvatsaram)+" నామ సంవత్సరం, "+ayanam(currentDate)+"<br>"+
 esc(d.masam)+" మాసం, "+esc(d.paksham)+" పక్షం, "+esc(d.vaaram)+"<br>"+
 esc(d.tithi)+" తిథి "+esc(d.tithiEnd)+" వరకు<br>"+
 esc(d.nakshatram)+" నక్షత్ర యుక్తం "+esc(d.nakshatramEnd)+" వరకు<br>"+
@@ -196,12 +223,30 @@ document.getElementById("pujaBox").innerHTML=
 "<div class='name'>"+esc(d.puja||"ఈరోజు పూజ")+"</div>"+
 esc(d.pujaVivaram||"")+
 "<br><b>రుసుము: ₹99 మాత్రమే</b>";
+
+shareText=
+"📿 అంతర్యామి పంచాంగం ("+currentDate+")\n"+
+"స్వస్తి శ్రీ చాంద్రమాన శ్రీ "+(d.samvatsaram||"")+" నామ సంవత్సరం, "+ayanam(currentDate)+"\n"+
+(d.masam||"")+" మాసం, "+(d.paksham||"")+" పక్షం, "+(d.vaaram||"")+"\n"+
+"తిథి: "+(d.tithi||"")+" "+(d.tithiEnd||"")+" వరకు\n"+
+"నక్షత్రం: "+(d.nakshatram||"")+" "+(d.nakshatramEnd||"")+" వరకు\n"+
+"రాహుకాలం: "+(d.rahukalam||"")+"\n"+
+"అభిజిత్ ముహూర్తం: "+(d.abhijit||"")+"\n"+
+(d.panduga?"శుభ విశేషం: "+d.panduga+"\n":"")+
+"🪔 ఈరోజు ప్రత్యేక పూజ: "+(d.puja||"")+"\n"+
+"పూర్తి పంచాంగం: "+location.href;
 }catch(err){
 document.getElementById("headerLine").textContent="పంచాంగం రాలేదు, కొంచెం సేపు ఆగి మళ్ళీ చూడండి";
 }
 }
 
-async function saveBooking(){
+function showSuccess(peru){
+const msg=document.getElementById("msg");
+msg.style.color="#15803d";
+msg.innerHTML="🪔 ధన్యవాదాలు <b>"+esc(peru)+"</b> గారు!<br>✅ Puja Booking Confirmed";
+msg.scrollIntoView({behavior:"smooth"});
+}
+async function payAndBook(){
 const gotram=document.getElementById("gotram").value.trim();
 const peru=document.getElementById("peru").value.trim();
 const phone=document.getElementById("phone").value.trim();
@@ -209,51 +254,48 @@ const msg=document.getElementById("msg");
 if(!gotram||!peru||!phone){
 msg.style.color="#b91c1c";
 msg.textContent="గోత్రం, పేరు, ఫోన్ నంబర్ తప్పకుండా ఇవ్వండి";
-return null;
+return;
 }
-const res=await fetch("/api/booking",{
+msg.style.color="#7c2d12";
+msg.textContent="Payment తెరుస్తున్నాం...";
+try{
+const res=await fetch("/api/create-order",{
 method:"POST",
 headers:{"Content-Type":"application/json"},
 body:JSON.stringify({
-date:currentDate,
-puja:todayPuja,
-gotram:gotram,
-peru:peru,
+date:currentDate,puja:todayPuja,gotram:gotram,peru:peru,
 nakshatram:document.getElementById("nakshatram").value.trim(),
 family:document.getElementById("family").value.trim(),
 phone:phone,
 sankalpam:document.getElementById("sankalpam").value.trim()
 })
 });
+const d=await res.json();
 if(!res.ok)throw new Error();
-return peru;
-}
-function showSuccess(peru){
-const msg=document.getElementById("msg");
-msg.style.color="#15803d";
-msg.innerHTML="🪔 ధన్యవాదాలు <b>"+esc(peru)+"</b> గారు!<br>✅ Puja Booking Successful";
-msg.scrollIntoView({behavior:"smooth"});
-}
-async function bookPuja(){
-try{
-const peru=await saveBooking();
-if(!peru)return;
-showSuccess(peru);
+const rzp=new Razorpay({
+key:d.keyId,
+amount:9900,
+currency:"INR",
+name:"అంతర్యామి",
+description:"Puja "+peru+" "+phone,
+order_id:d.orderId,
+prefill:{name:peru,contact:phone},
+theme:{color:"#b91c1c"},
+handler:async function(response){
+const v=await fetch("/api/verify-payment",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({bookingId:d.bookingId,...response})
+});
+if(v.ok){showSuccess(peru);}
+else{msg.textContent="Payment అయింది, కానీ confirm కాలేదు. మాకు WhatsApp చేయండి";}
+},
+modal:{ondismiss:function(){msg.textContent="Payment ఆపేశారు, booking confirm కాలేదు";}}
+});
+rzp.open();
 }catch(err){
-document.getElementById("msg").textContent="Booking save కాలేదు, మళ్ళీ try చేయండి";
-}
-}
-async function payAndBook(e){
-e.preventDefault();
-try{
-const peru=await saveBooking();
-if(!peru)return;
-showSuccess(peru);
-setTimeout(function(){
-window.location.href="upi://pay?pa=sree.raju.rs3@ibl&pn=Thatavarthi%20Appalaraju%20Sharma&am=99&cu=INR&tn=Antaryami%20Puja%20Booking";
-},800);
-}catch(err){
-document.getElementById("msg").textContent="Booking save కాలేదు, మళ్ళీ try చేయండి";
+msg.style.color="#b91c1c";
+msg.textContent="Payment start కాలేదు, మళ్ళీ try చేయండి";
 }
 }
 
