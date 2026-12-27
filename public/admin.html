@@ -60,14 +60,6 @@ td a{color:#b91c1c;text-decoration:none}
 <h2>⭐ Feedback & Ratings</h2>
 <button class="clear-btn" onclick="deleteItem('feedbacks','all','Feedback anni')">🗑️ Feedback Anni Delete</button>
 <div id="feedbackBox"></div>
-
-<h2>💬 Chat History</h2>
-<button class="clear-btn" onclick="deleteItem('chats','all','Chats anni')">🗑️ Chats Anni Delete</button>
-<div id="chatsBox"></div>
-
-<h2>🧘 Sadhana History</h2>
-<button class="clear-btn" onclick="deleteItem('sadhanas','all','Sadhana anni')">🗑️ Sadhana Anni Delete</button>
-<div id="sadhanasBox"></div>
 </div>
 </div>
 
@@ -77,7 +69,7 @@ function dateText(d){return d?new Date(d).toLocaleString("en-IN",{day:"2-digit",
 let adminPass="";
 
 const PER_PAGE=10;
-let allUsers=[],allFeedbacks=[],allBookings=[],allChats=[],allSadhanas=[];
+let allUsers=[],allFeedbacks=[],allBookings=[];
 
 function pageItems(list,page){return list.slice((page-1)*PER_PAGE,page*PER_PAGE);}
 function pager(total,page,fnName){
@@ -151,22 +143,6 @@ pageItems(allFeedbacks,page).map(f=>"<tr><td>"+esc(f.name)+"</td><td>"+"⭐".rep
 "</tbody></table>"+pager(allFeedbacks.length,page,"renderFeedbacks")
 :"<div class='empty'>Inka feedback raledhu</div>";
 }
-function renderChats(page){
-page=page||1;
-document.getElementById("chatsBox").innerHTML=allChats.length?
-"<table><thead><tr><th>Peru</th><th>Question</th><th>Reply</th><th>Date</th><th>Delete</th></tr></thead><tbody>"+
-pageItems(allChats,page).map(c=>"<tr><td>"+esc(c.userName)+"<br>"+esc(c.userEmail)+"</td><td>"+esc(c.question)+"</td><td>"+esc(c.reply)+"</td><td>"+dateText(c.createdAt)+"</td><td>"+delBtn("chats",c._id)+"</td></tr>").join("")+
-"</tbody></table>"+pager(allChats.length,page,"renderChats")
-:"<div class='empty'>Inka chats levu</div>";
-}
-function renderSadhanas(page){
-page=page||1;
-document.getElementById("sadhanasBox").innerHTML=allSadhanas.length?
-"<table><thead><tr><th>Peru</th><th>Date</th><th>Progress</th><th>Tasks</th><th>Delete</th></tr></thead><tbody>"+
-pageItems(allSadhanas,page).map(s=>"<tr><td>"+esc(s.userName)+"<br>"+esc(s.userEmail)+"</td><td>"+esc(s.date)+"</td><td>"+esc(s.done)+"/"+esc(s.total)+"</td><td>"+esc((s.tasks||[]).join(", "))+"</td><td>"+delBtn("sadhanas",s._id)+"</td></tr>").join("")+
-"</tbody></table>"+pager(allSadhanas.length,page,"renderSadhanas")
-:"<div class='empty'>Inka sadhana ledhu</div>";
-}
 
 async function loadData(){
 const password=document.getElementById("adminPassword").value||adminPass;
@@ -189,16 +165,12 @@ document.getElementById("stats").innerHTML=
 "<div class='stat'><b>₹"+((a.confirmedBookings||0)*99)+"</b>Confirmed Amount</div>"+
 "<div class='stat'><b>"+data.count+"</b>Mottam Users</div>"+
 "<div class='stat'><b>"+(a.todayUsers||0)+"</b>Eroju Kotha Users</div>"+
-"<div class='stat'><b>"+(a.totalChats||0)+"</b>Mottam Chats</div>"+
-"<div class='stat'><b>"+(a.totalSadhana||0)+"</b>Sadhana Records</div>"+
 "<div class='stat'><b>⭐ "+(a.avgRating||0)+"</b>Average Rating</div>";
 
 allBookings=data.bookings||[];
 allUsers=data.users||[];
 allFeedbacks=data.feedbacks||[];
-allChats=data.chats||[];
-allSadhanas=data.sadhanas||[];
-renderBookings(1);renderUsers(1);renderFeedbacks(1);renderChats(1);renderSadhanas(1);
+renderBookings(1);renderUsers(1);renderFeedbacks(1);
 
 document.getElementById("loginBox").style.display="none";
 document.getElementById("data").style.display="block";
