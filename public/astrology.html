@@ -8,16 +8,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Suranna&family=Mandali&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body.astro-page{background:#0b0618;color:#fde68a;font-family:'Mandali',sans-serif;text-align:center}
+body.astro-page{background:#120404;color:#fde68a;font-family:'Mandali',sans-serif;text-align:center}
 .astro-page header{max-width:1100px;margin:auto;color:#fbbf24;font-family:'Suranna',serif;font-size:36px;text-align:left}
 .langbar{max-width:1100px;margin:10px auto;text-align:right}
-.astro-page .hero{max-width:900px;margin:10px auto 50px;padding:45px 30px;background:linear-gradient(160deg,#1e1033,#2a0a2e);border:2px solid #7c3aed;border-radius:28px;box-shadow:0 18px 40px #00000099}
+.astro-page .hero{max-width:900px;margin:10px auto 50px;padding:45px 30px;background:linear-gradient(160deg,#2a0a0a,#1a0505);border:2px solid #b45309;border-radius:28px;box-shadow:0 18px 40px #00000099}
 .astro-page .icon{font-size:48px}
 .astro-page h1{color:#fbbf24;font-size:58px;line-height:1.35;margin:5px 0;font-family:'Suranna',serif;font-weight:normal}
 .astro-page h2{color:#f59e0b;font-family:'Suranna',serif;font-weight:normal;font-size:32px}
-.astro-page .card{max-width:680px;margin:auto;padding:32px 28px;background:#160b2b;border:2px solid #7c3aed;border-radius:24px;color:#fde68a}
+.astro-page .card{max-width:680px;margin:auto;padding:32px 28px;background:#200a0a;border:2px solid #b45309;border-radius:24px;color:#fde68a}
 .astro-page label{display:block;text-align:left;color:#fcd34d;font-weight:bold;margin-top:14px;font-size:17px}
-.astro-page input,.astro-page select{width:100%;padding:14px;margin:8px 0;border:2px solid #7c3aed;border-radius:14px;background:#241243;color:#fff7ed;font-size:16px;font-family:'Mandali',sans-serif;font-weight:bold}
+.astro-page input,.astro-page select{width:100%;padding:14px;margin:8px 0;border:2px solid #b45309;border-radius:14px;background:#331111;color:#fff7ed;font-size:16px;font-family:'Mandali',sans-serif;font-weight:bold}
 .astro-page button{background:linear-gradient(135deg,#7c2d12,#b91c1c,#ea580c);color:#fff;font-family:'Mandali',sans-serif;padding:14px 28px;border:none;border-radius:14px;font-size:17px;cursor:pointer}
 .astro-page #result{margin-top:25px;line-height:1.8;color:#fde68a}
 .astro-page #result h3{color:#fbbf24;font-family:'Suranna',serif;font-weight:normal;font-size:27px}
@@ -26,19 +26,19 @@ body.astro-page{background:#0b0618;color:#fde68a;font-family:'Mandali',sans-seri
 .contact a{color:#fff;text-decoration:none;font-size:26px}
 .wa-btn{display:inline-block;margin-top:10px;padding:12px 24px;background:#25D366;color:#fff!important;border-radius:30px;font-size:20px!important;font-weight:bold;text-decoration:none;box-shadow:0 0 16px #25D366}
 .chart{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:520px;margin:20px auto}
-.cell{border:2px solid #b45309;min-height:82px;padding:7px;font-size:14px;background:#1c0f38;border-radius:8px;font-weight:bold;color:#fef3c7}
+.cell{border:2px solid #b45309;min-height:82px;padding:7px;font-size:14px;background:#2a0f0f;border-radius:8px;font-weight:bold;color:#fef3c7}
 .cell b{color:#f87171;display:block}
-.center{grid-column:2/4;grid-row:2/4;display:flex;align-items:center;justify-content:center;color:#fbbf24;background:#3b0764;font-size:18px;font-weight:bold}
+.center{grid-column:2/4;grid-row:2/4;display:flex;align-items:center;justify-content:center;color:#fbbf24;background:#450a0a;font-size:18px;font-weight:bold}
 .left{text-align:left;margin-top:20px}
-details{margin:10px 0;border:2px solid #b45309;border-radius:12px;padding:10px;background:#1c0f38}
+details{margin:10px 0;border:2px solid #b45309;border-radius:12px;padding:10px;background:#2a0f0f}
 summary{color:#fbbf24;cursor:pointer;font-weight:bold}
-.vishleshanam{margin:14px 0;padding:16px;background:#1c0f38;border:2px solid #fbbf24;border-radius:16px;text-align:left}
+.vishleshanam{margin:14px 0;padding:16px;background:#2a0f0f;border:2px solid #fbbf24;border-radius:16px;text-align:left}
 .vishleshanam h4{color:#fbbf24;font-size:21px;margin:6px 0}
-.chat-box{margin:20px 0;padding:18px;background:#160b2b;border:3px solid #7c3aed;border-radius:20px;text-align:left}
+.chat-box{margin:20px 0;padding:18px;background:#200a0a;border:3px solid #b45309;border-radius:20px;text-align:left}
 .chat-box h3{text-align:center}
 .chat-msg{margin:10px 0;padding:12px 14px;border-radius:14px;line-height:1.9;font-weight:bold;white-space:pre-wrap}
 .chat-user{background:#7f1d1d;color:#fff8ec;text-align:right}
-.chat-ai{background:#241243;color:#fef3c7;border:2px solid #b45309}
+.chat-ai{background:#331111;color:#fef3c7;border:2px solid #b45309}
 .chat-row{display:flex;gap:8px}
 .chat-row input{flex:1}
 @media(max-width:700px){.astro-page h1{font-size:44px}.cell{min-height:68px;font-size:12px}.chat-row{flex-direction:column}}
@@ -220,6 +220,57 @@ section("⚠️ నీచ స్థానంలో ఉన్న గ్రహా�
 section("🏛️ కేంద్ర స్థానాలు (1,4,7,10) లో ఉన్న గ్రహాలు",kendra,"జీవితంలో ముఖ్యమైన ప్రభావం చూపిస్తాయి, ఆ భావం ఫలితం బలంగా ఉంటుంది.","కేంద్రంలో గ్రహం లేదు.")+
 section("🔺 కోణ స్థానాలు (1,5,9) లో ఉన్న గ్రహాలు",kona,"అదృష్టం, పుణ్య ఫలం, జ్ఞానం వైపు తీసుకెళ్తాయి.","కోణంలో గ్రహం లేదు.");
 }
+const dashaSeq=[["Ketu",7],["Venus",20],["Sun",6],["Moon",10],["Mars",7],["Rahu",18],["Jupiter",16],["Saturn",19],["Mercury",17]];
+function subPeriods(start,end,firstLord){
+let idx=dashaSeq.findIndex(s=>s[0]===firstLord);
+let total=end-start,cursor=new Date(start),out=[];
+for(let j=0;j<9;j++){
+let [lord,years]=dashaSeq[(idx+j)%9];
+let e=new Date(cursor.getTime()+total*years/120);
+out.push({lord,start:new Date(cursor),end:e});
+cursor=e;
+}
+return out;
+}
+function fmtDT(d){
+return d.toLocaleDateString("en-IN",{day:"2-digit",month:"2-digit",year:"numeric"})+" "+
+d.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"});
+}
+function dashaLevelsHTML(cur,curAntar,P){
+if(!cur||!curAntar)return "";
+let now=new Date();
+let vida=subPeriods(curAntar.start,curAntar.end,curAntar.lord).find(x=>now>=x.start&&now<x.end);
+let sukshma=vida?subPeriods(vida.start,vida.end,vida.lord).find(x=>now>=x.start&&now<x.end):null;
+let levels=[["మహాదశ",cur],["అంతర్దశ",curAntar],["విదశ",vida],["సూక్ష్మ దశ",sukshma]];
+return `<h3>🕰️ ఇప్పుడు నడుస్తున్న దశలు</h3>`+levels.filter(l=>l[1]).map(l=>{
+let p=P[l[1].lord];
+return `<div class="vishleshanam"><h4>${l[0]}: ${G(l[1].lord)}</h4>
+<p>📅 ${fmtDT(l[1].start)} నుంచి ${fmtDT(l[1].end)} వరకు</p>
+<p>${p?R(p.sign)+" లో, "+p.house+"వ భావంలో, "+dignity(p).t+", "+sthanaType(p.house)+".":""}</p>
+<p>ఫలితం: ${dashaText[LANG][l[1].lord]}</p>
+<p>🪔 పరిహారం: ${pariharaText[LANG][l[1].lord]}</p></div>`;
+}).join("");
+}
+function gocharaHTML(today,d){
+let moonIdx=signs.indexOf(d.moon.sign),lagnaIdx=signs.indexOf(d.lagna.sign);
+const goodHouses={Sun:[3,6,10,11],Moon:[1,3,6,7,10,11],Mars:[3,6,11],Mercury:[2,4,6,8,10,11],Jupiter:[2,5,7,9,11],Venus:[1,2,3,4,5,8,9,11,12],Saturn:[3,6,11],Rahu:[3,6,11],Ketu:[3,6,11]};
+return `<h3>🌍 గోచార ఫలితం (ఇప్పుడు గ్రహాలు)</h3>`+today.planets.map(p=>{
+let idx=signs.indexOf(p.sign);
+let fromMoon=((idx-moonIdx+12)%12)+1;
+let fromLagna=((idx-lagnaIdx+12)%12)+1;
+let good=goodHouses[p.name].includes(fromMoon);
+let special="";
+if(p.name==="Saturn"&&[12,1,2].includes(fromMoon))special="⚠️ ఏలినాటి శని నడుస్తుంది, ఓర్పు, కష్టం, కానీ స్థిరత్వం వస్తుంది.";
+if(p.name==="Saturn"&&fromMoon===8)special="⚠️ అష్టమ శని, ఆరోగ్యం, డబ్బు విషయంలో జాగ్రత్త.";
+if(p.name==="Jupiter"&&good)special="✅ గురు బలం ఉంది, మంచి పనులు మొదలు పెట్టవచ్చు.";
+if(p.name==="Jupiter"&&!good)special="🔸 గురు బలం లేదు, పెద్ద నిర్ణయాలు కొంచెం ఆగి తీసుకోండి.";
+return `<div class="vishleshanam"><h4>${G(p.name)}: ${R(p.sign)} లో</h4>
+<p>జన్మ రాశి నుంచి ${fromMoon}వ స్థానం, లగ్నం నుంచి ${fromLagna}వ స్థానం.</p>
+<p>${good?"✅ మంచి గోచారం, "+karakaText[LANG][p.name]+" విషయాల్లో అనుకూలం.":"🔸 కొంచెం ఇబ్బంది గోచారం, "+karakaText[LANG][p.name]+" విషయాల్లో ఓర్పు అవసరం."}</p>
+${special?`<p>${special}</p>`:""}
+<p>🪔 పరిహారం: ${pariharaText[LANG][p.name]}</p></div>`;
+}).join("");
+}
 async function sendAstroChat(){
 let input=document.getElementById("astroQuestion");
 let q=input.value.trim();if(!q)return;
@@ -260,6 +311,12 @@ const dashaYears={Ketu:7,Venus:20,Sun:6,Moon:10,Mars:7,Rahu:18,Jupiter:16,Saturn
 let dashaTotal=String(dashaYears[nakLord]).split("").reduce((a,b)=>a+Number(b),0);
 while(dashaTotal>9)dashaTotal=String(dashaTotal).split("").reduce((a,b)=>a+Number(b),0);
 let yd=yogaDoshaHTML(d,P,periods,birth);
+let todayChart=null;
+try{
+let td=now.toISOString().slice(0,10);
+let tt=now.toTimeString().slice(0,5);
+todayChart=await getKundli(td,tt,F.place.value);
+}catch(e){}
 let age=Math.floor((now-birth)/(365.25*24*60*60*1000));
 astroHistory=[];
 astroSummary="Peru: "+F.name.value+", Vayasu: "+age+", Lagnam: "+d.lagna.sign+", Rashi: "+d.moon.sign+", Nakshatram: "+d.moon.nakshatra+" "+d.moon.pada+"va padam, Present dasha: "+(cur?cur.lord:"")+" mahadasha, "+(curAntar?curAntar.lord+" antardasha "+fmt(curAntar.end)+" varaku":"")+". Grahalu: "+d.planets.map(p=>p.name+" "+p.sign+" "+p.house+"va bhavam, "+dignity(p).t+", "+sthanaType(p.house)+", "+(shubhaGrahalu.includes(p.name)?"shubha graham":"papa graham")).join("; ");
@@ -275,6 +332,8 @@ ${contactHTML}
 <h3>${t("navamsa")}</h3>${makeChart(d9,t("navamsa"))}
 <div class="left">
 ${vishleshanamHTML(d)}
+${dashaLevelsHTML(cur,curAntar,P)}
+${todayChart?gocharaHTML(todayChart,d):""}
 <h3>${t("grahaHead")}</h3>${grahaHTML(d,P)}
 <h3>${t("bhavaHead")}</h3>${bhavaHTML(d,P)}
 <h3>${t("dashaHead")}</h3>${dashaHTML(periods,birth,limit)}
