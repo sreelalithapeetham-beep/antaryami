@@ -8,37 +8,38 @@
 <link href="https://fonts.googleapis.com/css2?family=Suranna&family=Mandali&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body.astro-page{background:#120404;color:#fde68a;font-family:'Mandali',sans-serif;text-align:center}
-.astro-page header{max-width:1100px;margin:auto;color:#fbbf24;font-family:'Suranna',serif;font-size:36px;text-align:left}
+body.astro-page{background:#fff3d6;color:#7f1d1d;font-family:'Mandali',sans-serif;text-align:center}
+.astro-page header{max-width:1100px;margin:auto;color:#991b1b;font-family:'Suranna',serif;font-size:36px;text-align:left}
 .langbar{max-width:1100px;margin:10px auto;text-align:right}
-.astro-page .hero{max-width:900px;margin:10px auto 50px;padding:45px 30px;background:linear-gradient(160deg,#2a0a0a,#1a0505);border:2px solid #b45309;border-radius:28px;box-shadow:0 18px 40px #00000099}
+.astro-page .hero{max-width:900px;margin:10px auto 50px;padding:45px 30px;background:linear-gradient(160deg,#fffbeb,#ffedd5);border:3px solid #d97706;border-radius:28px;box-shadow:0 18px 40px #92400e55}
 .astro-page .icon{font-size:48px}
-.astro-page h1{color:#fbbf24;font-size:58px;line-height:1.35;margin:5px 0;font-family:'Suranna',serif;font-weight:normal}
-.astro-page h2{color:#f59e0b;font-family:'Suranna',serif;font-weight:normal;font-size:32px}
-.astro-page .card{max-width:680px;margin:auto;padding:32px 28px;background:#200a0a;border:2px solid #b45309;border-radius:24px;color:#fde68a}
-.astro-page label{display:block;text-align:left;color:#fcd34d;font-weight:bold;margin-top:14px;font-size:17px}
-.astro-page input,.astro-page select{width:100%;padding:14px;margin:8px 0;border:2px solid #b45309;border-radius:14px;background:#331111;color:#fff7ed;font-size:16px;font-family:'Mandali',sans-serif;font-weight:bold}
-.astro-page button{background:linear-gradient(135deg,#7c2d12,#b91c1c,#ea580c);color:#fff;font-family:'Mandali',sans-serif;padding:14px 28px;border:none;border-radius:14px;font-size:17px;cursor:pointer}
-.astro-page #result{margin-top:25px;line-height:1.8;color:#fde68a}
-.astro-page #result h3{color:#fbbf24;font-family:'Suranna',serif;font-weight:normal;font-size:27px}
-.astro-page #result p{font-weight:bold;font-size:17px;line-height:1.9;color:#fef3c7}
+.astro-page h1{color:#991b1b;font-size:58px;line-height:1.35;margin:5px 0;font-family:'Suranna',serif;font-weight:normal}
+.astro-page h2{color:#c2410c;font-family:'Suranna',serif;font-weight:normal;font-size:32px}
+.astro-page .card{max-width:680px;margin:auto;padding:32px 28px;background:#ffffff;border:3px solid #d97706;border-radius:24px;color:#7f1d1d}
+.astro-page label{display:block;text-align:left;color:#991b1b;font-weight:bold;margin-top:14px;font-size:17px}
+.astro-page input,.astro-page select{width:100%;padding:14px;margin:8px 0;border:2px solid #d97706;border-radius:14px;background:#fff7ed;color:#7f1d1d;font-size:16px;font-family:'Mandali',sans-serif;font-weight:bold}
+.astro-page button{background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;font-family:'Mandali',sans-serif;padding:14px 28px;border:none;border-radius:14px;font-size:17px;cursor:pointer;font-weight:bold}
+.share-btn{background:linear-gradient(135deg,#128c4a,#25D366)!important}
+.astro-page #result{margin-top:25px;line-height:1.8;color:#7f1d1d}
+.astro-page #result h3{color:#991b1b;font-family:'Suranna',serif;font-weight:normal;font-size:27px}
+.astro-page #result p{font-weight:bold;font-size:17px;line-height:1.9;color:#7f1d1d}
 .contact{margin:18px auto;padding:16px;background:linear-gradient(135deg,#b91c1c,#ea580c);border:3px solid #fbbf24;border-radius:16px;color:#fff;font-size:20px;font-weight:bold;line-height:1.7;box-shadow:0 0 22px #f59e0b}
 .contact a{color:#fff;text-decoration:none;font-size:26px}
 .wa-btn{display:inline-block;margin-top:10px;padding:12px 24px;background:#25D366;color:#fff!important;border-radius:30px;font-size:20px!important;font-weight:bold;text-decoration:none;box-shadow:0 0 16px #25D366}
 .chart{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:520px;margin:20px auto}
-.cell{border:2px solid #b45309;min-height:82px;padding:7px;font-size:14px;background:#2a0f0f;border-radius:8px;font-weight:bold;color:#fef3c7}
-.cell b{color:#f87171;display:block}
-.center{grid-column:2/4;grid-row:2/4;display:flex;align-items:center;justify-content:center;color:#fbbf24;background:#450a0a;font-size:18px;font-weight:bold}
+.cell{border:2px solid #d97706;min-height:82px;padding:7px;font-size:14px;background:#fff7ed;border-radius:8px;font-weight:bold;color:#7f1d1d}
+.cell b{color:#b91c1c;display:block}
+.center{grid-column:2/4;grid-row:2/4;display:flex;align-items:center;justify-content:center;color:#991b1b;background:#fde68a;font-size:18px;font-weight:bold}
 .left{text-align:left;margin-top:20px}
-details{margin:10px 0;border:2px solid #b45309;border-radius:12px;padding:10px;background:#2a0f0f}
-summary{color:#fbbf24;cursor:pointer;font-weight:bold}
-.vishleshanam{margin:14px 0;padding:16px;background:#2a0f0f;border:2px solid #fbbf24;border-radius:16px;text-align:left}
-.vishleshanam h4{color:#fbbf24;font-size:21px;margin:6px 0}
-.chat-box{margin:20px 0;padding:18px;background:#200a0a;border:3px solid #b45309;border-radius:20px;text-align:left}
+details{margin:10px 0;border:2px solid #d97706;border-radius:12px;padding:10px;background:#fff7ed}
+summary{color:#991b1b;cursor:pointer;font-weight:bold}
+.vishleshanam{margin:14px 0;padding:16px;background:#fffbeb;border:2px solid #d97706;border-radius:16px;text-align:left}
+.vishleshanam h4{color:#b91c1c;font-size:21px;margin:6px 0}
+.chat-box{margin:20px 0;padding:18px;background:#ffffff;border:3px solid #d97706;border-radius:20px;text-align:left}
 .chat-box h3{text-align:center}
 .chat-msg{margin:10px 0;padding:12px 14px;border-radius:14px;line-height:1.9;font-weight:bold;white-space:pre-wrap}
-.chat-user{background:#7f1d1d;color:#fff8ec;text-align:right}
-.chat-ai{background:#331111;color:#fef3c7;border:2px solid #b45309}
+.chat-user{background:#b91c1c;color:#fff;text-align:right}
+.chat-ai{background:#fff7ed;color:#7f1d1d;border:2px solid #d97706}
 .chat-row{display:flex;gap:8px}
 .chat-row input{flex:1}
 @media(max-width:700px){.astro-page h1{font-size:44px}.cell{min-height:68px;font-size:12px}.chat-row{flex-direction:column}}
@@ -48,7 +49,7 @@ summary{color:#fbbf24;cursor:pointer;font-weight:bold}
 <body class="astro-page">
 <header id="brand">అంతర్యామి</header>
 <div class="langbar">
-<select id="langSelect" onchange="setLang(this.value)" style="width:auto;padding:10px 18px;border-radius:24px;background:#7f1d1d;color:#fff;border:2px solid #fbbf24;font-size:17px;font-weight:bold">
+<select id="langSelect" onchange="setLang(this.value)" style="width:auto;padding:10px 18px;border-radius:24px;background:#b91c1c;color:#fff;border:2px solid #d97706;font-size:17px;font-weight:bold">
 <option value="te">తెలుగు</option><option value="en">English</option><option value="hi">हिन्दी</option>
 <option value="ta">தமிழ்</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option>
 <option value="bn">বাংলা</option><option value="mr">मराठी</option>
@@ -201,7 +202,13 @@ if(P.Saturn.house===7)doshas.push([Y[14],Y[15],["Saturn"],"Saturn"]);
 d.planets.forEach(p=>{if(debil[p.name]===p.sign)doshas.push([G(p.name)+" "+Y[16],G(p.name)+" "+Y[17],[p.name],p.name]);});
 return{yHtml:yogas.length?yogas.map(y=>`<p>✅ <b>${y[0]}:</b> ${y[1]}<br>${t("fruitTime")}: ${whenPlanet(periods,birth,y[2])}</p>`).join(""):`<p>${t("noYoga")}</p>`,
 dHtml:doshas.length?doshas.map(y=>`<p>🔸 <b>${y[0]}:</b> ${y[1]}<br>${t("hardTime")}: ${whenPlanet(periods,birth,y[2])}<br>🪔 ${t("parihara")}: ${pariharaText[LANG][y[3]]}</p>`).join(""):`<p>${t("noDosha")}</p>`};}
-let astroSummary="",astroHistory=[];
+let astroSummary="",astroHistory=[],shareText="";
+async function shareJatakam(){
+if(navigator.share){
+try{await navigator.share({title:"జ్యోతిష దర్శిని | అంతర్యామి",text:shareText,url:location.href});return;}catch(e){}
+}
+window.open("https://wa.me/?text="+encodeURIComponent(shareText+"\n"+location.href),"_blank");
+}
 const shubhaGrahalu=["Jupiter","Venus","Mercury","Moon"];
 function vishleshanamHTML(d){
 let uccha=d.planets.filter(p=>exalt[p.name]===p.sign);
@@ -320,9 +327,11 @@ todayChart=await getKundli(td,tt,F.place.value);
 let age=Math.floor((now-birth)/(365.25*24*60*60*1000));
 astroHistory=[];
 astroSummary="Peru: "+F.name.value+", Vayasu: "+age+", Lagnam: "+d.lagna.sign+", Rashi: "+d.moon.sign+", Nakshatram: "+d.moon.nakshatra+" "+d.moon.pada+"va padam, Present dasha: "+(cur?cur.lord:"")+" mahadasha, "+(curAntar?curAntar.lord+" antardasha "+fmt(curAntar.end)+" varaku":"")+". Grahalu: "+d.planets.map(p=>p.name+" "+p.sign+" "+p.house+"va bhavam, "+dignity(p).t+", "+sthanaType(p.house)+", "+(shubhaGrahalu.includes(p.name)?"shubha graham":"papa graham")).join("; ");
+shareText="🪔 "+F.name.value+" గారి జాతకం\n🌟 నక్షత్రం: "+N(d.moon.nakshatra)+" "+d.moon.pada+"వ పాదం\n🌙 రాశి: "+R(d.moon.sign)+"\n⬆️ లగ్నం: "+R(d.lagna.sign)+"\n🕰️ ప్రస్తుత దశ: "+(cur?G(cur.lord)+" మహాదశ":"")+(curAntar?" - "+G(curAntar.lord)+" అంతర్దశ ("+fmt(curAntar.end)+" వరకు)":"")+"\n\nమీ జాతకం కూడా చూసుకోండి, జ్యోతిష దర్శిని, అంతర్యామి";
 result.innerHTML=`<h3>🪔 ${F.name.value}${t("chartOf")}</h3>
 <p>${t(F.gender.value)} | ${F.dob.value} | ${F.time.value} | ${F.place.value}</p>
 <button onclick="window.print()">${t("pdf")}</button>
+<button class="share-btn" onclick="shareJatakam()">📤 Share చేయండి</button>
 ${contactHTML}
 <p>🌟 ${t("nakshatra")}: <b>${N(d.moon.nakshatra)}</b> ${d.moon.pada}${t("pada")}</p>
 <p>🌙 ${t("rashi")}: <b>${R(d.moon.sign)}</b> | ⬆️ ${t("lagna")}: <b>${R(d.lagna.sign)}</b></p>
@@ -363,7 +372,8 @@ ${todayChart?gocharaHTML(todayChart,d):""}
 <button onclick="sendAstroChat()">అడగండి</button>
 </div></div>
 ${contactHTML}
-<button onclick="window.print()">${t("pdf")}</button></div>`;
+<button onclick="window.print()">${t("pdf")}</button>
+<button class="share-btn" onclick="shareJatakam()">📤 Share చేయండి</button></div>`;
 result.scrollIntoView({behavior:"smooth"});
 }catch(err){result.innerHTML="<p>"+t("placeError")+"</p>";}
 });
