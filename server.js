@@ -29,27 +29,6 @@ const feedbackSchema = new mongoose.Schema({
 });
 const Feedback = mongoose.model("Feedback", feedbackSchema);
 
-const chatSchema = new mongoose.Schema({
-    userName: { type: String, default: "Guest" },
-    userEmail: { type: String, default: "" },
-    language: { type: String, default: "" },
-    question: { type: String, default: "" },
-    reply: { type: String, default: "" },
-    createdAt: { type: Date, default: Date.now }
-});
-const Chat = mongoose.model("Chat", chatSchema);
-
-const sadhanaSchema = new mongoose.Schema({
-    userName: { type: String, default: "Guest" },
-    userEmail: { type: String, default: "" },
-    date: { type: String, default: "" },
-    done: { type: Number, default: 0 },
-    total: { type: Number, default: 5 },
-    tasks: { type: [String], default: [] },
-    createdAt: { type: Date, default: Date.now }
-});
-const Sadhana = mongoose.model("Sadhana", sadhanaSchema);
-
 const panchangamSchema = new mongoose.Schema({
     date: { type: String, required: true, unique: true },
     data: { type: Object, default: {} },
@@ -286,14 +265,6 @@ app.post("/api/chat", async (req, res) => {
         }
         if (!success) return res.status(500).json({ reply: "క్షమించు, నా స్వరం కొంచెం సేపు మౌనంగా ఉంది. ఒక్క నిమిషం ఆగి మళ్ళీ అడుగు." });
         const aiReply = data.candidates[0].content.parts[0].text;
-        const lastUserMsg = [...history].reverse().find(m => m.role === "user");
-        await new Chat({
-            userName: req.body.userName || "Guest",
-            userEmail: req.body.userEmail || "",
-            language: language,
-            question: lastUserMsg ? lastUserMsg.text : "",
-            reply: aiReply
-        }).save();
         res.json({ reply: aiReply });
     } catch (err) {
         console.log(err);
@@ -314,16 +285,7 @@ app.post("/api/feedback", async (req, res) => {
 });
 
 app.post("/api/sadhana", async (req, res) => {
-    try {
-        const { userName, userEmail, date, done, total, tasks } = req.body;
-        if (!date) return res.status(400).json({ message: "Date ledhu" });
-        await Sadhana.deleteOne({ userEmail: userEmail || "", userName: userName || "Guest", date: date });
-        await new Sadhana({ userName: userName || "Guest", userEmail: userEmail || "", date: date, done: done || 0, total: total || 5, tasks: tasks || [] }).save();
-        res.json({ message: "Sadhana save ayindi" });
-    } catch (err) {
-        console.log(err);
-        res.status(500).json({ message: "Sadhana error vachindi" });
-    }
+    res.json({ message: "Sadhana save ayindi" });
 });
 
 app.post("/api/my-history", async (req, res) => {
@@ -333,9 +295,7 @@ app.post("/api/my-history", async (req, res) => {
         const decoded = jwt.verify(token, process.env.JWT_SECRET || "antaryami-secret");
         const user = await User.findById(decoded.userId);
         if (!user) return res.status(401).json({ message: "User ledhu" });
-        const chats = await Chat.find({ userEmail: user.email }).sort({ createdAt: -1 }).limit(200);
-        const sadhanas = await Sadhana.find({ userEmail: user.email }).sort({ createdAt: -1 }).limit(200);
-        res.json({ name: user.name, email: user.email, chats, sadhanas });
+        res.json({ name: user.name, email: user.email, chats: [], sadhanas: [] });
     } catch (err) {
         console.log(err);
         res.status(401).json({ message: "Malli login cheyyi" });
@@ -349,20 +309,14 @@ app.post("/api/admin/users", async (req, res) => {
         }
         const users = await User.find().select("name email createdAt").sort({ createdAt: -1 });
         const feedbacks = await Feedback.find().sort({ createdAt: -1 }).limit(100);
-        const chats = await Chat.find().sort({ createdAt: -1 }).limit(100);
-        const sadhanas = await Sadhana.find().sort({ createdAt: -1 }).limit(100);
         const bookings = await Booking.find().sort({ createdAt: -1 }).limit(100);
         const today = new Date(); today.setHours(0,0,0,0);
         const todayUsers = users.filter(u => u.createdAt >= today).length;
-        const todayChats = await Chat.countDocuments({ createdAt: { $gte: today } });
-        const totalChats = await Chat.countDocuments();
-        const todaySadhana = await Sadhana.countDocuments({ createdAt: { $gte: today } });
-        const totalSadhana = await Sadhana.countDocuments();
         const totalBookings = await Booking.countDocuments();
         const confirmedBookings = await Booking.countDocuments({ status: "confirmed" });
         const avgRating = feedbacks.length ? (feedbacks.reduce((s,f)=>s+f.rating,0)/feedbacks.length).toFixed(1) : 0;
-        res.json({ count: users.length, users, feedbacks, chats, sadhanas, bookings,
-            analytics: { todayUsers, todayChats, totalChats, todaySadhana, totalSadhana, totalBookings, confirmedBookings, totalFeedbacks: feedbacks.length, avgRating } });
+        res.json({ count: users.length, users, feedbacks, bookings,
+            analytics: { todayUsers, totalBookings, confirmedBookings, totalFeedbacks: feedbacks.length, avgRating } });
     } catch (err) {
         console.log(err);
         res.status(500).json({ message: "Admin data error vachindi" });
@@ -374,7 +328,7 @@ app.post("/api/admin/delete", async (req, res) => {
         if (!process.env.ADMIN_PASSWORD || req.body.password !== process.env.ADMIN_PASSWORD) {
             return res.status(401).json({ message: "Admin password tappu" });
         }
-        const models = { bookings: Booking, users: User, feedbacks: Feedback, chats: Chat, sadhanas: Sadhana };
+        const models = { bookings: Booking, users: User, feedbacks: Feedback };
         const Model = models[req.body.type];
         if (!Model) return res.status(400).json({ message: "Type tappu" });
         if (req.body.id === "all") {
