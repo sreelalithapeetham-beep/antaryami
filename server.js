@@ -2,6 +2,7 @@ const express = require("express");
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
 require("dotenv").config();
 
 const app = express();
@@ -51,6 +52,8 @@ const bookingSchema = new mongoose.Schema({
     sankalpam: { type: String, default: "" },
     amount: { type: Number, default: 99 },
     status: { type: String, default: "pending" },
+    paymentId: { type: String, default: "" },
+    orderId: { type: String, default: "" },
     createdAt: { type: Date, default: Date.now }
 });
 const Booking = mongoose.model("Booking", bookingSchema);
@@ -190,17 +193,52 @@ app.get("/api/panchangam", async (req, res) => {
     }
 });
 
-app.post("/api/booking", async (req, res) => {
+app.post("/api/create-order", async (req, res) => {
     try {
         const { date, puja, gotram, peru, nakshatram, family, phone, sankalpam } = req.body;
         if (!gotram || !peru || !phone) {
             return res.status(400).json({ message: "Gotram, peru, phone tappakunda ivvandi" });
         }
-        await new Booking({ date, puja, gotram, peru, nakshatram, family, phone, sankalpam }).save();
-        res.json({ message: "Booking save ayindi" });
+        const booking = await new Booking({ date, puja, gotram, peru, nakshatram, family, phone, sankalpam }).save();
+        const auth = Buffer.from(process.env.RAZORPAY_KEY_ID + ":" + process.env.RAZORPAY_KEY_SECRET).toString("base64");
+        const response = await fetch("https://api.razorpay.com/v1/orders", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Authorization": "Basic " + auth },
+            body: JSON.stringify({
+                amount: 9900,
+                currency: "INR",
+                receipt: "puja_" + booking._id,
+                notes: { peru: peru, phone: phone, puja: puja || "", booking: "Puja " + peru + " " + phone }
+            })
+        });
+        const order = await response.json();
+        if (!response.ok) {
+            console.log("Razorpay order error:", order);
+            return res.status(500).json({ message: "Payment start kaledhu" });
+        }
+        booking.orderId = order.id;
+        await booking.save();
+        res.json({ keyId: process.env.RAZORPAY_KEY_ID, orderId: order.id, bookingId: booking._id });
     } catch (err) {
         console.log(err);
-        res.status(500).json({ message: "Booking error vachindi" });
+        res.status(500).json({ message: "Payment error vachindi" });
+    }
+});
+
+app.post("/api/verify-payment", async (req, res) => {
+    try {
+        const { bookingId, razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
+        const expected = crypto.createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
+            .update(razorpay_order_id + "|" + razorpay_payment_id)
+            .digest("hex");
+        if (expected !== razorpay_signature) {
+            return res.status(400).json({ message: "Payment verify kaledhu" });
+        }
+        await Booking.findByIdAndUpdate(bookingId, { status: "confirmed", paymentId: razorpay_payment_id });
+        res.json({ message: "Payment confirmed" });
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({ message: "Verify error vachindi" });
     }
 });
 
