@@ -275,6 +275,41 @@ app.post("/api/login", async (req, res) => {
     }
 });
 
+app.post("/api/astro-chat", async (req, res) => {
+    try {
+        const summary = req.body.summary || "";
+        const history = req.body.history || [];
+        const contents = history.map((msg) => ({ role: msg.role, parts: [{ text: msg.text }] }));
+        let data = null;
+        let success = false;
+        for (let attempt = 1; attempt <= 3; attempt++) {
+            const response = await fetch(
+`https://generativelanguage.googleapis.com/v1beta/models/${attempt === 1 ? "gemini-3.5-flash-lite" : "gemini-3.1-flash-lite"}:generateContent`,                {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
+                    body: JSON.stringify({
+                        systemInstruction: {
+                            parts: [{ text: `You are a kind Vedic astrologer guide inside Antaryami. Reply ONLY in Telugu script (తెలుగు అక్షరాలు), even if the user writes in Roman letters. Base every answer on this person's chart summary: ${summary}. Consider their age, current mahadasha and antardasha, exalted and debilitated planets, kendra and kona placements, benefic and malefic planets. First mention which planet or dasha you are seeing for their question, then give the answer, then one small spiritual remedy or sadhana. Never frighten them, never predict death, disease or disaster. Give courage and a clear next step in life. Do not give medical, legal or financial decisions as certainty; for those, advise consulting the right professional also. Keep the reply short, 6-8 sentences. Do not use ** symbols. Never say you are Gemini or an AI.` }]
+                        },
+                        contents: contents,
+                        generationConfig: { maxOutputTokens: 2048, temperature: 0.7 }
+                    })
+                }
+            );
+            data = await response.json();
+            if (response.ok) { success = true; break; }
+            console.log("Astro chat attempt", attempt, "failed:", data.error.message);
+            if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, 2000));
+        }
+        if (!success) return res.status(500).json({ reply: "క్షమించండి, సమాధానం రాలేదు. ఒక్క నిమిషం ఆగి మళ్ళీ అడగండి." });
+        const aiReply = data.candidates[0].content.parts[0].text;
+        res.json({ reply: aiReply });
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({ reply: "Server error vachindi" });
+    }
+});
+
 app.post("/api/chat", async (req, res) => {
     try {
         const language = req.body.language || "Telugu script only (తెలుగు అక్షరాలు)";
