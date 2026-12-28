@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>పూజ బుకింగ్ | అంతర్యామి</title>
+<link href="https://fonts.googleapis.com/css2?family=Suranna&family=Mandali&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{background:#fff3d6;color:#4a1710;font-family:'Mandali',sans-serif;margin:0;padding:20px}
+.box{max-width:720px;margin:30px auto;background:linear-gradient(160deg,#fff8ec,#ffe4c7);border:3px solid #d97706;border-radius:24px;padding:28px;box-shadow:0 18px 40px #9a341226}
+h1{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;text-align:center;font-size:38px;margin:0 0 10px}
+.details{text-align:center;font-weight:bold;line-height:1.9;font-size:17px}
+.price{color:#b91c1c;font-size:26px}
+input,select,textarea{width:100%;padding:14px;border:2px solid #fdba74;border-radius:14px;font-size:17px;font-family:'Mandali',sans-serif;margin:9px 0;background:#fff}
+button{width:100%;padding:15px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border:none;border-radius:14px;font-size:18px;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif;margin-top:10px}
+#msg{text-align:center;font-weight:bold;color:#b91c1c;margin-top:14px;line-height:1.8}
+a{color:#b91c1c;font-weight:bold;text-decoration:none}
+</style>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="api.js"></script>
+</head>
+<body>
+<div class="box">
+<p><a href="index.html">← Home</a></p>
+<h1 id="poojaTitle">పూజ తెస్తున్నాం...</h1>
+<div class="details" id="poojaDetails"></div>
+
+<input id="peru" placeholder="మీ పేరు *">
+<input id="gotram" placeholder="గోత్రం">
+<input id="nakshatram" placeholder="నక్షత్రం">
+<input id="phone" type="tel" placeholder="Phone number *">
+<input id="family" placeholder="కుటుంబ సభ్యుల పేర్లు">
+<textarea id="sankalpam" rows="2" placeholder="సంకల్పం / కోరిక"></textarea>
+<div id="dateBox"></div>
+
+<button id="payBtn" onclick="bookPooja()">🪔 బుక్ చేసి Payment చేయండి</button>
+<div id="msg"></div>
+</div>
+
+<script>
+const poojaId=new URLSearchParams(location.search).get("id");
+let pooja=null;
+function esc(t){const d=document.createElement("div");d.textContent=t||"";return d.innerHTML;}
+
+async function loadPooja(){
+try{
+const res=await fetch("/api/poojas");
+const data=await res.json();
+pooja=(data.poojas||[]).find(p=>p._id===poojaId);
+if(!pooja){document.getElementById("poojaTitle").textContent="పూజ కనిపించలేదు";return;}
+document.getElementById("poojaTitle").textContent="🔔 "+pooja.title;
+const typeName={nithya:"🪔 నిత్య పూజ",special:"🌺 ప్రత్యేక పూజ",personal:"🙏 వ్యక్తిగత పూజ"};
+document.getElementById("poojaDetails").innerHTML=
+esc(typeName[pooja.type]||"")+"<br>"+
+(pooja.time?"⏰ "+esc(pooja.time)+"<br>":"")+
+(pooja.description?esc(pooja.description)+"<br>":"")+
+(pooja.samagri?"🧺 Samagri: "+esc(pooja.samagri)+"<br>":"")+
+(pooja.dakshina?"🙏 "+esc(pooja.dakshina)+"<br>":"")+
+"<span class='price'>₹"+esc(pooja.price)+"</span>";
+if(pooja.dates&&pooja.dates.length){
+document.getElementById("dateBox").innerHTML="<select id='date'>"+pooja.dates.map(d=>"<option value='"+esc(d)+"'>📅 "+esc(d)+"</option>").join("")+"</select>";
+}else{
+document.getElementById("dateBox").innerHTML="<input id='date' type='date'>";
+}
+}catch(e){document.getElementById("msg").textContent="Pooja load kaledhu, refresh cheyyandi";}
+}
+
+async function bookPooja(){
+const msg=document.getElementById("msg");
+const body={
+poojaId:poojaId,
+peru:document.getElementById("peru").value.trim(),
+gotram:document.getElementById("gotram").value.trim(),
+nakshatram:document.getElementById("nakshatram").value.trim(),
+phone:document.getElementById("phone").value.trim(),
+family:document.getElementById("family").value.trim(),
+sankalpam:document.getElementById("sankalpam").value.trim(),
+date:document.getElementById("date")?document.getElementById("date").value:""
+};
+if(!body.peru||!body.phone){msg.textContent="Peru mariyu phone number ivvandi";return;}
+msg.textContent="Wait cheyyandi, payment open avthundi...";
+try{
+const res=await fetch("/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+const data=await res.json();
+if(!res.ok){msg.textContent=data.message||"Payment start kaledhu";return;}
+const rzp=new Razorpay({
+key:data.keyId,
+amount:data.amount,
+currency:"INR",
+name:"అంతర్యామి",
+description:pooja?pooja.title:"Pooja Booking",
+order_id:data.orderId,
+prefill:{name:body.peru,contact:body.phone},
+theme:{color:"#b91c1c"},
+handler:async function(response){
+const vRes=await fetch("/api/verify-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+bookingId:data.bookingId,
+razorpay_order_id:response.razorpay_order_id,
+razorpay_payment_id:response.razorpay_payment_id,
+razorpay_signature:response.razorpay_signature
+})});
+const vData=await vRes.json();
+msg.innerHTML=vRes.ok?"✅ Mee pooja booking confirm ayindi! Ammavari anugraham meeku kalugugaka 🪔":(vData.message||"Payment verify kaledhu");
+}
+});
+rzp.open();
+}catch(e){msg.textContent="Server error vachindi, malli try cheyyandi";}
+}
+loadPooja();
+</script>
+</body>
+</html>
