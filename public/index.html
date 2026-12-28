@@ -49,7 +49,14 @@ body.home-page{background:#fff3d6;color:#4a1710;text-align:left;font-family:'Man
 .card p{color:#431407;font-size:15px;font-weight:bold}
 .icon{width:64px;height:64px;margin:0 auto 14px;background:#ffffffcc;border:2px solid #ffffff;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 18px #00000022;font-size:34px}
 .card button{padding:10px 18px;font-size:14px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border:none;border-radius:12px;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif}
-.feedback-box{display:none;max-width:760px;margin:0 auto 45px;padding:28px 24px;background:linear-gradient(160deg,#fff8ec,#fef3c7);border:3px solid #d97706;border-radius:24px;text-align:center;box-shadow:0 14px 30px #9a341222}
+.poojas-wrap{max-width:1400px;margin:auto;padding:10px 25px 50px}
+.poojas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pooja-card{background:linear-gradient(160deg,#fff8ec,#ffe4c7);border:2px solid #d97706;border-radius:20px;padding:22px;box-shadow:0 14px 30px #9a341222;font-weight:bold;line-height:1.8}
+.pooja-card h3{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;font-size:27px;margin:0 0 8px}
+.pooja-card .price{color:#b91c1c;font-size:22px}
+.pooja-card button{width:100%;margin-top:12px;padding:13px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border:none;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif}
+@media(max-width:900px){.poojas-grid{grid-template-columns:1fr}}
+  .feedback-box{display:none;max-width:760px;margin:0 auto 45px;padding:28px 24px;background:linear-gradient(160deg,#fff8ec,#fef3c7);border:3px solid #d97706;border-radius:24px;text-align:center;box-shadow:0 14px 30px #9a341222}
 .feedback-box h2{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;font-size:34px}
 .stars{font-size:42px;cursor:pointer;color:#d6c7a8;letter-spacing:6px}
 .stars span.on{color:#f59e0b}
@@ -146,7 +153,8 @@ body.home-page{background:#fff3d6;color:#4a1710;text-align:left;font-family:'Man
 <div class="card" onclick="location.href='muhurtham.html'"><div class="icon">📅</div><h3 id="card8Title">శుభ ముహూర్తాలు</h3><p id="card8Text">తారాబలం, చంద్రబలంతో శుభకార్యాలకు మంచి ముహూర్తాలు తెలుసుకో.</p><br><button class="startBtn">ప్రారంభించండి →</button></div>
 <div class="card" onclick="location.href='sadhana.html'"><div class="icon">🌿</div><h3 id="card6Title">సాధనా పథం</h3><p id="card6Text">రోజువారీ ఆత్మవిచారణ, సేవ, సాధనతో ముందుకు సాగు.</p><br><button class="startBtn">ప్రారంభించండి →</button></div>
 </section>
-
+<h2 class="journey-title">🔔 ఆన్‌లైన్ పూజలు</h2>
+<section class="poojas-wrap"><div class="poojas-grid" id="poojasGrid"></div></section>
 <section class="feedback-box" id="feedbackBox">
 <h2>⭐ మీ Feedback ఇవ్వండి</h2>
 <p>అంతర్యామి మీకు ఎలా అనిపించింది?</p>
@@ -269,6 +277,25 @@ box.textContent="ఈరోజు తిథి, నక్షత్రం, శు�
 }
 }
 loadPanchangamSummary();
+  function escP(t){const d=document.createElement("div");d.textContent=t||"";return d.innerHTML;}
+async function loadPoojas(){
+try{
+const res=await fetch("/api/poojas");
+const data=await res.json();
+const list=data.poojas||[];
+const typeName={nithya:"🪔 నిత్య పూజ",special:"🌺 ప్రత్యేక పూజ",personal:"🙏 వ్యక్తిగత పూజ"};
+document.getElementById("poojasGrid").innerHTML=list.length?list.map(p=>
+"<div class='pooja-card'><h3>"+escP(p.title)+"</h3>"+
+"<div>"+(typeName[p.type]||"")+"</div>"+
+(p.time?"<div>⏰ "+escP(p.time)+"</div>":"")+
+(p.dates&&p.dates.length?"<div>📅 "+escP(p.dates.join(", "))+"</div>":"")+
+(p.description?"<div>"+escP(p.description)+"</div>":"")+
+"<div class='price'>₹"+escP(p.price)+"</div>"+
+"<button onclick=\"location.href='puja.html?id="+p._id+"'\">పూజ బుక్ చేయండి →</button></div>"
+).join(""):"<p>త్వరలో పూజలు వస్తాయి</p>";
+}catch(e){}
+}
+loadPoojas();
 </script>
 <script>
 (function(){
