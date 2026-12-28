@@ -6,7 +6,14 @@ const crypto = require("crypto");
 require("dotenv").config();
 
 const app = express();
-
+app.use((req,res,next)=>{
+const allowed=["https://antaryami-1.onrender.com","https://sreelalithapeetham.com","https://www.sreelalithapeetham.com"];
+if(allowed.includes(req.headers.origin))res.header("Access-Control-Allow-Origin",req.headers.origin);
+res.header("Access-Control-Allow-Headers","Content-Type, Authorization");
+res.header("Access-Control-Allow-Methods","GET, POST, PUT, DELETE, OPTIONS");
+if(req.method==="OPTIONS")return res.sendStatus(204);
+next();
+});
 app.use(express.json({ limit: "10mb" }));
 app.use(express.static("public"));
 
