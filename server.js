@@ -7,7 +7,7 @@ require("dotenv").config();
 
 const app = express();
 app.use((req,res,next)=>{
-const allowed=["https://antaryami-1.onrender.com","https://sreelalithapeetham.com","https://www.sreelalithapeetham.com"];
+const allowed=["https://antaryami-1.onrender.com","https://antaryami-2026.onrender.com","https://sreelalithapeetham.com","https://www.sreelalithapeetham.com"];
 if(allowed.includes(req.headers.origin))res.header("Access-Control-Allow-Origin",req.headers.origin);
 res.header("Access-Control-Allow-Headers","Content-Type, Authorization");
 res.header("Access-Control-Allow-Methods","GET, POST, PUT, DELETE, OPTIONS");
