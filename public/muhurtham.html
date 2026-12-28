@@ -416,6 +416,18 @@ document.getElementById("patram").scrollIntoView({behavior:"smooth"});
 }
 </script>
 <script>
+function goodTimeOnDay(d){
+for(let mins=6*60;mins<=12*60;mins+=10){
+let date=new Date(d.getFullYear(),d.getMonth(),d.getDate(),Math.floor(mins/60),mins%60);
+if(!badTime(date)){
+let pl=planetLons(date);
+return{date:date,nak:Math.floor(pl.Moon/(360/27))%27,lagna:Math.floor(lagnaLon(date,placeLat,placeLon)/30)%12};
+}
+}
+return null;
+}
+</script>
+<script>
 function showNamakaranam(){
 const result=document.getElementById("result");
 let birth=new Date(document.getElementById("babyBirth").value);
@@ -458,8 +470,7 @@ let cards="";
 if(when==="days"){
 cards=[11,21,29].map(day=>{
 let d=new Date(birth);d.setDate(d.getDate()+day-1);
-let best=bestInRange(d,d,6,12,"namakaranam",[persons[2]],true);
-return `<div class="muh-card">
+let best=goodTimeOnDay(d);return `<div class="muh-card">
 <div class="date">${day}వ రోజు</div>
 <p>${best?fmtDate(best.date):fmtDate(d)}</p>
 <p>${best?"✅ వర్జ్యం, దుర్ముహూర్తం లేని సమయం":"⚠️ ఈ రోజు మంచి సమయం దొరకలేదు, పెద్దవారిని అడగండి"}</p>
