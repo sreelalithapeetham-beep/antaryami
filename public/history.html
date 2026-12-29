@@ -21,8 +21,9 @@ h1{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;text-align:cente
 .head h3{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;font-size:27px;margin:0;line-height:1.3}
 .badge{white-space:nowrap;padding:6px 12px;border-radius:999px;color:#fff;font-size:14px}
 .ok{background:#15803d}.wait{background:#d97706}
-.details{display:none;background:#ffffff99;border-radius:14px;padding:16px;margin-top:14px;line-height:1.9}
+.details{display:none;background:#ffffff99;border-radius:14px;padding:16px;margin-top:14px;line-height:1.9;white-space:pre-wrap}
 .details.open{display:block}
+.q{color:#7c2d12}.when{color:#5b3a2e;font-size:15px}
 .video{margin-top:12px}.video iframe{width:100%;aspect-ratio:16/9;border:none;border-radius:14px}
 .video-btn{display:block;text-align:center;padding:13px;background:#dc2626;color:#fff;border-radius:14px;margin-top:12px}
 .locked{margin-top:12px;background:#fef3c7;border:2px dashed #d97706;border-radius:12px;padding:12px;text-align:center}
@@ -31,12 +32,12 @@ h1{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;text-align:cente
 @media(max-width:750px){.services{grid-template-columns:repeat(2,1fr)}h1{font-size:36px}}
 </style><script src="api.js"></script></head>
 <body><div class="wrap">
-<p><a href="index.html">← Home</a> &nbsp; <a href="poojalu.html">🪔 Poojalu</a></p>
+<p><a href="index.html">← Home</a> &nbsp; <a href="poojalu.html">🪔 Poojalu</a> &nbsp; <a href="chat.html">💬 అంతర్మిత్రుడు</a></p>
 <h1>📜 నా History</h1><p class="sub">మీరు వాడిన services అన్నీ ఇక్కడే ఉంటాయి</p>
 
 <section class="services">
 <div class="service active" id="svc-poojalu" onclick="showService('poojalu')"><div class="icon">🪔</div><h3>నా పూజలు</h3></div>
-<div class="service" id="svc-chat" onclick="showService('chat')"><div class="icon">💬</div><h3>అంతర్యామి</h3></div>
+<div class="service" id="svc-chat" onclick="showService('chat')"><div class="icon">💬</div><h3>అంతర్మిత్రుడు</h3></div>
 <div class="service" id="svc-astro" onclick="showService('astro')"><div class="icon">🔮</div><h3>జ్యోతిష్యం</h3></div>
 <div class="service" id="svc-panchangam" onclick="showService('panchangam')"><div class="icon">📅</div><h3>పంచాంగం</h3></div>
 </section>
@@ -46,15 +47,22 @@ h1{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;text-align:cente
 </div>
 <script>
 let bookings=[];
-const titles={poojalu:"🪔 నా పూజలు",chat:"💬 అంతర్యామి Chats",astro:"🔮 జ్యోతిష్యం",panchangam:"📅 పంచాంగం"};
+const titles={poojalu:"🪔 నా పూజలు",chat:"💬 అంతర్మిత్రుడు Chats",astro:"🔮 జ్యోతిష్యం",panchangam:"📅 పంచాంగం"};
+const serviceLinks={chat:["chat.html","💬 అంతర్మిత్రుడుతో మాట్లాడండి"],astro:["astrology.html","🔮 జ్యోతిష్యం చూడండి"],panchangam:["panchangam.html","📅 ఈరోజు పంచాంగం"]};
 function esc(t){const d=document.createElement("div");d.textContent=t||"";return d.innerHTML;}
+function userBody(){
+let profile={};try{profile=JSON.parse(localStorage.getItem("antaryami-profile")||"{}")}catch(e){}
+return{token:localStorage.getItem("token")||"",email:localStorage.getItem("email")||profile.email||"",phone:profile.phone||localStorage.getItem("phone")||""};
+}
 function dateNice(d){
 if(!d)return "-";
-const parts=String(d).split(" to ");
-return parts.map(x=>{
+return String(d).split(" to ").map(x=>{
 const dt=new Date(x+"T00:00:00");
 return isNaN(dt)?x:dt.toLocaleDateString("te-IN",{day:"numeric",month:"long",year:"numeric"});
 }).join(" నుంచి ");
+}
+function whenText(d){
+return d?new Date(d).toLocaleString("en-IN",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:true}):"";
 }
 function videoHtml(b){
 if(b.status!=="confirmed")return "<div class='locked'>🔒 Payment confirm అయ్యాక Video ఇక్కడ వస్తుంది</div>";
@@ -63,9 +71,7 @@ const m=String(b.videoUrl).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/|
 if(m)return "<div class='video'><iframe src='https://www.youtube.com/embed/"+m[1]+"' allowfullscreen loading='lazy'></iframe></div>";
 return "<a class='video-btn' href='"+esc(b.videoUrl)+"' target='_blank'>▶️ పూజ Video చూడండి</a>";
 }
-function toggle(id){
-document.getElementById("d-"+id).classList.toggle("open");
-}
+function toggle(id){document.getElementById("d-"+id).classList.toggle("open");}
 function renderPoojalu(){
 const box=document.getElementById("list");
 if(!bookings.length){
@@ -94,23 +100,47 @@ videoHtml(b)+
 "</div></div>";
 }).join("");
 }
+async function renderServiceHistory(service){
+const box=document.getElementById("list");
+box.innerHTML="<div class='empty'>తెస్తున్నాం...</div>";
+try{
+const body=userBody();body.service=service;
+const res=await fetch("/api/my-service-history",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+const data=await res.json();
+if(!res.ok){
+box.innerHTML="<div class='empty'>History చూడాలంటే ముందు login చేయండి 🙏<br><a class='btn' href='login.html'>Login →</a></div>";
+return;
+}
+const items=data.items||[];
+if(!items.length){
+box.innerHTML="<div class='empty'>ఇంకా history లేదు 🪔<br><a class='btn' href='"+serviceLinks[service][0]+"'>"+serviceLinks[service][1]+" →</a></div>";
+return;
+}
+box.innerHTML=items.map(it=>{
+const title=service==="panchangam"?"📅 "+dateNice(it.date||it.question):esc((it.question||"").slice(0,60));
+return "<div class='card'>"+
+"<div class='head' onclick=\"toggle('"+it._id+"')\"><h3>"+title+"</h3></div>"+
+"<div class='when'>🕐 "+esc(whenText(it.createdAt))+"</div>"+
+"<div class='details' id='d-"+it._id+"'>"+
+(it.question?"<div class='q'>🙏 మీరు: "+esc(it.question)+"</div>":"")+
+(it.reply?"<div>🪔 "+esc(it.reply)+"</div>":"")+
+(service==="panchangam"&&it.date?"<a class='btn' href='panchangam.html?date="+esc(it.date)+"'>📅 ఆ రోజు పంచాంగం చూడండి →</a>":"")+
+"</div></div>";
+}).join("");
+}catch(e){
+box.innerHTML="<div class='empty'>History load కాలేదు, refresh చేయండి</div>";
+}
+}
 function showService(s){
 document.querySelectorAll(".service").forEach(x=>x.classList.remove("active"));
 document.getElementById("svc-"+s).classList.add("active");
 document.getElementById("listTitle").textContent=titles[s];
-if(s==="poojalu"){renderPoojalu();return;}
-const links={chat:["chat.html","💬 అంతర్యామితో మాట్లాడండి"],astro:["astro.html","🔮 జ్యోతిష్యం చూడండి"],panchangam:["panchangam.html","📅 ఈరోజు పంచాంగం"]};
-document.getElementById("list").innerHTML="<div class='empty'>ఈ service history త్వరలో ఇక్కడ వస్తుంది 🪔<br><a class='btn' href='"+links[s][0]+"'>"+links[s][1]+" →</a></div>";
+if(s==="poojalu")renderPoojalu();
+else renderServiceHistory(s);
 }
 async function loadHistory(){
-let profile={};try{profile=JSON.parse(localStorage.getItem("antaryami-profile")||"{}")}catch(e){}
-const body={
-token:localStorage.getItem("token")||"",
-email:localStorage.getItem("email")||profile.email||"",
-phone:profile.phone||localStorage.getItem("phone")||""
-};
 try{
-const res=await fetch("/api/my-bookings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+const res=await fetch("/api/my-bookings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(userBody())});
 const data=await res.json();
 if(!res.ok){
 document.getElementById("list").innerHTML="<div class='empty'>History చూడాలంటే ముందు login చేయండి 🙏<br><a class='btn' href='login.html'>Login →</a></div>";

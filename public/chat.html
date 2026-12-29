@@ -75,6 +75,8 @@ body.chat-page{background:#fff3d6;color:#4a1710;font-family:'Mandali',sans-serif
 <a href="vivaha.html">💍 వివాహ పొంతన</a>
 <a href="muhurtham.html">📅 శుభ ముహూర్తాలు</a>
 <a href="sadhana.html">🌿 సాధనా పథం</a>
+<a href="poojalu.html">🪔 పూజలు</a>
+<a href="history.html">📜 నా History</a>
 <a onclick="openFeedback()">⭐ Feedback</a>
 </div>
 </div>
@@ -271,6 +273,11 @@ body:JSON.stringify({history:history,language:language,userName:localStorage.get
 const data=await res.json();
 waitingBubble.innerText=data.reply;
 history.push({role:"model",text:data.reply});
+fetch("/api/save-history",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({token:localStorage.getItem("token")||"",email:localStorage.getItem("email")||"",phone:localStorage.getItem("phone")||"",service:"chat",question:question,reply:data.reply})
+}).catch(function(){});
 const sadhanaBox=document.getElementById("sadhanaBox");
 sadhanaBox.style.display="block";
 sadhanaBox.scrollIntoView({behavior:"smooth",block:"end"});
