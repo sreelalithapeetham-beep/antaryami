@@ -38,7 +38,7 @@ a{color:#b91c1c;font-weight:bold;text-decoration:none}
 <input id="peru" placeholder="మీ పేరు *">
 <input id="gotram" placeholder="గోత్రం">
 <input id="nakshatram" placeholder="నక్షత్రం">
-<input id="phone" type="tel" placeholder="Phone number *">
+<input id="phone" type="tel" maxlength="10" placeholder="Phone number *">
 <input id="family" placeholder="కుటుంబ సభ్యుల పేర్లు">
 <textarea id="sankalpam" rows="2" placeholder="సంకల్పం / కోరిక"></textarea>
 <div id="dateBox"></div>
@@ -55,21 +55,30 @@ let pooja=null;
 function esc(t){const d=document.createElement("div");d.textContent=t||"";return d.innerHTML;}
 
 function loadProfile(){
-const p=JSON.parse(localStorage.getItem("profile")||"{}");
-if(p.name)document.getElementById("peru").value=p.name;
-if(p.gotram)document.getElementById("gotram").value=p.gotram;
-if(p.family)document.getElementById("family").value=p.family;
-if(p.phone)document.getElementById("phone").value=p.phone;
-if(p.nakshatram)document.getElementById("nakshatram").value=p.nakshatram;
+let p={};
+try{p=JSON.parse(localStorage.getItem("antaryami-profile")||"{}")}catch(e){}
+let old={};
+try{old=JSON.parse(localStorage.getItem("profile")||"{}")}catch(e){}
+p.name=p.name||old.name||localStorage.getItem("name")||"";
+p.gotram=p.gotram||old.gotram||"";
+p.family=p.family||old.family||"";
+p.phone=p.phone||old.phone||localStorage.getItem("phone")||"";
+p.nakshatram=p.nakshatram||old.nakshatram||"";
+p.photo=p.photo||localStorage.getItem("profilePic")||"";
 
-const pic=localStorage.getItem("profilePic");
-if(pic){
+document.getElementById("peru").value=p.name;
+document.getElementById("gotram").value=p.gotram;
+document.getElementById("family").value=p.family;
+document.getElementById("phone").value=p.phone;
+document.getElementById("nakshatram").value=p.nakshatram;
+
+if(p.photo){
 const img=document.getElementById("profilePic");
-img.src=pic;
+img.src=p.photo;
 img.style.display="block";
 }
 if(p.name){
-document.getElementById("profileText").textContent="👤 "+p.name+(p.gotram?" | "+p.gotram:"");
+document.getElementById("profileText").textContent="👤 "+p.name+(p.gotram?" | "+p.gotram:"")+(p.phone?" | "+p.phone:"");
 }
 if(isRenewal){
 document.getElementById("profileText").textContent+=" | 🔄 Renewal";
@@ -106,13 +115,11 @@ function saveSubscription(body){
 const days=Number(pooja.days||pooja.duration||1);
 let start=new Date();
 const old=JSON.parse(localStorage.getItem("subscription")||"null");
-
 if(isRenewal&&old&&old.poojaId===poojaId&&new Date(old.expiry)>start){
 start=new Date(old.expiry);
 }
 const expiry=new Date(start);
 expiry.setDate(expiry.getDate()+days);
-
 localStorage.setItem("subscription",JSON.stringify({
 poojaId:poojaId,
 title:pooja.title,
@@ -140,6 +147,7 @@ days:pooja?Number(pooja.days||pooja.duration||1):1,
 renewal:isRenewal
 };
 if(!body.peru||!body.phone){msg.textContent="Peru mariyu phone number ivvandi";return;}
+if(body.phone.length!==10){msg.textContent="Phone number 10 digits undali";return;}
 msg.textContent="Wait cheyyandi, payment open avthundi...";
 try{
 const res=await fetch("/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
