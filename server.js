@@ -628,7 +628,54 @@ app.post("/api/admin/booking-status", async (req, res) => {
         res.status(500).json({ message: "Status error vachindi" });
     }
 });
+const historySchema = new mongoose.Schema({
+    userEmail: { type: String, default: "" },
+    phone: { type: String, default: "" },
+    service: { type: String, default: "chat" },
+    question: { type: String, default: "" },
+    reply: { type: String, default: "" },
+    date: { type: String, default: "" },
+    createdAt: { type: Date, default: Date.now }
+});
+const UserHistory = mongoose.model("UserHistory", historySchema);
 
+app.post("/api/save-history", async (req, res) => {
+    try {
+        const user = await userFromToken(req.body.token);
+        const email = user ? user.email : (req.body.email || "");
+        const phone = String(req.body.phone || "").replace(/\D/g, "").slice(-10);
+        if (!email && !phone) return res.json({ message: "Login ledhu, save kaledhu" });
+        await new UserHistory({
+            userEmail: email, phone: phone,
+            service: req.body.service || "chat",
+            question: req.body.question || "",
+            reply: req.body.reply || "",
+            date: req.body.date || ""
+        }).save();
+        res.json({ message: "History save ayindi" });
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({ message: "History save kaledhu" });
+    }
+});
+
+app.post("/api/my-service-history", async (req, res) => {
+    try {
+        const user = await userFromToken(req.body.token);
+        const email = user ? user.email : (req.body.email || "");
+        const phone = String(req.body.phone || "").replace(/\D/g, "").slice(-10);
+        if (!email && !phone) return res.status(401).json({ message: "Login cheyyandi" });
+        const or = [];
+        if (email) or.push({ userEmail: email });
+        if (phone) or.push({ phone: phone });
+        const items = await UserHistory.find({ $or: or, service: req.body.service || "chat" })
+            .sort({ createdAt: -1 }).limit(100);
+        res.json({ items });
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({ message: "History load kaledhu" });
+    }
+});
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
