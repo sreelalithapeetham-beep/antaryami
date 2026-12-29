@@ -18,7 +18,7 @@ button{width:100%;padding:14px;background:linear-gradient(135deg,#b91c1c,#ea580c
 .confirm-btn{width:auto;padding:8px 12px;font-size:14px;background:#15803d;border-radius:10px}
 .pending-btn{width:auto;padding:8px 12px;font-size:14px;background:#d97706;border-radius:10px}
 .clear-btn{width:auto;padding:10px 16px;font-size:15px;background:#7f1d1d;margin:0 0 12px}
-#msg{text-align:center;font-weight:bold;color:#b91c1c;margin-top:14px}
+#msg,#poojaMsg{text-align:center;font-weight:bold;color:#b91c1c;margin-top:14px}
 #data{display:none}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
 .stat{background:#7c2d12;color:#fde68a;border-radius:16px;padding:16px;text-align:center;font-weight:bold;font-size:17px;line-height:1.7}
@@ -31,39 +31,52 @@ td a{color:#b91c1c;text-decoration:none}
 .pager{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0}
 .pager button{width:auto;min-width:42px;padding:9px 13px;font-size:15px;background:#fff;color:#7f1d1d;border:2px solid #d97706}
 .pager button.active{background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff}
-@media(max-width:650px){.box{padding:20px 14px}h1{font-size:34px}th,td{padding:9px;font-size:14px}}
+.plan-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.plan-btns button{background:#fff;color:#7f1d1d;border:2px solid #d97706}
+.plan-btns button.active{background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff}
+@media(max-width:650px){.box{padding:20px 14px}h1{font-size:34px}th,td{padding:9px;font-size:14px}.plan-btns{grid-template-columns:1fr}}
 </style>
 <script src="api.js"></script></head>
 <body>
 <div class="box">
 <h1>🪔 Admin Panel</h1>
+
 <div id="loginBox">
 <p>Admin password ivvu</p>
 <input type="password" id="adminPassword" placeholder="Admin password" onkeydown="if(event.key==='Enter')loadData()">
 <button onclick="loadData()">Submit</button>
 <div id="msg"></div>
 </div>
+
 <div id="data">
 <div class="stats" id="stats"></div>
 
-<h2>🔔 Online Pooja Add / Edit</h2>
-<input type="hidden" id="poojaId">
-<input id="poojaTitle" placeholder="Pooja peru, udaa: Sri Lalitha Sahasranama Archana">
-<select id="poojaType">
-<option value="nithya">🪔 Nithya Pooja (roju)</option>
-<option value="special">🌺 Special Pooja (schedule dates)</option>
-<option value="personal">🙏 Personal Pooja (1-to-1)</option>
+<h2>➕ Pooja / Plan Add Cheyyi</h2>
+<input id="pTitle" placeholder="Pooja peru * ఉదా: Daily Pooja">
+<select id="pType">
+<option value="nithya">🪔 నిత్య పూజ</option>
+<option value="special">🌺 ప్రత్యేక పూజ</option>
+<option value="personal">🙏 వ్యక్తిగత పూజ</option>
 </select>
-<input id="poojaPrice" type="number" placeholder="Price ₹, udaa: 99">
-<input id="poojaDates" placeholder="Dates: 2026-08-15, 2026-08-22 (Special ki matrame)">
-<input id="poojaTime" placeholder="Time, udaa: Udayam 7:00">
-<textarea id="poojaDesc" rows="3" placeholder="Pooja gurinchi vivaram"></textarea>
-<textarea id="poojaSamagri" rows="2" placeholder="Samagri list"></textarea>
-<input id="poojaDakshina" placeholder="Dakshina vivaram">
-<input id="poojaVideo" placeholder="Video link (YouTube live link)">
-<button onclick="savePooja()">💾 Pooja Save Chey</button>
-<button class="clear-btn" style="margin-top:10px" onclick="clearPoojaForm()">Kotha Pooja (Clear)</button>
-<div id="poojasBox" style="margin-top:16px"></div>
+<input id="pIcon" placeholder="Icon ఉదా: 🪔" value="🪔">
+
+<div class="plan-btns">
+<button type="button" onclick="setDays(1,this)">🪔 1 Day<br>Daily Pooja</button>
+<button type="button" onclick="setDays(30,this)">🪔 30 Days<br>Monthly Pooja</button>
+<button type="button" onclick="setDays(90,this)">🪔 90 Days<br>3 Months Pooja</button>
+</div>
+<input id="pDays" type="number" min="1" placeholder="Enni days? * ఉదా: 1 / 30 / 90">
+<input id="pPrice" type="number" min="1" placeholder="Price ₹ *">
+<input id="pTime" placeholder="Time ఉదా: ఉదయం 6 గంటలకు">
+<textarea id="pDescription" placeholder="Description"></textarea>
+<input id="pSamagri" placeholder="Samagri">
+<input id="pDakshina" placeholder="Dakshina vivaraalu">
+<input id="pDates" placeholder="Dates unte, comma tho ivvu ఉదా: 2027-01-01, 2027-01-15">
+<button onclick="addPooja()">🪔 Pooja Add Cheyyi</button>
+<div id="poojaMsg"></div>
+
+<h2>🪔 Ippudu Unna Poojalu / Plans</h2>
+<div id="poojasBox"></div>
 
 <h2>🪔 Puja Bookings</h2>
 <button class="clear-btn" onclick="deleteItem('bookings','pending','Pending bookings anni')">🗑️ Pending Anni Delete</button>
@@ -79,12 +92,78 @@ td a{color:#b91c1c;text-decoration:none}
 <div id="feedbackBox"></div>
 </div>
 </div>
+
 <script>
 function esc(t){const d=document.createElement("div");d.textContent=t||"";return d.innerHTML;}
 function dateText(d){return d?new Date(d).toLocaleString("en-IN",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:true}):"-";}
 let adminPass="";
+
 const PER_PAGE=10;
 let allUsers=[],allFeedbacks=[],allBookings=[],allPoojas=[];
+
+function setDays(days,btn){
+document.getElementById("pDays").value=days;
+document.querySelectorAll(".plan-btns button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+const title=document.getElementById("pTitle");
+if(!title.value){
+title.value=days===1?"Daily Pooja":days===30?"Monthly Pooja":days===90?"3 Months Pooja":"";
+}
+}
+
+async function addPooja(){
+const msg=document.getElementById("poojaMsg");
+const body={
+password:adminPass,
+title:document.getElementById("pTitle").value.trim(),
+type:document.getElementById("pType").value,
+icon:document.getElementById("pIcon").value.trim()||"🪔",
+days:Number(document.getElementById("pDays").value),
+price:Number(document.getElementById("pPrice").value),
+time:document.getElementById("pTime").value.trim(),
+description:document.getElementById("pDescription").value.trim(),
+samagri:document.getElementById("pSamagri").value.trim(),
+dakshina:document.getElementById("pDakshina").value.trim(),
+dates:document.getElementById("pDates").value.split(",").map(d=>d.trim()).filter(Boolean)
+};
+if(!body.title||!body.days||!body.price){
+msg.textContent="Pooja peru, days, price tappakunda ivvu mawa";
+return;
+}
+msg.textContent="Wait cheyyi, pooja add avthundi...";
+try{
+const res=await fetch("/api/admin/poojas",{
+method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify(body)
+});
+const d=await res.json();
+if(!res.ok){msg.textContent=d.message||"Pooja add kaledhu";return;}
+msg.textContent="✅ Pooja add ayindi, user ki icon la kanapaduthundi";
+["pTitle","pDays","pPrice","pTime","pDescription","pSamagri","pDakshina","pDates"].forEach(id=>document.getElementById(id).value="");
+loadPoojas();
+}catch(err){msg.textContent="Server error, backend lo /api/admin/poojas undha chudali";}
+}
+
+async function loadPoojas(){
+try{
+const res=await fetch("/api/poojas");
+const data=await res.json();
+allPoojas=data.poojas||[];
+renderPoojas();
+}catch(err){
+document.getElementById("poojasBox").innerHTML="<div class='empty'>Poojalu load kaledhu</div>";
+}
+}
+
+function renderPoojas(){
+const typeName={nithya:"🪔 నిత్య పూజ",special:"🌺 ప్రత్యేక పూజ",personal:"🙏 వ్యక్తిగత పూజ"};
+document.getElementById("poojasBox").innerHTML=allPoojas.length?
+"<table><thead><tr><th>Pooja</th><th>Days</th><th>Price</th><th>Delete</th></tr></thead><tbody>"+
+allPoojas.map(p=>"<tr><td>"+esc(p.icon||"🪔")+" "+esc(p.title)+"<br>"+esc(typeName[p.type]||p.type)+"</td><td>"+esc(p.days||p.duration||"-")+" days</td><td>₹"+esc(p.price)+"</td><td>"+delBtn("poojas",p._id)+"</td></tr>").join("")+
+"</tbody></table>"
+:"<div class='empty'>Inka poojalu levu, paina add cheyyi</div>";
+}
+
 function pageItems(list,page){return list.slice((page-1)*PER_PAGE,page*PER_PAGE);}
 function pager(total,page,fnName){
 const pages=Math.ceil(total/PER_PAGE);
@@ -101,49 +180,28 @@ return "<button class='del-btn' onclick=\"deleteItem('"+type+"','"+id+"','Ee ite
 async function deleteItem(type,id,label){
 if(!confirm(label+" delete cheyyala? Malli radhu!"))return;
 try{
-const res=await fetch("/api/admin/delete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:adminPass,type:type,id:id})});
+const res=await fetch("/api/admin/delete",{
+method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({password:adminPass,type:type,id:id})
+});
 const d=await res.json();
 if(!res.ok){alert(d.message);return;}
-alert("Delete ayindi ✅");loadData();
+alert("Delete ayindi ✅");
+loadData();
 }catch(err){alert("Delete kaledhu, malli try cheyyi");}
 }
 async function setStatus(id,status){
 try{
-const res=await fetch("/api/admin/booking-status",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:adminPass,id:id,status:status})});
+const res=await fetch("/api/admin/booking-status",{
+method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({password:adminPass,id:id,status:status})
+});
 const d=await res.json();
 if(!res.ok){alert(d.message);return;}
 loadData();
 }catch(err){alert("Status marchaledhu");}
 }
-function renderPoojas(){
-document.getElementById("poojasBox").innerHTML=allPoojas.length?
-"<table><thead><tr><th>Pooja</th><th>Vivaraalu</th><th>Action</th></tr></thead><tbody>"+
-allPoojas.map(p=>"<tr><td>"+esc(p.title)+"<br>"+esc(p.type)+"</td><td>💰 ₹"+esc(p.price)+"<br>📅 "+esc((p.dates||[]).join(", "))+"<br>⏰ "+esc(p.time)+"</td><td><button class='confirm-btn' onclick=\"editPooja('"+p._id+"')\">✏️ Edit</button><br><br>"+delBtn("poojas",p._id)+"</td></tr>").join("")+
-"</tbody></table>":"<div class='empty'>Inka poojalu levu, paina add chey</div>";
-}
-function editPooja(id){
-const p=allPoojas.find(x=>x._id===id);if(!p)return;
-poojaId.value=p._id;poojaTitle.value=p.title||"";poojaType.value=p.type||"nithya";
-poojaPrice.value=p.price||"";poojaDates.value=(p.dates||[]).join(", ");
-poojaTime.value=p.time||"";poojaDesc.value=p.description||"";
-poojaSamagri.value=p.samagri||"";poojaDakshina.value=p.dakshina||"";
-poojaVideo.value=p.videoLink||"";
-window.scrollTo({top:0,behavior:"smooth"});
-}
-function clearPoojaForm(){
-["poojaId","poojaTitle","poojaPrice","poojaDates","poojaTime","poojaDesc","poojaSamagri","poojaDakshina","poojaVideo"].forEach(id=>document.getElementById(id).value="");
-poojaType.value="nithya";
-}
-async function savePooja(){
-const body={password:adminPass,id:poojaId.value,title:poojaTitle.value.trim(),type:poojaType.value,price:Number(poojaPrice.value),dates:poojaDates.value.split(",").map(s=>s.trim()).filter(Boolean),time:poojaTime.value.trim(),description:poojaDesc.value.trim(),samagri:poojaSamagri.value.trim(),dakshina:poojaDakshina.value.trim(),videoLink:poojaVideo.value.trim(),active:true};
-if(!body.title||!body.price){alert("Pooja peru mariyu price ivvu");return;}
-try{
-const res=await fetch("/api/admin/pooja",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
-const d=await res.json();
-if(!res.ok){alert(d.message);return;}
-alert("Pooja save ayindi ✅");clearPoojaForm();loadData();
-}catch(err){alert("Save kaledhu, malli try cheyyi");}
-}
+
 function renderBookings(page){
 page=page||1;
 document.getElementById("bookingsBox").innerHTML=allBookings.length?
@@ -152,10 +210,13 @@ pageItems(allBookings,page).map(b=>{
 const phone=String(b.phone||"").replace(/\D/g,"");
 const confirmed=b.status==="confirmed";
 return "<tr><td>"+esc(b.peru)+"<br>"+esc(b.gotram)+" గోత్రం<br>"+esc(b.nakshatram)+"</td>"+
-"<td>🪔 "+esc(b.puja)+"<br>📅 "+esc(b.date)+"<br>👨‍👩‍👧 "+esc(b.family)+"<br>🙏 "+esc(b.sankalpam)+"<br>💰 ₹"+esc(b.amount||99)+" <span style='color:"+(confirmed?"#15803d":"#d97706")+"'>"+(confirmed?"✅ confirmed":"⏳ pending")+"</span></td>"+
+"<td>🪔 "+esc(b.puja)+"<br>📿 "+esc(b.days||"-")+" days<br>📅 "+esc(b.date)+"<br>👨‍👩‍👧 "+esc(b.family)+"<br>🙏 "+esc(b.sankalpam)+"<br>💰 ₹"+esc(b.amount||99)+" <span style='color:"+(confirmed?"#15803d":"#d97706")+"'>"+(confirmed?"✅ confirmed":"⏳ pending")+"</span></td>"+
 "<td><a href='tel:"+esc(phone)+"'>📞 "+esc(b.phone)+"</a><br><a href='https://wa.me/91"+esc(phone.slice(-10))+"' target='_blank'>💬 WhatsApp</a></td>"+
 "<td>"+dateText(b.createdAt)+"</td>"+
-"<td>"+(confirmed?"<button class='pending-btn' onclick=\"setStatus('"+b._id+"','pending')\">↩️ Pending</button>":"<button class='confirm-btn' onclick=\"setStatus('"+b._id+"','confirmed')\">✅ Confirm</button>")+"<br><br>"+delBtn("bookings",b._id)+"</td></tr>";
+"<td>"+(confirmed
+?"<button class='pending-btn' onclick=\"setStatus('"+b._id+"','pending')\">↩️ Pending</button>"
+:"<button class='confirm-btn' onclick=\"setStatus('"+b._id+"','confirmed')\">✅ Confirm</button>")
++"<br><br>"+delBtn("bookings",b._id)+"</td></tr>";
 }).join("")+"</tbody></table>"+pager(allBookings.length,page,"renderBookings")
 :"<div class='empty'>Inka bookings levu</div>";
 }
@@ -175,32 +236,42 @@ pageItems(allFeedbacks,page).map(f=>"<tr><td>"+esc(f.name)+"</td><td>"+"⭐".rep
 "</tbody></table>"+pager(allFeedbacks.length,page,"renderFeedbacks")
 :"<div class='empty'>Inka feedback raledhu</div>";
 }
+
 async function loadData(){
 const password=document.getElementById("adminPassword").value||adminPass;
 const msg=document.getElementById("msg");
 if(!password){msg.textContent="Password ivvu";return;}
 msg.textContent="Wait cheyyi...";
 try{
-const res=await fetch("/api/admin/users",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:password})});
+const res=await fetch("/api/admin/users",{
+method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({password:password})
+});
 const data=await res.json();
 if(!res.ok){msg.textContent=data.message;return;}
 adminPass=password;
+
 const a=data.analytics||{};
+const confirmedAmount=(data.bookings||[]).filter(b=>b.status==="confirmed").reduce((sum,b)=>sum+Number(b.amount||0),0);
 document.getElementById("stats").innerHTML=
 "<div class='stat'><b>"+(a.totalBookings||0)+"</b>Puja Bookings</div>"+
 "<div class='stat'><b>"+(a.confirmedBookings||0)+"</b>Confirmed Bookings</div>"+
-"<div class='stat'><b>₹"+(a.confirmedAmount||0)+"</b>Confirmed Amount</div>"+
+"<div class='stat'><b>₹"+confirmedAmount+"</b>Confirmed Amount</div>"+
 "<div class='stat'><b>"+data.count+"</b>Mottam Users</div>"+
 "<div class='stat'><b>"+(a.todayUsers||0)+"</b>Eroju Kotha Users</div>"+
 "<div class='stat'><b>⭐ "+(a.avgRating||0)+"</b>Average Rating</div>";
+
 allBookings=data.bookings||[];
 allUsers=data.users||[];
 allFeedbacks=data.feedbacks||[];
-allPoojas=data.poojas||[];
-renderPoojas();renderBookings(1);renderUsers(1);renderFeedbacks(1);
+renderBookings(1);renderUsers(1);renderFeedbacks(1);
+loadPoojas();
+
 document.getElementById("loginBox").style.display="none";
 document.getElementById("data").style.display="block";
-}catch(err){msg.textContent="Server error vachindi, malli try cheyyi";}
+}catch(err){
+msg.textContent="Server error vachindi, malli try cheyyi";
+}
 }
 </script>
 </body>

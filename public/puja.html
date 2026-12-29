@@ -16,6 +16,9 @@ input,select,textarea{width:100%;padding:14px;border:2px solid #fdba74;border-ra
 button{width:100%;padding:15px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border:none;border-radius:14px;font-size:18px;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif;margin-top:10px}
 #msg{text-align:center;font-weight:bold;color:#b91c1c;margin-top:14px;line-height:1.8}
 a{color:#b91c1c;font-weight:bold;text-decoration:none}
+.profile{text-align:center;background:#ffffff99;border:2px dashed #d97706;border-radius:18px;padding:16px;margin:18px 0;font-weight:bold;line-height:1.8}
+#profilePic{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#fde68a;border:3px solid #d97706;display:none;margin:0 auto 8px}
+.note{font-size:15px;color:#7c2d12}
 </style>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script src="api.js"></script>
@@ -25,6 +28,12 @@ a{color:#b91c1c;font-weight:bold;text-decoration:none}
 <p><a href="index.html">← Home</a></p>
 <h1 id="poojaTitle">పూజ తెస్తున్నాం...</h1>
 <div class="details" id="poojaDetails"></div>
+
+<div class="profile">
+<img id="profilePic" alt="Profile Pic">
+<div id="profileText">👤 Profile details auto గా వస్తాయి</div>
+<div class="note">ఈ names కాకపోతే కింద edit చేసుకోండి, ఆ edit ఈ పూజకి మాత్రమే. Profile మార్చాలంటే profile లో edit చేయండి.</div>
+</div>
 
 <input id="peru" placeholder="మీ పేరు *">
 <input id="gotram" placeholder="గోత్రం">
@@ -39,9 +48,34 @@ a{color:#b91c1c;font-weight:bold;text-decoration:none}
 </div>
 
 <script>
-const poojaId=new URLSearchParams(location.search).get("id");
+const params=new URLSearchParams(location.search);
+const poojaId=params.get("id");
+const isRenewal=params.get("renewal")==="1";
 let pooja=null;
 function esc(t){const d=document.createElement("div");d.textContent=t||"";return d.innerHTML;}
+
+function loadProfile(){
+const p=JSON.parse(localStorage.getItem("profile")||"{}");
+if(p.name)document.getElementById("peru").value=p.name;
+if(p.gotram)document.getElementById("gotram").value=p.gotram;
+if(p.family)document.getElementById("family").value=p.family;
+if(p.phone)document.getElementById("phone").value=p.phone;
+if(p.nakshatram)document.getElementById("nakshatram").value=p.nakshatram;
+
+const pic=localStorage.getItem("profilePic");
+if(pic){
+const img=document.getElementById("profilePic");
+img.src=pic;
+img.style.display="block";
+}
+if(p.name){
+document.getElementById("profileText").textContent="👤 "+p.name+(p.gotram?" | "+p.gotram:"");
+}
+if(isRenewal){
+document.getElementById("profileText").textContent+=" | 🔄 Renewal";
+document.getElementById("payBtn").textContent="🔄 Renewal చేసి Payment చేయండి";
+}
+}
 
 async function loadPooja(){
 try{
@@ -51,8 +85,10 @@ pooja=(data.poojas||[]).find(p=>p._id===poojaId);
 if(!pooja){document.getElementById("poojaTitle").textContent="పూజ కనిపించలేదు";return;}
 document.getElementById("poojaTitle").textContent="🔔 "+pooja.title;
 const typeName={nithya:"🪔 నిత్య పూజ",special:"🌺 ప్రత్యేక పూజ",personal:"🙏 వ్యక్తిగత పూజ"};
+const days=pooja.days||pooja.duration||"";
 document.getElementById("poojaDetails").innerHTML=
 esc(typeName[pooja.type]||"")+"<br>"+
+(days?"📿 "+esc(days)+(days==1?" Day":" Days")+"<br>":"")+
 (pooja.time?"⏰ "+esc(pooja.time)+"<br>":"")+
 (pooja.description?esc(pooja.description)+"<br>":"")+
 (pooja.samagri?"🧺 Samagri: "+esc(pooja.samagri)+"<br>":"")+
@@ -66,6 +102,29 @@ document.getElementById("dateBox").innerHTML="<input id='date' type='date'>";
 }catch(e){document.getElementById("msg").textContent="Pooja load kaledhu, refresh cheyyandi";}
 }
 
+function saveSubscription(body){
+const days=Number(pooja.days||pooja.duration||1);
+let start=new Date();
+const old=JSON.parse(localStorage.getItem("subscription")||"null");
+
+if(isRenewal&&old&&old.poojaId===poojaId&&new Date(old.expiry)>start){
+start=new Date(old.expiry);
+}
+const expiry=new Date(start);
+expiry.setDate(expiry.getDate()+days);
+
+localStorage.setItem("subscription",JSON.stringify({
+poojaId:poojaId,
+title:pooja.title,
+days:days,
+peru:body.peru,
+gotram:body.gotram,
+family:body.family,
+expiry:expiry.toISOString()
+}));
+return expiry;
+}
+
 async function bookPooja(){
 const msg=document.getElementById("msg");
 const body={
@@ -76,7 +135,9 @@ nakshatram:document.getElementById("nakshatram").value.trim(),
 phone:document.getElementById("phone").value.trim(),
 family:document.getElementById("family").value.trim(),
 sankalpam:document.getElementById("sankalpam").value.trim(),
-date:document.getElementById("date")?document.getElementById("date").value:""
+date:document.getElementById("date")?document.getElementById("date").value:"",
+days:pooja?Number(pooja.days||pooja.duration||1):1,
+renewal:isRenewal
 };
 if(!body.peru||!body.phone){msg.textContent="Peru mariyu phone number ivvandi";return;}
 msg.textContent="Wait cheyyandi, payment open avthundi...";
@@ -101,12 +162,19 @@ razorpay_payment_id:response.razorpay_payment_id,
 razorpay_signature:response.razorpay_signature
 })});
 const vData=await vRes.json();
-msg.innerHTML=vRes.ok?"✅ Mee pooja booking confirm ayindi! Ammavari anugraham meeku kalugugaka 🪔":(vData.message||"Payment verify kaledhu");
+if(vRes.ok){
+const expiry=saveSubscription(body);
+msg.innerHTML="✅ Mee pooja booking confirm ayindi! Ammavari anugraham meeku kalugugaka 🪔<br>📅 Expiry Date: "+expiry.toLocaleDateString("en-IN");
+}else{
+msg.textContent=vData.message||"Payment verify kaledhu";
+}
 }
 });
 rzp.open();
 }catch(e){msg.textContent="Server error vachindi, malli try cheyyandi";}
 }
+
+loadProfile();
 loadPooja();
 </script>
 </body>
