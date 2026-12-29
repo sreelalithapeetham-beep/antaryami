@@ -145,39 +145,67 @@ const SPECIAL_TEMPLATES = [
 {key:"karthika",match:["karthika pournami","kartika purnima","karthika purnima"],title:"కార్తీక పౌర్ణమి దీపారాధన",icon:"🪔",time:"సాయంత్రం 6 గంటలకు",samagri:"దీపాలు, ఉసిరి, పూలు, నూనె",description:"కార్తీక మాసంలో అత్యంత పవిత్రమైన రోజు. దీపారాధనతో పాపాలు తొలగి పుణ్యం కలుగుతుందని నమ్మకం."},
 {key:"vaikuntha",match:["vaikuntha ekadashi","mukoti ekadashi"],title:"వైకుంఠ ఏకాదశి పూజ",icon:"🛕",time:"ఉదయం 5 గంటలకు",samagri:"తులసి, పూలు, పండ్లు",description:"వైకుంఠ ద్వారం తెరుచుకునే పవిత్ర ఏకాదశి. విష్ణు దర్శనం, పూజతో మోక్ష ఫలం కలుగుతుందని భక్తుల విశ్వాసం."}
 ];
+const HOMAM_COMMON = "పసుపు, కుంకుమ, గంధం, అక్షతలు, తమలపాకులు, వక్కలు, కొబ్బరికాయలు, పండ్లు, పూలు, నెయ్యి, సమిధలు, హోమ ద్రవ్యాలు, కర్పూరం, అగరబత్తీలు";
 const HOMAM_TEMPLATES = [
-["ganapathi","గణపతి హోమం","🐘"],["navagraha","నవగ్రహ హోమం","🪐"],
-["mrityunjaya","మహా మృత్యుంజయ హోమం","🔱"],["sudarshana","సుదర్శన హోమం","☸️"],
-["chandi","చండీ హోమం","🌺"],["lakshmi","మహాలక్ష్మీ హోమం","🪷"],
-["saraswati","సరస్వతి హోమం","📚"],["vasthu","వాస్తు హోమం","🏠"],
-["ayushya","ఆయుష్య హోమం","🌿"],["dhanvantari","ధన్వంతరి హోమం","🙏"],
-["kuber","కుబేర హోమం","🪙"],["durga","దుర్గా హోమం","🦁"],
-["kalabhairava","కాలభైరవ హోమం","🔥"],["hanuman-homam","హనుమాన్ హోమం","🙏"],
-["rama-homam","శ్రీరామ హోమం","🏹"],["krishna-homam","శ్రీకృష్ణ హోమం","🦚"],
-["shiva-homam","శివ హోమం","🔱"],["vishnu-homam","విష్ణు హోమం","🛕"],
-["lalitha","లలితా హోమం","🌸"],["bagalamukhi","బగళాముఖి హోమం","💛"],
-["pratyangira","ప్రత్యంగిరా హోమం","🔥"],["santana","సంతాన గోపాల హోమం","👶"],
-["vivaha","వివాహ హోమం","💍"],["grihapravesa","గృహప్రవేశ హోమం","🏡"]
+["ganapathi","గణపతి హోమం","🐘","గరిక, ఉండ్రాళ్లు, మోదకాలు, "+HOMAM_COMMON,"విఘ్నాలు తొలగి కొత్త పనులు విజయవంతం అవ్వాలని చేసే హోమం."],
+["navagraha","నవగ్రహ హోమం","🪐","నవధాన్యాలు, తొమ్మిది రంగుల వస్త్రాలు, "+HOMAM_COMMON,"గ్రహ దోషాలు తగ్గి జీవితంలో సమతుల్యత రావాలని చేసే హోమం."],
+["mrityunjaya","మహా మృత్యుంజయ హోమం","🔱","బిల్వ పత్రాలు, రుద్రాక్షలు, పాలు, "+HOMAM_COMMON,"ఆరోగ్యం, ఆయుష్షు, భయ నివారణ కోసం శివునికి చేసే హోమం."],
+["sudarshana","సుదర్శన హోమం","☸️","తులసి, చక్ర పత్రాలు, "+HOMAM_COMMON,"చెడు శక్తులు, అడ్డంకులు తొలగాలని విష్ణు చక్రానికి చేసే హోమం."],
+["chandi","చండీ హోమం","🌺","ఎర్ర పూలు, నిమ్మకాయలు, గుమ్మడికాయ, "+HOMAM_COMMON,"శత్రు బాధలు, భయాలు తొలగి ధైర్యం రావాలని అమ్మవారికి చేసే హోమం."],
+["lakshmi","మహాలక్ష్మీ హోమం","🪷","తామర పూలు, నాణేలు, శ్రీఫలం, "+HOMAM_COMMON,"ఐశ్వర్యం, సిరిసంపదలు ఇంట్లో నిలవాలని చేసే హోమం."],
+["saraswati","సరస్వతి హోమం","📚","తెల్ల పూలు, పుస్తకాలు, పెన్నులు, "+HOMAM_COMMON,"విద్య, జ్ఞానం, ఏకాగ్రత పెరగాలని చేసే హోమం."],
+["vasthu","వాస్తు హోమం","🏠","ఇటుకలు, మట్టి, నవధాన్యాలు, "+HOMAM_COMMON,"ఇంటి వాస్తు దోషాలు తగ్గి శాంతి నిలవాలని చేసే హోమం."],
+["ayushya","ఆయుష్య హోమం","🌿","దూర్వా గడ్డి, పాలు, తేనె, "+HOMAM_COMMON,"పిల్లల ఆయుష్షు, ఆరోగ్యం కోసం చేసే హోమం."],
+["dhanvantari","ధన్వంతరి హోమం","🙏","ఔషధ మూలికలు, పాలు, "+HOMAM_COMMON,"రోగాలు తగ్గి ఆరోగ్యం మెరుగుపడాలని చేసే హోమం."],
+["kuber","కుబేర హోమం","🪙","నాణేలు, బియ్యం, తామర పూలు, "+HOMAM_COMMON,"ధనం నిలవాలని, అప్పులు తగ్గాలని చేసే హోమం."],
+["durga","దుర్గా హోమం","🦁","ఎర్ర పూలు, నిమ్మకాయలు, "+HOMAM_COMMON,"రక్షణ, ధైర్యం, విజయం కోసం దుర్గమ్మకు చేసే హోమం."],
+["kalabhairava","కాలభైరవ హోమం","🔥","నల్ల నువ్వులు, నల్ల వస్త్రం, "+HOMAM_COMMON,"భయాలు, చెడు ప్రభావాలు తొలగాలని చేసే హోమం."],
+["hanuman-homam","హనుమాన్ హోమం","🙏","సింధూరం, తమలపాకులు, అరటిపండ్లు, "+HOMAM_COMMON,"బలం, ధైర్యం, రక్షణ కోసం ఆంజనేయునికి చేసే హోమం."],
+["rama-homam","శ్రీరామ హోమం","🏹","తులసి, పానకం, వడపప్పు, "+HOMAM_COMMON,"ధర్మం, విజయం, కుటుంబ శాంతి కోసం చేసే హోమం."],
+["krishna-homam","శ్రీకృష్ణ హోమం","🦚","వెన్న, తులసి, పాలు, "+HOMAM_COMMON,"ఆనందం, ప్రేమ, సంతాన భాగ్యం కోసం చేసే హోమం."],
+["shiva-homam","శివ హోమం","🔱","బిల్వ పత్రాలు, విభూతి, పాలు, "+HOMAM_COMMON,"మనశ్శాంతి, కష్ట నివారణ కోసం శివునికి చేసే హోమం."],
+["vishnu-homam","విష్ణు హోమం","🛕","తులసి, శంఖం, పసుపు వస్త్రం, "+HOMAM_COMMON,"రక్షణ, ఐశ్వర్యం, శాంతి కోసం విష్ణువుకు చేసే హోమం."],
+["lalitha","లలితా హోమం","🌸","ఎర్ర పూలు, కుంకుమ, గాజులు, "+HOMAM_COMMON,"సౌభాగ్యం, ఐశ్వర్యం కోసం లలితా దేవికి చేసే హోమం."],
+["bagalamukhi","బగళాముఖి హోమం","💛","పసుపు వస్త్రం, పసుపు పూలు, నిమ్మకాయలు, "+HOMAM_COMMON,"శత్రువుల మాటలు, అడ్డంకులు ఆగాలని చేసే హోమం."],
+["pratyangira","ప్రత్యంగిరా హోమం","🔥","నల్ల నువ్వులు, ఎర్ర మిరపకాయలు, నిమ్మకాయలు, గుమ్మడికాయ, "+HOMAM_COMMON,"చెడు శక్తులు, దిష్టి, శత్రు బాధలు తొలగాలని అమ్మవారికి చేసే శక్తివంతమైన హోమం."],
+["santana","సంతాన గోపాల హోమం","👶","వెన్న, పాలు, చిన్ని కృష్ణ విగ్రహం, "+HOMAM_COMMON,"సంతాన భాగ్యం కోసం చేసే హోమం."],
+["vivaha","వివాహ హోమం","💍","మంగళసూత్రం, పసుపు, కుంకుమ, గాజులు, "+HOMAM_COMMON,"వివాహం త్వరగా కుదరాలని, దాంపత్యం బాగుండాలని చేసే హోమం."],
+["grihapravesa","గృహప్రవేశ హోమం","🏡","కలశం, మామిడి ఆకులు, పాలు, "+HOMAM_COMMON,"కొత్త ఇంట్లో శాంతి, ఐశ్వర్యం నిలవాలని చేసే హోమం."]
 ];
+const GRAHA_COMMON = "పసుపు, కుంకుమ, గంధం, అక్షతలు, తమలపాకులు, వక్కలు, కొబ్బరికాయ, పండ్లు, పూలు, దీపం, నూనె";
 const GRAHA_TEMPLATES = [
-["surya","సూర్య గ్రహ పూజ","☀️"],["chandra","చంద్ర గ్రహ పూజ","🌙"],
-["kuja","కుజ గ్రహ పూజ","🔴"],["budha","బుధ గ్రహ పూజ","🟢"],
-["guru","గురు గ్రహ పూజ","🟡"],["shukra","శుక్ర గ్రహ పూజ","⚪"],
-["shani","శని గ్రహ పూజ","🪐"],["rahu","రాహు గ్రహ పూజ","🌑"],
-["ketu","కేతు గ్రహ పూజ","☄️"]
+["surya","సూర్య గ్రహ పూజ","☀️","గోధుమలు, ఎర్ర వస్త్రం, ఎర్ర పూలు, "+GRAHA_COMMON,"ఆరోగ్యం, గౌరవం, తండ్రి అనుగ్రహం కోసం ఆదివారం చేసే పూజ."],
+["chandra","చంద్ర గ్రహ పూజ","🌙","బియ్యం, తెల్ల వస్త్రం, తెల్ల పూలు, పాలు, "+GRAHA_COMMON,"మనశ్శాంతి, తల్లి అనుగ్రహం కోసం సోమవారం చేసే పూజ."],
+["kuja","కుజ గ్రహ పూజ","🔴","కందులు, ఎర్ర వస్త్రం, ఎర్ర పూలు, "+GRAHA_COMMON,"భూమి, ధైర్యం, కుజ దోష నివారణ కోసం మంగళవారం చేసే పూజ."],
+["budha","బుధ గ్రహ పూజ","🟢","పెసలు, ఆకుపచ్చ వస్త్రం, "+GRAHA_COMMON,"బుద్ధి, వ్యాపారం, మాట తీరు కోసం బుధవారం చేసే పూజ."],
+["guru","గురు గ్రహ పూజ","🟡","శనగలు, పసుపు వస్త్రం, పసుపు పూలు, "+GRAHA_COMMON,"జ్ఞానం, ధనం, సంతానం కోసం గురువారం చేసే పూజ."],
+["shukra","శుక్ర గ్రహ పూజ","⚪","అలసందలు, తెల్ల వస్త్రం, తెల్ల పూలు, "+GRAHA_COMMON,"సుఖం, వాహనం, దాంపత్యం కోసం శుక్రవారం చేసే పూజ."],
+["shani","శని గ్రహ పూజ","🪐","నువ్వులు, నల్ల వస్త్రం, నువ్వుల నూనె దీపం, "+GRAHA_COMMON,"శని దోషం, ఏలినాటి శని బాధలు తగ్గాలని శనివారం చేసే పూజ."],
+["rahu","రాహు గ్రహ పూజ","🌑","మినుములు, నీలం వస్త్రం, "+GRAHA_COMMON,"రాహు దోషం, గందరగోళం తగ్గాలని చేసే పూజ."],
+["ketu","కేతు గ్రహ పూజ","☄️","ఉలవలు, బహురంగ వస్త్రం, "+GRAHA_COMMON,"కేతు దోషం తగ్గి ఆధ్యాత్మిక శాంతి కోసం చేసే పూజ."]
 ];
 async function ensureHomamGraha() {
-    for (const [key,title,icon] of HOMAM_TEMPLATES) {
-        const exists = await Pooja.findOne({ festivalKey: "homam-" + key });
-        if (!exists) await new Pooja({ title, type: "homam", icon, price: 0,
-            samagriPrice: 0, schedule: "once", festivalKey: "homam-" + key,
-            autoYear: false, active: false }).save();
+    for (const [key,title,icon,samagri,description] of HOMAM_TEMPLATES) {
+        let p = await Pooja.findOne({ festivalKey: "homam-" + key });
+        if (!p) await new Pooja({ title, type: "homam", icon, price: 0,
+            samagriPrice: 0, samagri, description, schedule: "once",
+            festivalKey: "homam-" + key, autoYear: false, active: false }).save();
+        else if (!p.samagri || !p.description) {
+            if (!p.samagri) p.samagri = samagri;
+            if (!p.description) p.description = description;
+            await p.save();
+        }
     }
-    for (const [key,title,icon] of GRAHA_TEMPLATES) {
-        const exists = await Pooja.findOne({ festivalKey: "graha-" + key });
-        if (!exists) await new Pooja({ title, type: "graha", icon, price: 0,
-            samagriPrice: 0, schedule: "weekly", festivalKey: "graha-" + key,
-            autoYear: false, active: false }).save();
+    for (const [key,title,icon,samagri,description] of GRAHA_TEMPLATES) {
+        let p = await Pooja.findOne({ festivalKey: "graha-" + key });
+        if (!p) await new Pooja({ title, type: "graha", icon, price: 0,
+            samagriPrice: 0, samagri, description, schedule: "weekly",
+            festivalKey: "graha-" + key, autoYear: false, active: false }).save();
+        else if (!p.samagri || !p.description) {
+            if (!p.samagri) p.samagri = samagri;
+            if (!p.description) p.description = description;
+            await p.save();
+        }
     }
 }
 let festivalCache = {};
