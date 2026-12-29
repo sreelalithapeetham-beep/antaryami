@@ -145,6 +145,41 @@ const SPECIAL_TEMPLATES = [
 {key:"karthika",match:["karthika pournami","kartika purnima","karthika purnima"],title:"కార్తీక పౌర్ణమి దీపారాధన",icon:"🪔",time:"సాయంత్రం 6 గంటలకు",samagri:"దీపాలు, ఉసిరి, పూలు, నూనె",description:"కార్తీక మాసంలో అత్యంత పవిత్రమైన రోజు. దీపారాధనతో పాపాలు తొలగి పుణ్యం కలుగుతుందని నమ్మకం."},
 {key:"vaikuntha",match:["vaikuntha ekadashi","mukoti ekadashi"],title:"వైకుంఠ ఏకాదశి పూజ",icon:"🛕",time:"ఉదయం 5 గంటలకు",samagri:"తులసి, పూలు, పండ్లు",description:"వైకుంఠ ద్వారం తెరుచుకునే పవిత్ర ఏకాదశి. విష్ణు దర్శనం, పూజతో మోక్ష ఫలం కలుగుతుందని భక్తుల విశ్వాసం."}
 ];
+const HOMAM_TEMPLATES = [
+["ganapathi","గణపతి హోమం","🐘"],["navagraha","నవగ్రహ హోమం","🪐"],
+["mrityunjaya","మహా మృత్యుంజయ హోమం","🔱"],["sudarshana","సుదర్శన హోమం","☸️"],
+["chandi","చండీ హోమం","🌺"],["lakshmi","మహాలక్ష్మీ హోమం","🪷"],
+["saraswati","సరస్వతి హోమం","📚"],["vasthu","వాస్తు హోమం","🏠"],
+["ayushya","ఆయుష్య హోమం","🌿"],["dhanvantari","ధన్వంతరి హోమం","🙏"],
+["kuber","కుబేర హోమం","🪙"],["durga","దుర్గా హోమం","🦁"],
+["kalabhairava","కాలభైరవ హోమం","🔥"],["hanuman-homam","హనుమాన్ హోమం","🙏"],
+["rama-homam","శ్రీరామ హోమం","🏹"],["krishna-homam","శ్రీకృష్ణ హోమం","🦚"],
+["shiva-homam","శివ హోమం","🔱"],["vishnu-homam","విష్ణు హోమం","🛕"],
+["lalitha","లలితా హోమం","🌸"],["bagalamukhi","బగళాముఖి హోమం","💛"],
+["pratyangira","ప్రత్యంగిరా హోమం","🔥"],["santana","సంతాన గోపాల హోమం","👶"],
+["vivaha","వివాహ హోమం","💍"],["grihapravesa","గృహప్రవేశ హోమం","🏡"]
+];
+const GRAHA_TEMPLATES = [
+["surya","సూర్య గ్రహ పూజ","☀️"],["chandra","చంద్ర గ్రహ పూజ","🌙"],
+["kuja","కుజ గ్రహ పూజ","🔴"],["budha","బుధ గ్రహ పూజ","🟢"],
+["guru","గురు గ్రహ పూజ","🟡"],["shukra","శుక్ర గ్రహ పూజ","⚪"],
+["shani","శని గ్రహ పూజ","🪐"],["rahu","రాహు గ్రహ పూజ","🌑"],
+["ketu","కేతు గ్రహ పూజ","☄️"]
+];
+async function ensureHomamGraha() {
+    for (const [key,title,icon] of HOMAM_TEMPLATES) {
+        const exists = await Pooja.findOne({ festivalKey: "homam-" + key });
+        if (!exists) await new Pooja({ title, type: "homam", icon, price: 0,
+            samagriPrice: 0, schedule: "once", festivalKey: "homam-" + key,
+            autoYear: false, active: false }).save();
+    }
+    for (const [key,title,icon] of GRAHA_TEMPLATES) {
+        const exists = await Pooja.findOne({ festivalKey: "graha-" + key });
+        if (!exists) await new Pooja({ title, type: "graha", icon, price: 0,
+            samagriPrice: 0, schedule: "weekly", festivalKey: "graha-" + key,
+            autoYear: false, active: false }).save();
+    }
+}
 let festivalCache = {};
 async function festivalDates(year) {
     if (festivalCache[year]) return festivalCache[year];
@@ -190,6 +225,7 @@ async function refreshSpecialPoojas() {
 app.get("/api/poojas", async (req, res) => {
     try {
         await refreshSpecialPoojas();
+        await ensureHomamGraha();
         const poojas = await Pooja.find().sort({ createdAt: -1 });
         res.json({ poojas });
     } catch (err) {
