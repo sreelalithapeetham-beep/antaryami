@@ -64,6 +64,13 @@ if(p.photo){const img=document.getElementById("profilePic");img.src=p.photo;img.
 if(p.name)document.getElementById("profileText").textContent="👤 "+p.name+(p.gotram?" | "+p.gotram:"")+(p.phone?" | "+p.phone:"");
 if(isRenewal){document.getElementById("profileText").textContent+=" | 🔄 Renewal";document.getElementById("payBtn").textContent="🔄 Renewal చేసి Payment చేయండి";}
 }
+function startChanged(){
+const s=document.getElementById("startDate").value;
+const end=document.getElementById("endDate");
+end.min=s;
+if(end.value&&end.value<s)end.value=s;
+calculateDays();
+}
 function calculateDays(){
 const s=document.getElementById("startDate")?.value,e=document.getElementById("endDate")?.value;
 if(s&&e){
@@ -89,9 +96,10 @@ esc(typeName[pooja.type]||"")+"<br>"+
 "<span class='price'>₹"+esc(pooja.price)+"/రోజు</span>";
 
 if(pooja.type==="nithya"){
+const today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"});
 document.getElementById("dateBox").innerHTML=
-"<label>Start Date</label><input id='startDate' type='date' onchange='calculateDays()'>"+
-"<label>End Date</label><input id='endDate' type='date' onchange='calculateDays()'>";
+"<label>Start Date</label><input id='startDate' type='date' min='"+today+"' onchange='startChanged()'>"+
+"<label>End Date</label><input id='endDate' type='date' min='"+today+"' onchange='calculateDays()'>";
 }else{
 if(pooja.dates&&pooja.dates.length){
 document.getElementById("dateBox").innerHTML="<select id='date'>"+pooja.dates.map(d=>"<option value='"+esc(d)+"'>📅 "+esc(d)+"</option>").join("")+"</select>";
