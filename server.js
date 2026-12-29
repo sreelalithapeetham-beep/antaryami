@@ -74,12 +74,15 @@ const poojaSchema = new mongoose.Schema({
     type: { type: String, default: "nithya" },
     icon: { type: String, default: "🪔" },
     days: { type: Number, default: 1 },
-    price: { type: Number, required: true },
+    price: { type: Number, default: 0 },
     time: { type: String, default: "" },
     description: { type: String, default: "" },
     samagri: { type: String, default: "" },
     dakshina: { type: String, default: "" },
     dates: { type: [String], default: [] },
+    festivalKey: { type: String, default: "" },
+    autoYear: { type: Boolean, default: false },
+    active: { type: Boolean, default: true },
     createdAt: { type: Date, default: Date.now }
 });
 const Pooja = mongoose.model("Pooja", poojaSchema);
@@ -110,8 +113,67 @@ function endTime(x) {
     return ampm(x.endsAt.local);
 }
 
+const SPECIAL_TEMPLATES = [
+{key:"sankranti",match:["makara sankranti","sankranti"],title:"మకర సంక్రాంతి పూజ",icon:"🌾",time:"ఉదయం 6 గంటలకు",samagri:"నువ్వులు, బెల్లం, పసుపు, కుంకుమ, పూలు",description:"సూర్యుడు మకర రాశిలోకి ప్రవేశించే ఈ పవిత్ర రోజున చేసే పూజతో ఇంట్లో వెలుగు, పంటల్లో సమృద్ధి, కుటుంబంలో సంతోషం కలుగుతాయని భక్తుల నమ్మకం."},
+{key:"shivaratri",match:["maha shivaratri","mahashivaratri","shivaratri"],title:"మహా శివరాత్రి అభిషేకం",icon:"🔱",time:"సాయంత్రం 6 గంటలకు",samagri:"బిల్వ పత్రాలు, పాలు, తేనె, విభూతి",description:"శివునికి అత్యంత ప్రీతికరమైన రాత్రి. బిల్వార్చన, అభిషేకంతో మనసుకు శాంతి, కష్టాల నుంచి విముక్తి కలుగుతాయని చెబుతారు."},
+{key:"ugadi",match:["ugadi","yugadi"],title:"ఉగాది పూజ",icon:"🌿",time:"ఉదయం 6 గంటలకు",samagri:"వేపపువ్వు, మామిడి, బెల్లం, పసుపు, కుంకుమ",description:"తెలుగు నూతన సంవత్సరం మొదటి రోజు. కొత్త ఏడాది ఆరోగ్యం, ఐశ్వర్యం, విజయాలతో మొదలవ్వాలని చేసే ప్రత్యేక పూజ."},
+{key:"ramanavami",match:["rama navami","ram navami"],title:"శ్రీరామ నవమి పూజ",icon:"🏹",time:"ఉదయం 10 గంటలకు",samagri:"పానకం, వడపప్పు, తులసి, పూలు",description:"శ్రీరాముని జన్మదినం. రాముని ధర్మం, ఓర్పు, విజయం మన జీవితంలోకి రావాలని భక్తితో చేసే పూజ."},
+{key:"hanuman",match:["hanuman jayanti"],title:"హనుమాన్ జయంతి పూజ",icon:"🙏",time:"ఉదయం 6 గంటలకు",samagri:"సింధూరం, తమలపాకులు, అరటిపండ్లు",description:"బలం, ధైర్యం, భక్తికి ప్రతీక అయిన ఆంజనేయుని జయంతి. భయాలు తొలగి ధైర్యం పెరగాలని చేసే పూజ."},
+{key:"akshaya",match:["akshaya tritiya"],title:"అక్షయ తృతీయ పూజ",icon:"🪙",time:"ఉదయం 7 గంటలకు",samagri:"పసుపు, కుంకుమ, నాణేలు, పూలు",description:"ఈ రోజు చేసే దానం, పూజ అక్షయ ఫలితాన్ని ఇస్తుందని నమ్మకం. ఐశ్వర్యం కోసం లక్ష్మీ పూజకు విశేషమైన రోజు."},
+{key:"gurupurnima",match:["guru purnima"],title:"గురు పౌర్ణమి పూజ",icon:"🌕",time:"ఉదయం 7 గంటలకు",samagri:"పూలు, పండ్లు, దక్షిణ",description:"జ్ఞానం ఇచ్చిన గురువులను స్మరించుకునే పవిత్ర రోజు. గురు అనుగ్రహంతో జీవితంలో సరైన దారి దొరుకుతుందని భావన."},
+{key:"varalakshmi",match:["varalakshmi","vara lakshmi"],title:"వరలక్ష్మీ వ్రతం",icon:"🪷",time:"ఉదయం 7 గంటలకు",samagri:"పసుపు, కుంకుమ, తామర పూలు, నాణేలు",description:"అష్టైశ్వర్యాల కోసం అమ్మవారిని భక్తితో పూజించే వ్రతం. ఇంట్లో సిరిసంపదలు, సౌభాగ్యం నిలవాలని చేస్తారు."},
+{key:"krishna",match:["krishna janmashtami","janmashtami","gokulashtami"],title:"శ్రీకృష్ణ జన్మాష్టమి పూజ",icon:"🦚",time:"రాత్రి 8 గంటలకు",samagri:"వెన్న, తులసి, పాలు, పండ్లు",description:"చిన్ని కృష్ణుని జన్మదినం. కృష్ణుని లీలలు, ప్రేమ, ఆనందం ఇంట్లో నిండాలని చేసే మధురమైన పూజ."},
+{key:"vinayaka",match:["vinayaka chavithi","ganesh chaturthi","vinayaka chaturthi"],title:"వినాయక చవితి పూజ",icon:"🐘",time:"ఉదయం 7 గంటలకు",samagri:"గరిక, ఉండ్రాళ్లు, పత్రి, పండ్లు",description:"విఘ్నాలు తొలగించే విఘ్నేశ్వరుని పండుగ. కొత్త పనులు విజయవంతం అవ్వాలని మొదట వినాయకుని పూజిస్తారు."},
+{key:"dasara",match:["vijaya dashami","dasara","dussehra"],title:"విజయదశమి పూజ",icon:"🏹",time:"ఉదయం 7 గంటలకు",samagri:"జమ్మి ఆకులు, పసుపు, కుంకుమ, పూలు",description:"చెడుపై మంచి గెలిచిన రోజు. జీవితంలోని అడ్డంకులు తొలగి విజయం రావాలని చేసే పూజ."},
+{key:"deepavali",match:["deepavali","diwali","lakshmi puja"],title:"దీపావళి లక్ష్మీ పూజ",icon:"🪔",time:"సాయంత్రం 6 గంటలకు",samagri:"దీపాలు, నూనె, పసుపు, కుంకుమ, నాణేలు",description:"చీకటిపై వెలుగు గెలిచిన పండుగ. ఇంట్లో ఐశ్వర్యం, ఆనందం నిండాలని దీపాలు వెలిగించి లక్ష్మీ పూజ చేస్తారు."},
+{key:"karthika",match:["karthika pournami","kartika purnima","karthika purnima"],title:"కార్తీక పౌర్ణమి దీపారాధన",icon:"🪔",time:"సాయంత్రం 6 గంటలకు",samagri:"దీపాలు, ఉసిరి, పూలు, నూనె",description:"కార్తీక మాసంలో అత్యంత పవిత్రమైన రోజు. దీపారాధనతో పాపాలు తొలగి పుణ్యం కలుగుతుందని నమ్మకం."},
+{key:"vaikuntha",match:["vaikuntha ekadashi","mukoti ekadashi"],title:"వైకుంఠ ఏకాదశి పూజ",icon:"🛕",time:"ఉదయం 5 గంటలకు",samagri:"తులసి, పూలు, పండ్లు",description:"వైకుంఠ ద్వారం తెరుచుకునే పవిత్ర ఏకాదశి. విష్ణు దర్శనం, పూజతో మోక్ష ఫలం కలుగుతుందని భక్తుల విశ్వాసం."}
+];
+let festivalCache = {};
+async function festivalDates(year) {
+    if (festivalCache[year]) return festivalCache[year];
+    try {
+        const url = "https://fatcalendar.com/api/v1/festivals?tradition=telugu&lang=en&year=" + year + "&lat=17.6868&lon=83.2185&tz=Asia/Kolkata";
+        const r = await fetch(url);
+        const raw = await r.json();
+        const list = [];
+        (function walk(x) {
+            if (Array.isArray(x)) return x.forEach(walk);
+            if (x && typeof x === "object") {
+                const date = x.date || x.day || x.civilDate || "";
+                const name = x.name || x.title || x.label || "";
+                if (/^\d{4}-\d{2}-\d{2}$/.test(date) && name) list.push({ date, name: String(name).toLowerCase() });
+                Object.values(x).forEach(walk);
+            }
+        })(raw);
+        festivalCache[year] = list;
+        return list;
+    } catch (e) { console.log("Festivals error", e.message); return []; }
+}
+async function refreshSpecialPoojas() {
+    for (const t of SPECIAL_TEMPLATES) {
+        let p = await Pooja.findOne({ festivalKey: t.key });
+        if (!p) p = await new Pooja({ title: t.title, type: "special", icon: t.icon, price: 0, time: t.time,
+            description: t.description, samagri: t.samagri, festivalKey: t.key, autoYear: true, active: false }).save();
+    }
+    const today = istDate(), year = Number(today.slice(0, 4));
+    const all = [...(await festivalDates(year)), ...(await festivalDates(year + 1))];
+    const autos = await Pooja.find({ autoYear: true });
+    for (const p of autos) {
+        const t = SPECIAL_TEMPLATES.find(x => x.key === p.festivalKey);
+        if (!t) continue;
+        const found = all.filter(f => f.date >= today && t.match.some(m => f.name.includes(m)))
+            .sort((a, b) => a.date.localeCompare(b.date))[0];
+        if (found && (!p.dates.length || p.dates[0] !== found.date)) {
+            p.dates = [found.date];
+            await p.save();
+        }
+    }
+}
+
 app.get("/api/poojas", async (req, res) => {
     try {
+        await refreshSpecialPoojas();
         const poojas = await Pooja.find().sort({ createdAt: -1 });
         res.json({ poojas });
     } catch (err) {
@@ -126,20 +188,43 @@ app.post("/api/admin/poojas", async (req, res) => {
             return res.status(401).json({ message: "Admin password tappu" });
         }
         const { title, type, icon, days, price, time, description, samagri, dakshina, dates } = req.body;
-        if (!title || !days || !price) {
-            return res.status(400).json({ message: "Pooja peru, days, price ivvu mawa" });
+        if (!title || !price) {
+            return res.status(400).json({ message: "Pooja peru, price ivvu mawa" });
         }
         const pooja = await new Pooja({
             title, type: type || "nithya", icon: icon || "🪔",
-            days: Number(days), price: Number(price),
+            days: Number(days || 1), price: Number(price),
             time: time || "", description: description || "",
             samagri: samagri || "", dakshina: dakshina || "",
-            dates: Array.isArray(dates) ? dates : []
+            dates: Array.isArray(dates) ? dates : [], active: true
         }).save();
         res.json({ message: "Pooja add ayindi", pooja });
     } catch (err) {
         console.log(err);
         res.status(500).json({ message: "Pooja add error vachindi" });
+    }
+});
+
+app.post("/api/admin/poojas/update", async (req, res) => {
+    try {
+        if (!process.env.ADMIN_PASSWORD || req.body.password !== process.env.ADMIN_PASSWORD) {
+            return res.status(401).json({ message: "Admin password tappu" });
+        }
+        const b = req.body;
+        if (!b.id || !b.title) return res.status(400).json({ message: "Pooja peru ivvu mawa" });
+        const old = await Pooja.findById(b.id);
+        const pooja = await Pooja.findByIdAndUpdate(b.id, {
+            title: b.title, type: b.type || "nithya", icon: b.icon || "🪔",
+            days: 1, price: Number(b.price || 0), time: b.time || "",
+            description: b.description || "", samagri: b.samagri || "",
+            dakshina: b.dakshina || "",
+            dates: old && old.autoYear ? old.dates : (Array.isArray(b.dates) ? b.dates : []),
+            active: Number(b.price || 0) > 0
+        }, { new: true });
+        res.json({ message: "Pooja update ayindi", pooja });
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({ message: "Pooja update error vachindi" });
     }
 });
 
@@ -260,21 +345,22 @@ app.post("/api/create-order", async (req, res) => {
         }
         const pooja = poojaId ? await Pooja.findById(poojaId) : null;
         if (!pooja) return res.status(400).json({ message: "Pooja kanipinchaledhu" });
+        if (!pooja.price) return res.status(400).json({ message: "Ee pooja inka open kaledhu" });
 
+        const amount = pooja.type === "nithya" ? pooja.price * Number(req.body.days || 1) : pooja.price;
         const booking = await new Booking({
-    poojaId: String(pooja._id), puja: pooja.title,
-    days: Number(req.body.days || pooja.days || 1),
-    renewal: !!renewal, date, gotram: gotram || "", peru,
-    nakshatram, family, phone, sankalpam,
-    amount: pooja.type === "nithya" ? pooja.price * Number(req.body.days || 1) : pooja.price
-}).save();
+            poojaId: String(pooja._id), puja: pooja.title,
+            days: Number(req.body.days || pooja.days || 1),
+            renewal: !!renewal, date, gotram: gotram || "", peru,
+            nakshatram, family, phone, sankalpam, amount
+        }).save();
 
         const auth = Buffer.from(process.env.RAZORPAY_KEY_ID + ":" + process.env.RAZORPAY_KEY_SECRET).toString("base64");
         const response = await fetch("https://api.razorpay.com/v1/orders", {
             method: "POST",
             headers: { "Content-Type": "application/json", "Authorization": "Basic " + auth },
             body: JSON.stringify({
-                amount: Math.round((pooja.type === "nithya" ? pooja.price * Number(req.body.days || 1) : pooja.price) * 100),
+                amount: Math.round(amount * 100),
                 currency: "INR",
                 receipt: "puja_" + booking._id,
                 notes: { peru, phone, puja: pooja.title, days: String(pooja.days) }
