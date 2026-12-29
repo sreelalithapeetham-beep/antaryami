@@ -52,6 +52,7 @@ const bookingSchema = new mongoose.Schema({
     date: { type: String, default: "" },
     puja: { type: String, default: "" },
     poojaId: { type: String, default: "" },
+    userEmail: { type: String, default: "" },
     days: { type: Number, default: 1 },
     renewal: { type: Boolean, default: false },
     expiryDate: { type: Date, default: null },
@@ -112,6 +113,13 @@ function endTime(x) {
         }
     }
     return ampm(x.endsAt.local);
+}
+async function userFromToken(token) {
+    if (!token) return null;
+    try {
+        const decoded = jwt.verify(token, process.env.JWT_SECRET || "antaryami-secret");
+        return await User.findById(decoded.userId);
+    } catch (e) { return null; }
 }
 
 const SPECIAL_TEMPLATES = [
@@ -342,9 +350,11 @@ app.post("/api/create-order", async (req, res) => {
         const pooja = poojaId ? await Pooja.findById(poojaId) : null;
         if (!pooja) return res.status(400).json({ message: "Pooja kanipinchaledhu" });
         if (!pooja.price) return res.status(400).json({ message: "Ee pooja inka open kaledhu" });
+        const user = await userFromToken(req.body.token);
         const amount = pooja.type === "nithya" ? pooja.price * Number(req.body.days || 1) : pooja.price;
         const booking = await new Booking({
             poojaId: String(pooja._id), puja: pooja.title,
+            userEmail: user ? user.email : (req.body.email || ""),
             days: Number(req.body.days || pooja.days || 1),
             renewal: !!renewal, date, gotram: gotram || "", peru,
             nakshatram, family, phone, sankalpam, amount
@@ -401,6 +411,33 @@ app.post("/api/verify-payment", async (req, res) => {
     } catch (err) {
         console.log(err);
         res.status(500).json({ message: "Verify error vachindi" });
+    }
+});
+
+app.post("/api/my-bookings", async (req, res) => {
+    try {
+        const user = await userFromToken(req.body.token);
+        const email = user ? user.email : (req.body.email || "");
+        const phone = String(req.body.phone || "").replace(/\D/g, "").slice(-10);
+        if (!email && !phone) return res.status(401).json({ message: "Login cheyyandi" });
+        const or = [];
+        if (email) or.push({ userEmail: email });
+        if (phone) or.push({ phone: phone });
+        const bookings = await Booking.find({ $or: or }).sort({ createdAt: -1 }).limit(100).lean();
+        for (const b of bookings) {
+            const p = b.poojaId ? await Pooja.findById(b.poojaId).lean() : null;
+            b.icon = p ? p.icon : "🪔";
+            b.type = p ? p.type : "";
+            b.time = p ? p.time : "";
+            b.description = p ? p.description : "";
+            b.samagri = p ? p.samagri : "";
+            b.dakshina = p ? p.dakshina : "";
+            b.videoUrl = (p && b.status === "confirmed") ? (p.videoUrl || "") : "";
+        }
+        res.json({ bookings });
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({ message: "History load kaledhu" });
     }
 });
 
@@ -525,12 +562,10 @@ app.post("/api/sadhana", async (req, res) => {
 
 app.post("/api/my-history", async (req, res) => {
     try {
-        const token = req.body.token;
-        if (!token) return res.status(401).json({ message: "Login cheyyi" });
-        const decoded = jwt.verify(token, process.env.JWT_SECRET || "antaryami-secret");
-        const user = await User.findById(decoded.userId);
-        if (!user) return res.status(401).json({ message: "User ledhu" });
-        res.json({ name: user.name, email: user.email, chats: [], sadhanas: [] });
+        const user = await userFromToken(req.body.token);
+        if (!user) return res.status(401).json({ message: "Malli login cheyyi" });
+        const bookings = await Booking.find({ userEmail: user.email }).sort({ createdAt: -1 }).limit(100);
+        res.json({ name: user.name, email: user.email, bookings, chats: [], sadhanas: [] });
     } catch (err) {
         console.log(err);
         res.status(401).json({ message: "Malli login cheyyi" });
