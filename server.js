@@ -262,17 +262,19 @@ app.post("/api/create-order", async (req, res) => {
         if (!pooja) return res.status(400).json({ message: "Pooja kanipinchaledhu" });
 
         const booking = await new Booking({
-            poojaId: String(pooja._id), puja: pooja.title, days: pooja.days,
-            renewal: !!renewal, date, gotram: gotram || "", peru,
-            nakshatram, family, phone, sankalpam, amount: pooja.price
-        }).save();
+    poojaId: String(pooja._id), puja: pooja.title,
+    days: Number(req.body.days || pooja.days || 1),
+    renewal: !!renewal, date, gotram: gotram || "", peru,
+    nakshatram, family, phone, sankalpam,
+    amount: pooja.type === "nithya" ? pooja.price * Number(req.body.days || 1) : pooja.price
+}).save();
 
         const auth = Buffer.from(process.env.RAZORPAY_KEY_ID + ":" + process.env.RAZORPAY_KEY_SECRET).toString("base64");
         const response = await fetch("https://api.razorpay.com/v1/orders", {
             method: "POST",
             headers: { "Content-Type": "application/json", "Authorization": "Basic " + auth },
             body: JSON.stringify({
-                amount: Math.round(pooja.price * 100),
+                amount: Math.round((pooja.type === "nithya" ? pooja.price * Number(req.body.days || 1) : pooja.price) * 100),
                 currency: "INR",
                 receipt: "puja_" + booking._id,
                 notes: { peru, phone, puja: pooja.title, days: String(pooja.days) }
