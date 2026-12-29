@@ -22,9 +22,17 @@ body.home-page{background:#fff3d6;color:#4a1710;text-align:left;font-family:'Man
 .home-dropdown a{display:block;color:#7f1d1d;padding:12px 14px;border-radius:12px}
 .home-dropdown a:hover{background:#fef3c7}
 .menu-bar .spacer{flex:1}
-#welcomeBox{color:#fde68a;font-weight:bold;display:none}
 .menu-bar button{padding:9px 16px;border:2px solid #fde68a;border-radius:20px;background:#fff8ec;color:#7f1d1d;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif}
 .menu-bar #language{width:auto;padding:9px 14px;background:#fde68a;color:#7f1d1d;border:none;border-radius:20px;cursor:pointer;font-weight:bold;font-family:'Mandali',sans-serif}
+#profileBtn{display:none;align-items:center;gap:8px;border-radius:30px;padding:4px 14px 4px 4px}
+#profilePic{width:38px;height:38px;border-radius:50%;background:#ea580c;color:#fff;display:grid;place-items:center;font-size:18px;overflow:hidden}
+#profilePic img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+#profileModal{display:none;position:fixed;inset:0;background:#0008;z-index:99;place-items:center;padding:16px}
+.profile-card{background:#fff8ec;max-width:420px;width:100%;border-radius:22px;padding:24px;text-align:center;border:3px solid #d97706;max-height:92vh;overflow:auto}
+.profile-card h2{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal}
+.profile-card img{width:110px;height:110px;border-radius:50%;object-fit:cover;background:#fed7aa}
+.profile-card input{width:100%;padding:12px;margin:7px 0;border:2px solid #d97706;border-radius:12px;font-family:'Mandali',sans-serif;font-size:16px}
+.profile-card button{padding:11px 18px;margin:6px;border:none;border-radius:12px;background:#b91c1c;color:#fff;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif}
 .home-page .hero{position:relative;overflow:hidden;max-width:1400px;margin:10px auto 35px;padding:75px 7%;border-radius:28px;background:linear-gradient(90deg,#fff8ecf2 0 42%,#fff8ec66 58%,transparent 75%),url('hero.jpg') center/cover no-repeat}
 .home-page .hero h1{max-width:650px;color:#8b1e12;font-size:68px;line-height:1.25;font-family:'Suranna',serif;font-weight:normal}
 .home-page .hero h2{max-width:620px;color:#c2410c;font-family:'Suranna',serif;font-weight:normal}
@@ -102,10 +110,9 @@ body.home-page{background:#fff3d6;color:#4a1710;text-align:left;font-family:'Man
 </div>
 </div>
 <span class="spacer"></span>
-<span id="welcomeBox"></span>
 <button id="signInBtn" onclick="location.href='login.html'">Sign In</button>
 <button id="signUpBtn" onclick="location.href='login.html'">Sign Up</button>
-<button id="logoutBtn" style="display:none" onclick="logout()">Logout</button>
+<button id="profileBtn" onclick="openProfile()"><span id="profilePic">🙏</span><span id="profileName"></span></button>
 <select id="language" onchange="changeLanguage()">
 <option value="te">తెలుగు</option>
 <option value="en">English</option>
@@ -153,6 +160,19 @@ body.home-page{background:#fff3d6;color:#4a1710;text-align:left;font-family:'Man
 <textarea id="feedbackText" rows="3" placeholder="మీ అభిప్రాయం రాయండి"></textarea>
 <br><button class="main-btn" onclick="sendFeedback()">Feedback పంపండి</button>
 </section>
+<div id="profileModal" onclick="if(event.target===this)this.style.display='none'">
+<div class="profile-card">
+<h2>నా Profile</h2>
+<img id="bigProfilePic" src="" alt="">
+<br><label style="color:#b91c1c;font-weight:bold;cursor:pointer">📷 Photo marchandi<input id="photoInput" type="file" accept="image/*" hidden onchange="changePhoto(event)"></label>
+<input id="pName" placeholder="పేరు">
+<input id="pGotram" placeholder="గోత్రం">
+<input id="pFamily" placeholder="కుటుంబ సభ్యుల పేర్లు">
+<button onclick="saveProfile()">Save</button>
+<button onclick="logout()">Logout</button>
+<button onclick="document.getElementById('profileModal').style.display='none'">Close</button>
+</div>
+</div>
 <footer>
 <p id="footerLine">🪔 నిన్ను నువ్వు తెలుసుకోవడమే నిజమైన ప్రయాణం</p>
 <p style="color:#f5c76e;margin-top:10px;" id="footerBrand">అంతర్యామి</p>
@@ -166,18 +186,26 @@ body.home-page{background:#fff3d6;color:#4a1710;text-align:left;font-family:'Man
 </div>
 </footer>
 <script>
+function getProfile(){try{return JSON.parse(localStorage.getItem("antaryami-profile")||"{}")}catch(e){return{}}}
+function showProfile(){
+let p=getProfile(),name=p.name||localStorage.getItem("name")||"";
 if(localStorage.getItem("token")){
 document.getElementById("signInBtn").style.display="none";
 document.getElementById("signUpBtn").style.display="none";
-document.getElementById("logoutBtn").style.display="inline-block";
-let userName=localStorage.getItem("name");
-if(userName){
-let box=document.getElementById("welcomeBox");
-box.style.display="inline-block";
-box.textContent="🪔 స్వాగతం, "+userName+" గారు";
+document.getElementById("profileBtn").style.display="flex";
+document.getElementById("profileName").textContent=name;
+document.getElementById("profilePic").innerHTML=p.photo?'<img src="'+p.photo+'" alt="">':(name?name[0].toUpperCase():"🙏");
+}else{
+document.getElementById("signInBtn").style.display="inline-block";
+document.getElementById("signUpBtn").style.display="inline-block";
+document.getElementById("profileBtn").style.display="none";
 }
 }
-function logout(){localStorage.removeItem("token");localStorage.removeItem("name");window.location.reload();}
+function openProfile(){let p=getProfile();document.getElementById("pName").value=p.name||localStorage.getItem("name")||"";document.getElementById("pGotram").value=p.gotram||"";document.getElementById("pFamily").value=p.family||"";document.getElementById("bigProfilePic").src=p.photo||"";document.getElementById("profileModal").style.display="grid";}
+function changePhoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(){let img=new Image();img.onload=function(){let c=document.createElement("canvas");c.width=c.height=300;let x=c.getContext("2d");let s=Math.min(img.width,img.height);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,300,300);let p=getProfile();p.photo=c.toDataURL("image/jpeg",.8);localStorage.setItem("antaryami-profile",JSON.stringify(p));document.getElementById("bigProfilePic").src=p.photo;showProfile();};img.src=r.result;};r.readAsDataURL(f);}
+function saveProfile(){let p=getProfile();p.name=document.getElementById("pName").value.trim();p.gotram=document.getElementById("pGotram").value.trim();p.family=document.getElementById("pFamily").value.trim();localStorage.setItem("antaryami-profile",JSON.stringify(p));if(p.name)localStorage.setItem("name",p.name);showProfile();alert("Profile save ayindi");}
+showProfile();
+function logout(){localStorage.removeItem("token");localStorage.removeItem("name");localStorage.removeItem("antaryami-profile");window.location.reload();}
 function toggleHomeMenu(event){event.stopPropagation();let menu=document.getElementById("homeDropdown");menu.style.display=menu.style.display==="block"?"none":"block";}
 document.addEventListener("click",function(){document.getElementById("homeDropdown").style.display="none";});
 function openFeedback(){document.getElementById("homeDropdown").style.display="none";let box=document.getElementById("feedbackBox");box.style.display="block";box.scrollIntoView({behavior:"smooth",block:"center"});}
