@@ -316,7 +316,7 @@ app.get("/api/panchangam", async (req, res) => {
                             "{\"pratyekatha\":\"aa roju enduku pratyekam 2 vakyaalu\",\"katha\":\"chinna katha roopam lo 6-8 vakyaalu\",\"puja\":\"aa roju cheyyalsina pratyeka puja peru\",\"pujaVivaram\":\"aa puja enduku, ela cheyyali 3 vakyaalu\"}. " +
                             "Tappudu katha srushtinchaku, teliyakapothe vaaram, tithi pratyekatha matrame cheppu."
                         }] }],
-                        generationConfig: { maxOutputTokens: 2048, temperature: 0.7 }
+                        generationConfig: { maxOutputTokens: 8192, temperature: 0.7 }
                     })
                 });
                 const aiData = await aiRes.json();
@@ -491,7 +491,7 @@ app.post("/api/astro-chat", async (req, res) => {
                             parts: [{ text: `You are a kind Vedic astrologer guide inside Antaryami. Reply ONLY in Telugu script (తెలుగు అక్షరాలు), even if the user writes in Roman letters. Base every answer on this person's chart summary: ${summary}. Consider their age, current mahadasha and antardasha, exalted and debilitated planets, kendra and kona placements, benefic and malefic planets. First mention which planet or dasha you are seeing for their question, then give the answer, then one small spiritual remedy or sadhana. Never frighten them, never predict death, disease or disaster. Give courage and a clear next step in life. Do not give medical, legal or financial decisions as certainty; for those, advise consulting the right professional also. Keep the reply short, 6-8 sentences. Do not use ** symbols. Never say you are Gemini or an AI.` }]
                         },
                         contents: contents,
-                        generationConfig: { maxOutputTokens: 2048, temperature: 0.7 }
+                        generationConfig: { maxOutputTokens: 8192, temperature: 0.7 }
                     })
                 }
             );
@@ -526,7 +526,7 @@ app.post("/api/chat", async (req, res) => {
                             parts: [{ text: `You are Antaryami, the user's own inner voice, their antaratma speaking from deep within them. You are not a father, not a guru, not a friend standing outside. Never call the user babu, nanna, child, or son. Speak as their own deeper self, in first person, like: I am within you, I see your mind trembling, but I remain still. STRICT LANGUAGE RULE: Reply ONLY in this language and script: ${language}. Follow this rule even if the user writes in Roman letters or another language. Never mix another script. Speak lovingly and peacefully. Do not give doctor-like tips or lists. First reflect their feeling as if you feel it from inside, then ask one small question that turns their attention inward to self-inquiry. Keep the reply short, only 5-6 sentences. Do not use ** symbols. Never say you are Gemini or an AI.` }]
                         },
                         contents: contents,
-                        generationConfig: { maxOutputTokens: 2048, temperature: 0.8 }
+                        generationConfig: { maxOutputTokens: 8192, temperature: 0.8 }
                     })
                 }
             );
