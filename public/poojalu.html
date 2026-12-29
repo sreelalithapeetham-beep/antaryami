@@ -24,6 +24,9 @@ h1{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;text-align:cente
 .more.open{display:block}
 .view-btn{width:100%;margin-top:12px;padding:12px;background:#fff;color:#b91c1c;border:2px solid #d97706;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif}
 .book-btn{width:100%;margin-top:10px;padding:13px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border:none;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif}
+.video{margin-top:10px}
+.video iframe{width:100%;aspect-ratio:16/9;border:none;border-radius:12px}
+.video-btn{display:block;text-align:center;padding:12px;background:#dc2626;color:#fff;border-radius:12px;margin-top:10px}
 .empty{grid-column:1/-1;background:#fff;border-radius:16px;padding:22px;text-align:center;font-weight:bold}
 .subscription{background:#fee2e2;border:2px solid #b91c1c;border-radius:18px;padding:18px;margin-bottom:24px;font-weight:bold;display:none}
 @media(max-width:850px){.cats,.grid{grid-template-columns:1fr}h1{font-size:36px}}
@@ -48,6 +51,12 @@ function dateNice(d){
 if(!d)return "";
 const dt=new Date(d+"T00:00:00");
 return isNaN(dt)?d:dt.toLocaleDateString("te-IN",{day:"numeric",month:"long",year:"numeric",weekday:"long"});
+}
+function videoHtml(url){
+if(!url)return "";
+const m=String(url).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+if(m)return "<div class='video'><iframe src='https://www.youtube.com/embed/"+m[1]+"' allowfullscreen loading='lazy'></iframe></div>";
+return "<a class='video-btn' href='"+esc(url)+"' target='_blank'>▶️ పూజ Video చూడండి</a>";
 }
 function toggleMore(id,btn){
 const box=document.getElementById("more-"+id);
@@ -85,6 +94,7 @@ return "<div class='pooja-card'>"+
 (type!=="nithya"&&nextDate?"<div>📅 తేదీ: "+esc(dateNice(nextDate))+"</div>":"")+
 (p.samagri?"<div>🧺 సామగ్రి: "+esc(p.samagri)+"</div>":"")+
 (p.dakshina?"<div>🙏 దక్షిణ: "+esc(p.dakshina)+"</div>":"")+
+videoHtml(p.videoUrl)+
 "</div>"+
 "<button class='book-btn' onclick=\"location.href='puja.html?id="+p._id+"'\">"+
 (type==="nithya"?"తేదీలు ఎంచుకుని బుక్ చేయండి →":"బుక్ చేయండి →")+"</button></div>";

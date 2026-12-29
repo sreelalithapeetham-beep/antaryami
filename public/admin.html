@@ -93,6 +93,7 @@ td a{color:#b91c1c;text-decoration:none}
 <input id="pSamagri" placeholder="Samagri">
 <input id="pDakshina" placeholder="Dakshina vivaraalu">
 </div>
+<input id="pVideoUrl" placeholder="▶️ Video URL (YouTube link paste cheyyi)">
 <textarea id="pDescription" placeholder="Description"></textarea>
 <button class="save" id="saveBtn" onclick="savePooja()">🪔 Pooja Add Cheyyi</button>
 <div id="poojaMsg"></div>
@@ -151,7 +152,7 @@ function delBtn(type,id){return "<button class='iconBtn del' title='Delete' oncl
 
 function openForm(type){
 editingId=null;editingAuto=false;
-["pTitle","pPrice","pTime","pDates","pSamagri","pDakshina","pDescription"].forEach(id=>document.getElementById(id).value="");
+["pTitle","pPrice","pTime","pDates","pSamagri","pDakshina","pVideoUrl","pDescription"].forEach(id=>document.getElementById(id).value="");
 document.getElementById("pIcon").value="🪔";
 document.getElementById("pType").value=type;
 document.getElementById("pType").disabled=false;
@@ -182,6 +183,7 @@ document.getElementById("pTime").value=p.time||"";
 document.getElementById("pDates").value=(p.dates||[]).join(", ");
 document.getElementById("pSamagri").value=p.samagri||"";
 document.getElementById("pDakshina").value=p.dakshina||"";
+document.getElementById("pVideoUrl").value=p.videoUrl||"";
 document.getElementById("pDescription").value=p.description||"";
 document.getElementById("formTitle").textContent="✏️ Pooja Edit Cheyyi";
 document.getElementById("saveBtn").textContent="✅ Save Changes";
@@ -189,7 +191,7 @@ if(editingAuto){
 document.getElementById("pType").disabled=true;
 const note=document.getElementById("autoNote");
 note.style.display="block";
-note.textContent="📅 Panchangam Date: "+((p.dates&&p.dates[0])||"Date inka raledhu")+" | Ee date automatic, date ayipothe next year di vasthundi. Peru, price, description anni marchukovachu. Price 0 pedithe user ki kanapadadhu.";
+note.textContent="📅 Panchangam Date: "+((p.dates&&p.dates[0])||"Date inka raledhu")+" | Ee date automatic, date ayipothe next year di vasthundi. Peru, price, video, description anni marchukovachu. Price 0 pedithe user ki kanapadadhu.";
 }
 typeChanged();
 }
@@ -202,6 +204,7 @@ time:document.getElementById("pTime").value.trim(),
 description:document.getElementById("pDescription").value.trim(),
 samagri:document.getElementById("pSamagri").value.trim(),
 dakshina:document.getElementById("pDakshina").value.trim(),
+videoUrl:document.getElementById("pVideoUrl").value.trim(),
 dates:type==="nithya"?[]:document.getElementById("pDates").value.split(",").map(d=>d.trim()).filter(Boolean)};
 if(!body.title){msg.textContent="Pooja peru tappakunda ivvu mawa";return;}
 if(!editingId&&!body.price){msg.textContent="Price tappakunda ivvu mawa";return;}
@@ -224,6 +227,7 @@ if(!list.length)return "<div class='empty'>Inka poojalu levu, + Add cheyyi</div>
 return "<div class='tableWrap'><table><thead><tr><th>Pooja</th><th>"+(type==="nithya"?"1 Day Price":"Date / Price")+"</th><th>Time</th><th>Actions</th></tr></thead><tbody>"+
 slice(list,type).map(p=>"<tr><td>"+esc(p.icon||"🪔")+" "+esc(p.title)+
 (p.autoYear?"<br>📿 Panchangam":"")+
+(p.videoUrl?"<br>▶️ Video undi":"")+
 (type==="special"?(p.price&&p.active!==false?"<br>✅ User ki kanapaduthundi":"<br>⏳ Price pettale, user ki kanapadadhu"):"")+
 "</td><td>"+(p.dates&&p.dates.length?"📅 "+esc(p.dates.join(", "))+"<br>":"")+
 (p.price?"₹"+esc(p.price)+(type==="nithya"?"/day":""):"Price pettale")+
