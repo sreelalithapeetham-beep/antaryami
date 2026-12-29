@@ -7,13 +7,14 @@
 .wrap{max-width:1200px;margin:auto}a{color:#b91c1c;font-weight:bold;text-decoration:none}
 h1{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;text-align:center;font-size:46px;margin:14px 0 4px}
 .sub{text-align:center;font-weight:bold;color:#5b3a2e;margin-bottom:28px}
-.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.cat{border:2px solid #fff;border-radius:22px;padding:30px 20px;text-align:center;cursor:pointer;box-shadow:0 14px 30px #9a341233}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.cat{border:2px solid #fff;border-radius:22px;padding:26px 14px;text-align:center;cursor:pointer;box-shadow:0 14px 30px #9a341233}
 .cat.active{outline:4px solid #b91c1c}.cat:nth-child(1){background:linear-gradient(160deg,#fde68a,#fbbf24)}
 .cat:nth-child(2){background:linear-gradient(160deg,#fbcfe8,#f472b6)}.cat:nth-child(3){background:linear-gradient(160deg,#99f6e4,#5eead4)}
-.icon{width:76px;height:76px;margin:0 auto 14px;background:#ffffffcc;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:40px}
-.cat h2{color:#7f1d1d;font-family:'Suranna',serif;font-weight:normal;font-size:31px;margin:0 0 8px}
-.cat p{font-weight:bold;color:#431407}.cat button,.btn{padding:11px 20px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border:none;border-radius:12px;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif}
+.cat:nth-child(4){background:linear-gradient(160deg,#fecaca,#f87171)}.cat:nth-child(5){background:linear-gradient(160deg,#ddd6fe,#a78bfa)}
+.icon{width:70px;height:70px;margin:0 auto 12px;background:#ffffffcc;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:36px}
+.cat h2{color:#7f1d1d;font-family:'Suranna',serif;font-weight:normal;font-size:27px;margin:0 0 8px}
+.cat p{font-weight:bold;color:#431407}.cat button,.btn{padding:11px 16px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border:none;border-radius:12px;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif}
 #listTitle{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;text-align:center;font-size:36px;margin:42px 0 18px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:50px;align-items:start}
 .pooja-card{background:linear-gradient(160deg,#fff8ec,#ffe4c7);border:2px solid #d97706;border-radius:20px;padding:22px;font-weight:bold;line-height:1.85;text-align:center}
@@ -27,7 +28,7 @@ h1{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;text-align:cente
 .locked{margin-top:10px;background:#fef3c7;border:2px dashed #d97706;border-radius:12px;padding:12px;text-align:center}
 .empty{grid-column:1/-1;background:#fff;border-radius:16px;padding:22px;text-align:center;font-weight:bold}
 .subscription{background:#fee2e2;border:2px solid #b91c1c;border-radius:18px;padding:18px;margin-bottom:24px;font-weight:bold;display:none}
-@media(max-width:850px){.cats,.grid{grid-template-columns:1fr}h1{font-size:36px}}
+@media(max-width:850px){.cats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}h1{font-size:36px}}
 </style><script src="api.js"></script></head>
 <body><div class="wrap">
 <p><a href="index.html">← Home</a> &nbsp; <a href="history.html">📜 నా History</a></p>
@@ -37,12 +38,14 @@ h1{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;text-align:cente
 <div class="cat" id="cat-nithya" onclick="showPoojas('nithya')"><div class="icon">🪔</div><h2>నిత్య పూజ</h2><p>ప్రతిరోజూ జరిగే పూజలు, అర్చనలు</p><button>పూజలు చూడండి →</button></div>
 <div class="cat" id="cat-special" onclick="showPoojas('special')"><div class="icon">🌺</div><h2>ప్రత్యేక పూజ</h2><p>పండుగలు, విశేష రోజుల్లో జరిగే పూజలు</p><button>పూజలు చూడండి →</button></div>
 <div class="cat" id="cat-personal" onclick="showPoojas('personal')"><div class="icon">🙏</div><h2>వ్యక్తిగత పూజ</h2><p>మీ కోసమే ప్రత్యేకంగా 1-to-1 పూజ</p><button>పూజలు చూడండి →</button></div>
+<div class="cat" id="cat-homam" onclick="showPoojas('homam')"><div class="icon">🔥</div><h2>హోమాలు</h2><p>గణపతి, నవగ్రహ, చండీ హోమాలు</p><button>హోమాలు చూడండి →</button></div>
+<div class="cat" id="cat-graha" onclick="showPoojas('graha')"><div class="icon">🪐</div><h2>గ్రహ పూజ</h2><p>నవగ్రహాలకు ప్రత్యేక పూజలు</p><button>పూజలు చూడండి →</button></div>
 </section>
 <h2 id="listTitle">🪔 నిత్య పూజలు</h2><section class="grid" id="poojasGrid"></section>
 </div>
 <script>
 let allPoojas=[];
-const typeName={nithya:"🪔 నిత్య పూజలు",special:"🌺 ప్రత్యేక పూజలు",personal:"🙏 వ్యక్తిగత పూజలు"};
+const typeName={nithya:"🪔 నిత్య పూజలు",special:"🌺 ప్రత్యేక పూజలు",personal:"🙏 వ్యక్తిగత పూజలు",homam:"🔥 హోమాలు",graha:"🪐 గ్రహ పూజలు"};
 function esc(t){const d=document.createElement("div");d.textContent=t||"";return d.innerHTML;}
 function todayIST(){return new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"});}
 function dateNice(d){
@@ -79,6 +82,7 @@ return "<div class='pooja-card'>"+
 "<h3>"+esc(p.title)+"</h3>"+
 (type!=="nithya"&&nextDate?"<div class='date'>📅 "+esc(dateNice(nextDate))+"</div>":"")+
 "<div class='price'>₹"+esc(p.price)+(type==="nithya"?"/రోజు":"")+"</div>"+
+(p.samagriPrice?"<div>🧺 సామగ్రితో +₹"+esc(p.samagriPrice)+"</div>":"")+
 "<button class='view-btn' onclick=\"toggleMore('"+p._id+"',this)\">View More ↓</button>"+
 "<div class='more' id='more-"+p._id+"'>"+
 (p.description?"<div>"+esc(p.description)+"</div>":"")+
