@@ -5,273 +5,296 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Panel | అంతర్యామి</title>
 <link href="https://fonts.googleapis.com/css2?family=Suranna&family=Mandali&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <style>
-*{box-sizing:border-box}
-body{background:#fff3d6;color:#4a1710;font-family:'Mandali',sans-serif;margin:0;padding:20px}
-.box{max-width:1000px;margin:30px auto;background:linear-gradient(160deg,#fff8ec,#ffe4c7);border:3px solid #d97706;border-radius:24px;padding:28px;box-shadow:0 18px 40px #9a341226}
-h1{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;text-align:center;font-size:42px;margin:0 0 8px}
-h2{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;font-size:30px;margin:34px 0 10px}
-p{text-align:center;font-weight:bold;color:#5b3a2e}
-input,select,textarea{width:100%;padding:14px;border:2px solid #fdba74;border-radius:14px;font-size:17px;font-family:'Mandali',sans-serif;margin:10px 0;background:#fff}
-button{width:100%;padding:14px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border:none;border-radius:14px;font-size:17px;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif}
-.del-btn{width:auto;padding:8px 12px;font-size:14px;background:#dc2626;border-radius:10px}
-.confirm-btn{width:auto;padding:8px 12px;font-size:14px;background:#15803d;border-radius:10px}
-.pending-btn{width:auto;padding:8px 12px;font-size:14px;background:#d97706;border-radius:10px}
-.clear-btn{width:auto;padding:10px 16px;font-size:15px;background:#7f1d1d;margin:0 0 12px}
-#msg,#poojaMsg{text-align:center;font-weight:bold;color:#b91c1c;margin-top:14px}
+*{box-sizing:border-box}body{margin:0;background:#fff7e8;color:#4a1710;font-family:'Mandali',sans-serif}
+button{cursor:pointer;font-family:'Mandali',sans-serif;font-weight:bold;border:none;border-radius:10px}
+input,select,textarea{width:100%;padding:12px;border:2px solid #fdba74;border-radius:12px;font-size:16px;font-family:'Mandali',sans-serif;margin:7px 0;background:#fff}
+#loginBox{max-width:420px;margin:80px auto;background:#fff;padding:28px;border:3px solid #d97706;border-radius:22px;text-align:center}
+#loginBox button,.save{width:100%;padding:14px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;font-size:17px}
+#msg,#poojaMsg{color:#b91c1c;font-weight:bold;text-align:center;margin-top:12px}
 #data{display:none}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
-.stat{background:#7c2d12;color:#fde68a;border-radius:16px;padding:16px;text-align:center;font-weight:bold;font-size:17px;line-height:1.7}
-.stat b{display:block;font-size:30px;color:#fff}
-table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+.layout{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:linear-gradient(180deg,#7c2d12,#991b1b);color:#fff;padding:24px 16px;position:sticky;top:0;height:100vh}
+.side h1{font-family:'Suranna',serif;font-weight:normal;font-size:32px;margin:0 0 24px;text-align:center}
+.side a{display:block;color:#fff;text-decoration:none;padding:13px 14px;border-radius:12px;font-weight:bold;margin:6px 0}
+.side a:hover{background:#ffffff26}
+.main{padding:26px;max-width:1250px;width:100%;margin:auto}
+.main>h1{font-family:'Suranna',serif;font-weight:normal;color:#8b1e12;font-size:40px;margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stat{background:#fff;border:2px solid #fed7aa;border-radius:16px;padding:16px;text-align:center;font-weight:bold}
+.stat b{display:block;font-size:30px;color:#b91c1c}
+.card{background:#fff;border:2px solid #fed7aa;border-radius:18px;padding:20px;margin:0 0 22px;box-shadow:0 8px 24px #9a341214}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.head h2{font-family:'Suranna',serif;font-weight:normal;color:#8b1e12;font-size:30px;margin:0}
+.add{padding:11px 18px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff}
+.pdf{padding:11px 18px;background:#dc2626;color:#fff}
+.clear{padding:10px 14px;background:#7f1d1d;color:#fff}
+.tableWrap{overflow-x:auto;margin-top:14px}
+table{width:100%;border-collapse:collapse;min-width:650px}
 th{background:#7c2d12;color:#fde68a;padding:12px;text-align:left}
-td{padding:12px;border-top:1px solid #fed7aa;font-weight:bold;word-break:break-word;vertical-align:top;line-height:1.7}
+td{padding:12px;border-top:1px solid #fed7aa;font-weight:bold;vertical-align:top;line-height:1.6}
 td a{color:#b91c1c;text-decoration:none}
-.empty{background:#fff;border-radius:14px;padding:16px;font-weight:bold;text-align:center}
-.pager{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0}
-.pager button{width:auto;min-width:42px;padding:9px 13px;font-size:15px;background:#fff;color:#7f1d1d;border:2px solid #d97706}
-.pager button.active{background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff}
-.plan-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
-.plan-btns button{background:#fff;color:#7f1d1d;border:2px solid #d97706}
-.plan-btns button.active{background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff}
-@media(max-width:650px){.box{padding:20px 14px}h1{font-size:34px}th,td{padding:9px;font-size:14px}.plan-btns{grid-template-columns:1fr}}
+.iconBtn{width:40px;height:40px;font-size:18px;margin-right:6px}
+.edit{background:#fef3c7}.del{background:#fee2e2}
+.confirm{background:#15803d;color:#fff;padding:9px 12px}.pending{background:#d97706;color:#fff;padding:9px 12px}
+.empty{text-align:center;font-weight:bold;padding:18px}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;font-weight:bold}
+.pager select{width:auto;margin:0;padding:8px}
+.pages{display:flex;gap:6px;flex-wrap:wrap}
+.pages button{min-width:38px;padding:8px 11px;background:#fff;color:#7f1d1d;border:2px solid #d97706}
+.pages button.active{background:#ea580c;color:#fff}
+#formCard{display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;height:auto;padding:14px}.side h1{font-size:28px;margin-bottom:8px}.side nav{display:flex;overflow-x:auto}.side a{white-space:nowrap}.main{padding:16px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
 </style>
-<script src="api.js"></script></head>
+<script src="api.js"></script>
+</head>
 <body>
-<div class="box">
-<h1>🪔 Admin Panel</h1>
 
 <div id="loginBox">
-<p>Admin password ivvu</p>
+<h1>🪔 Admin Panel</h1><p>Admin password ivvu</p>
 <input type="password" id="adminPassword" placeholder="Admin password" onkeydown="if(event.key==='Enter')loadData()">
-<button onclick="loadData()">Submit</button>
-<div id="msg"></div>
+<button onclick="loadData()">Submit</button><div id="msg"></div>
 </div>
 
-<div id="data">
+<div id="data"><div class="layout">
+<aside class="side"><h1>🪔 అంతర్యామి</h1><nav>
+<a href="#dashboard">🏠 Dashboard</a>
+<a href="#nithyaSec">🪔 నిత్య పూజ</a>
+<a href="#specialSec">🌺 ప్రత్యేక పూజ</a>
+<a href="#personalSec">🙏 వ్యక్తిగత పూజ</a>
+<a href="#bookingsSec">📿 Bookings</a>
+<a href="#usersSec">👥 Users</a>
+<a href="#feedbackSec">⭐ Feedback</a>
+</nav></aside>
+
+<main class="main" id="dashboard">
+<h1>Admin Panel</h1>
 <div class="stats" id="stats"></div>
 
-<h2>➕ Pooja / Plan Add Cheyyi</h2>
-<input id="pTitle" placeholder="Pooja peru * ఉదా: Daily Pooja">
-<select id="pType">
+<section class="card" id="formCard">
+<div class="head"><h2 id="formTitle">➕ Pooja Add Cheyyi</h2>
+<button class="clear" onclick="closeForm()">✖ Close</button></div>
+<div class="grid">
+<input id="pTitle" placeholder="Pooja peru *">
+<select id="pType" onchange="typeChanged()">
 <option value="nithya">🪔 నిత్య పూజ</option>
 <option value="special">🌺 ప్రత్యేక పూజ</option>
 <option value="personal">🙏 వ్యక్తిగత పూజ</option>
 </select>
 <input id="pIcon" placeholder="Icon ఉదా: 🪔" value="🪔">
-
-<div class="plan-btns">
-<button type="button" onclick="setDays(1,this)">🪔 1 Day<br>Daily Pooja</button>
-<button type="button" onclick="setDays(30,this)">🪔 30 Days<br>Monthly Pooja</button>
-<button type="button" onclick="setDays(90,this)">🪔 90 Days<br>3 Months Pooja</button>
-</div>
-<input id="pDays" type="number" min="1" placeholder="Enni days? * ఉదా: 1 / 30 / 90">
-<input id="pPrice" type="number" min="1" placeholder="Price ₹ *">
+<input id="pPrice" type="number" min="1" placeholder="1 Day Price ₹ *">
 <input id="pTime" placeholder="Time ఉదా: ఉదయం 6 గంటలకు">
-<textarea id="pDescription" placeholder="Description"></textarea>
+<input id="pDates" placeholder="Dates, comma tho: 2027-01-01, 2027-01-15">
 <input id="pSamagri" placeholder="Samagri">
 <input id="pDakshina" placeholder="Dakshina vivaraalu">
-<input id="pDates" placeholder="Dates unte, comma tho ivvu ఉదా: 2027-01-01, 2027-01-15">
-<button onclick="addPooja()">🪔 Pooja Add Cheyyi</button>
+</div>
+<textarea id="pDescription" placeholder="Description"></textarea>
+<button class="save" id="saveBtn" onclick="savePooja()">🪔 Pooja Add Cheyyi</button>
 <div id="poojaMsg"></div>
+</section>
 
-<h2>🪔 Ippudu Unna Poojalu / Plans</h2>
-<div id="poojasBox"></div>
+<section class="card" id="nithyaSec"><div class="head"><h2>🪔 నిత్య పూజ</h2>
+<button class="add" onclick="openForm('nithya')">+ Add</button></div><div id="nithyaBox"></div></section>
 
-<h2>🪔 Puja Bookings</h2>
-<button class="clear-btn" onclick="deleteItem('bookings','pending','Pending bookings anni')">🗑️ Pending Anni Delete</button>
-<button class="clear-btn" onclick="deleteItem('bookings','all','Bookings anni')">🗑️ Bookings Anni Delete</button>
-<div id="bookingsBox"></div>
+<section class="card" id="specialSec"><div class="head"><h2>🌺 ప్రత్యేక పూజ</h2>
+<button class="add" onclick="openForm('special')">+ Add</button></div><div id="specialBox"></div></section>
 
-<h2>👥 Register Ayina Vallu</h2>
-<button class="clear-btn" onclick="deleteItem('users','all','Users andarini')">🗑️ Users Andarini Delete</button>
-<div id="usersBox"></div>
+<section class="card" id="personalSec"><div class="head"><h2>🙏 వ్యక్తిగత పూజ</h2>
+<button class="add" onclick="openForm('personal')">+ Add</button></div><div id="personalBox"></div></section>
 
-<h2>⭐ Feedback & Ratings</h2>
-<button class="clear-btn" onclick="deleteItem('feedbacks','all','Feedback anni')">🗑️ Feedback Anni Delete</button>
-<div id="feedbackBox"></div>
-</div>
-</div>
+<section class="card" id="bookingsSec"><div class="head"><h2>📿 Puja Bookings</h2><div>
+<button class="clear" onclick="deleteItem('bookings','pending','Pending bookings anni')">🗑️ Pending Delete</button>
+<button class="clear" onclick="deleteItem('bookings','all','Bookings anni')">🗑️ Anni Delete</button>
+</div></div><div id="bookingsBox"></div></section>
+
+<section class="card" id="usersSec"><div class="head"><h2>👥 Users</h2><div>
+<button class="pdf" onclick="downloadUsersPDF()">⬇️ Download PDF</button>
+<button class="clear" onclick="deleteItem('users','all','Users andarini')">🗑️ Andarini Delete</button>
+</div></div><div id="usersBox"></div></section>
+
+<section class="card" id="feedbackSec"><div class="head"><h2>⭐ Feedback & Ratings</h2>
+<button class="clear" onclick="deleteItem('feedbacks','all','Feedback anni')">🗑️ Anni Delete</button>
+</div><div id="feedbackBox"></div></section>
+
+</main></div></div>
 
 <script>
-function esc(t){const d=document.createElement("div");d.textContent=t||"";return d.innerHTML;}
-function dateText(d){return d?new Date(d).toLocaleString("en-IN",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:true}):"-";}
-let adminPass="";
-
-const PER_PAGE=10;
+let adminPass="",editingId=null;
 let allUsers=[],allFeedbacks=[],allBookings=[],allPoojas=[];
-
-function setDays(days,btn){
-document.getElementById("pDays").value=days;
-document.querySelectorAll(".plan-btns button").forEach(b=>b.classList.remove("active"));
-btn.classList.add("active");
-const title=document.getElementById("pTitle");
-if(!title.value){
-title.value=days===1?"Daily Pooja":days===30?"Monthly Pooja":days===90?"3 Months Pooja":"";
+const state={nithya:{page:1,per:5},special:{page:1,per:5},personal:{page:1,per:5},bookings:{page:1,per:5},users:{page:1,per:5},feedbacks:{page:1,per:5}};
+function esc(t){const d=document.createElement("div");d.textContent=t??"";return d.innerHTML;}
+function dateText(d){return d?new Date(d).toLocaleString("en-IN",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:true}):"-";}
+function slice(list,key){const s=state[key];return list.slice((s.page-1)*s.per,s.page*s.per);}
+function pager(list,key,fn){
+const s=state[key],pages=Math.max(1,Math.ceil(list.length/s.per));
+if(s.page>pages)s.page=pages;
+const from=list.length?(s.page-1)*s.per+1:0,to=Math.min(list.length,s.page*s.per);
+let nums="";
+for(let i=1;i<=pages;i++)nums+="<button class='"+(i===s.page?"active":"")+"' onclick=\"setPage('"+key+"',"+i+",'"+fn+"')\">"+i+"</button>";
+return "<div class='pager'><span>Showing "+from+" to "+to+" of "+list.length+
+" &nbsp; Show <select onchange=\"setPer('"+key+"',this.value,'"+fn+"')\">"+
+[5,10,20,50,100].map(n=>"<option "+(n===s.per?"selected":"")+">"+n+"</option>").join("")+
+"</select> per page</span><span class='pages'>"+
+(s.page>1?"<button onclick=\"setPage('"+key+"',"+(s.page-1)+",'"+fn+"')\">←</button>":"")+nums+
+(s.page<pages?"<button onclick=\"setPage('"+key+"',"+(s.page+1)+",'"+fn+"')\">→</button>":"")+"</span></div>";
 }
-}
+function setPage(key,p,fn){state[key].page=p;window[fn]();}
+function setPer(key,v,fn){state[key].per=Number(v);state[key].page=1;window[fn]();}
+function delBtn(type,id){return "<button class='iconBtn del' title='Delete' onclick=\"deleteItem('"+type+"','"+id+"','Ee item')\">🗑️</button>";}
 
-async function addPooja(){
-const msg=document.getElementById("poojaMsg");
-const body={
-password:adminPass,
-title:document.getElementById("pTitle").value.trim(),
-type:document.getElementById("pType").value,
-icon:document.getElementById("pIcon").value.trim()||"🪔",
-days:Number(document.getElementById("pDays").value),
+function openForm(type){
+editingId=null;
+["pTitle","pPrice","pTime","pDates","pSamagri","pDakshina","pDescription"].forEach(id=>document.getElementById(id).value="");
+document.getElementById("pIcon").value="🪔";
+document.getElementById("pType").value=type;
+document.getElementById("formTitle").textContent="➕ Pooja Add Cheyyi";
+document.getElementById("saveBtn").textContent="🪔 Pooja Add Cheyyi";
+typeChanged();
+document.getElementById("formCard").style.display="block";
+document.getElementById("formCard").scrollIntoView({behavior:"smooth"});
+}
+function closeForm(){document.getElementById("formCard").style.display="none";editingId=null;}
+function typeChanged(){
+const t=document.getElementById("pType").value;
+document.getElementById("pPrice").placeholder=t==="nithya"?"1 Day Price ₹ *":"Price ₹ *";
+document.getElementById("pDates").style.display=t==="nithya"?"none":"block";
+}
+function editPooja(id){
+const p=allPoojas.find(x=>x._id===id);if(!p)return;
+openForm(p.type||"nithya");editingId=id;
+document.getElementById("pTitle").value=p.title||"";
+document.getElementById("pIcon").value=p.icon||"🪔";
+document.getElementById("pPrice").value=p.price||"";
+document.getElementById("pTime").value=p.time||"";
+document.getElementById("pDates").value=(p.dates||[]).join(", ");
+document.getElementById("pSamagri").value=p.samagri||"";
+document.getElementById("pDakshina").value=p.dakshina||"";
+document.getElementById("pDescription").value=p.description||"";
+document.getElementById("formTitle").textContent="✏️ Pooja Edit Cheyyi";
+document.getElementById("saveBtn").textContent="✅ Save Changes";
+}
+async function savePooja(){
+const msg=document.getElementById("poojaMsg"),type=document.getElementById("pType").value;
+const body={password:adminPass,title:document.getElementById("pTitle").value.trim(),type:type,
+icon:document.getElementById("pIcon").value.trim()||"🪔",days:1,
 price:Number(document.getElementById("pPrice").value),
 time:document.getElementById("pTime").value.trim(),
 description:document.getElementById("pDescription").value.trim(),
 samagri:document.getElementById("pSamagri").value.trim(),
 dakshina:document.getElementById("pDakshina").value.trim(),
-dates:document.getElementById("pDates").value.split(",").map(d=>d.trim()).filter(Boolean)
-};
-if(!body.title||!body.days||!body.price){
-msg.textContent="Pooja peru, days, price tappakunda ivvu mawa";
-return;
-}
-msg.textContent="Wait cheyyi, pooja add avthundi...";
+dates:type==="nithya"?[]:document.getElementById("pDates").value.split(",").map(d=>d.trim()).filter(Boolean)};
+if(!body.title||!body.price){msg.textContent="Pooja peru, price tappakunda ivvu mawa";return;}
+msg.textContent="Wait cheyyi...";
 try{
-const res=await fetch("/api/admin/poojas",{
-method:"POST",headers:{"Content-Type":"application/json"},
-body:JSON.stringify(body)
-});
-const d=await res.json();
-if(!res.ok){msg.textContent=d.message||"Pooja add kaledhu";return;}
-msg.textContent="✅ Pooja add ayindi, user ki icon la kanapaduthundi";
-["pTitle","pDays","pPrice","pTime","pDescription","pSamagri","pDakshina","pDates"].forEach(id=>document.getElementById(id).value="");
-loadPoojas();
-}catch(err){msg.textContent="Server error, backend lo /api/admin/poojas undha chudali";}
+const res=await fetch("/api/admin/poojas",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+const d=await res.json();if(!res.ok){msg.textContent=d.message||"Save kaledhu";return;}
+if(editingId){
+await fetch("/api/admin/delete",{method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({password:adminPass,type:"poojas",id:editingId})});
 }
-
+msg.textContent="✅ Save ayindi";closeForm();loadPoojas();
+}catch(e){msg.textContent="Server error vachindi";}
+}
 async function loadPoojas(){
-try{
-const res=await fetch("/api/poojas");
-const data=await res.json();
-allPoojas=data.poojas||[];
-renderPoojas();
-}catch(err){
-document.getElementById("poojasBox").innerHTML="<div class='empty'>Poojalu load kaledhu</div>";
+try{const res=await fetch("/api/poojas");const data=await res.json();allPoojas=data.poojas||[];renderPoojas();}
+catch(e){alert("Poojalu load kaledhu");}
 }
+function poojaTable(type){
+const list=allPoojas.filter(p=>(p.type||"nithya")===type);
+if(!list.length)return "<div class='empty'>Inka poojalu levu, + Add cheyyi</div>";
+return "<div class='tableWrap'><table><thead><tr><th>Pooja</th><th>"+(type==="nithya"?"1 Day Price":"Price / Dates")+"</th><th>Time</th><th>Actions</th></tr></thead><tbody>"+
+slice(list,type).map(p=>"<tr><td>"+esc(p.icon||"🪔")+" "+esc(p.title)+"</td><td>₹"+esc(p.price)+(type==="nithya"?"/day":"")+
+(p.dates&&p.dates.length?"<br>📅 "+esc(p.dates.join(", ")):"")+"</td><td>"+esc(p.time||"-")+"</td>"+
+"<td><button class='iconBtn edit' title='Edit' onclick=\"editPooja('"+p._id+"')\">✏️</button>"+delBtn("poojas",p._id)+"</td></tr>").join("")+
+"</tbody></table></div>"+pager(list,type,"renderPoojas");
 }
-
 function renderPoojas(){
-const typeName={nithya:"🪔 నిత్య పూజ",special:"🌺 ప్రత్యేక పూజ",personal:"🙏 వ్యక్తిగత పూజ"};
-document.getElementById("poojasBox").innerHTML=allPoojas.length?
-"<table><thead><tr><th>Pooja</th><th>Days</th><th>Price</th><th>Delete</th></tr></thead><tbody>"+
-allPoojas.map(p=>"<tr><td>"+esc(p.icon||"🪔")+" "+esc(p.title)+"<br>"+esc(typeName[p.type]||p.type)+"</td><td>"+esc(p.days||p.duration||"-")+" days</td><td>₹"+esc(p.price)+"</td><td>"+delBtn("poojas",p._id)+"</td></tr>").join("")+
-"</tbody></table>"
-:"<div class='empty'>Inka poojalu levu, paina add cheyyi</div>";
-}
-
-function pageItems(list,page){return list.slice((page-1)*PER_PAGE,page*PER_PAGE);}
-function pager(total,page,fnName){
-const pages=Math.ceil(total/PER_PAGE);
-if(pages<=1)return "";
-let html="<div class='pager'>";
-if(page>1)html+="<button onclick='"+fnName+"("+(page-1)+")'>←</button>";
-for(let i=1;i<=pages;i++)html+="<button class='"+(i===page?"active":"")+"' onclick='"+fnName+"("+i+")'>"+i+"</button>";
-if(page<pages)html+="<button onclick='"+fnName+"("+(page+1)+")'>→</button>";
-return html+"</div>";
-}
-function delBtn(type,id){
-return "<button class='del-btn' onclick=\"deleteItem('"+type+"','"+id+"','Ee item')\">🗑️ Delete</button>";
+document.getElementById("nithyaBox").innerHTML=poojaTable("nithya");
+document.getElementById("specialBox").innerHTML=poojaTable("special");
+document.getElementById("personalBox").innerHTML=poojaTable("personal");
 }
 async function deleteItem(type,id,label){
 if(!confirm(label+" delete cheyyala? Malli radhu!"))return;
 try{
-const res=await fetch("/api/admin/delete",{
-method:"POST",headers:{"Content-Type":"application/json"},
-body:JSON.stringify({password:adminPass,type:type,id:id})
-});
-const d=await res.json();
-if(!res.ok){alert(d.message);return;}
-alert("Delete ayindi ✅");
-loadData();
-}catch(err){alert("Delete kaledhu, malli try cheyyi");}
+const res=await fetch("/api/admin/delete",{method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({password:adminPass,type:type,id:id})});
+const d=await res.json();if(!res.ok){alert(d.message);return;}
+alert("Delete ayindi ✅");loadData();
+}catch(e){alert("Delete kaledhu");}
 }
 async function setStatus(id,status){
 try{
-const res=await fetch("/api/admin/booking-status",{
-method:"POST",headers:{"Content-Type":"application/json"},
-body:JSON.stringify({password:adminPass,id:id,status:status})
-});
-const d=await res.json();
-if(!res.ok){alert(d.message);return;}
-loadData();
-}catch(err){alert("Status marchaledhu");}
+const res=await fetch("/api/admin/booking-status",{method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({password:adminPass,id:id,status:status})});
+const d=await res.json();if(!res.ok){alert(d.message);return;}loadData();
+}catch(e){alert("Status marchaledhu");}
 }
-
-function renderBookings(page){
-page=page||1;
-document.getElementById("bookingsBox").innerHTML=allBookings.length?
-"<table><thead><tr><th>Peru / Gotram</th><th>Vivaraalu</th><th>Phone</th><th>Date</th><th>Action</th></tr></thead><tbody>"+
-pageItems(allBookings,page).map(b=>{
-const phone=String(b.phone||"").replace(/\D/g,"");
-const confirmed=b.status==="confirmed";
+function renderBookings(){
+const box=document.getElementById("bookingsBox");
+box.innerHTML=allBookings.length?"<div class='tableWrap'><table><thead><tr><th>Peru / Gotram</th><th>Vivaraalu</th><th>Phone</th><th>Date</th><th>Action</th></tr></thead><tbody>"+
+slice(allBookings,"bookings").map(b=>{
+const phone=String(b.phone||"").replace(/\D/g,""),ok=b.status==="confirmed";
 return "<tr><td>"+esc(b.peru)+"<br>"+esc(b.gotram)+" గోత్రం<br>"+esc(b.nakshatram)+"</td>"+
-"<td>🪔 "+esc(b.puja)+"<br>📿 "+esc(b.days||"-")+" days<br>📅 "+esc(b.date)+"<br>👨‍👩‍👧 "+esc(b.family)+"<br>🙏 "+esc(b.sankalpam)+"<br>💰 ₹"+esc(b.amount||99)+" <span style='color:"+(confirmed?"#15803d":"#d97706")+"'>"+(confirmed?"✅ confirmed":"⏳ pending")+"</span></td>"+
+"<td>🪔 "+esc(b.puja)+"<br>📿 "+esc(b.days||"-")+" days<br>📅 "+esc(b.date)+"<br>👨‍👩‍👧 "+esc(b.family)+"<br>🙏 "+esc(b.sankalpam)+
+"<br>💰 ₹"+esc(b.amount||99)+" "+(ok?"✅ confirmed":"⏳ pending")+"</td>"+
 "<td><a href='tel:"+esc(phone)+"'>📞 "+esc(b.phone)+"</a><br><a href='https://wa.me/91"+esc(phone.slice(-10))+"' target='_blank'>💬 WhatsApp</a></td>"+
-"<td>"+dateText(b.createdAt)+"</td>"+
-"<td>"+(confirmed
-?"<button class='pending-btn' onclick=\"setStatus('"+b._id+"','pending')\">↩️ Pending</button>"
-:"<button class='confirm-btn' onclick=\"setStatus('"+b._id+"','confirmed')\">✅ Confirm</button>")
-+"<br><br>"+delBtn("bookings",b._id)+"</td></tr>";
-}).join("")+"</tbody></table>"+pager(allBookings.length,page,"renderBookings")
+"<td>"+dateText(b.createdAt)+"</td><td>"+
+(ok?"<button class='pending' onclick=\"setStatus('"+b._id+"','pending')\">↩️ Pending</button>"
+:"<button class='confirm' onclick=\"setStatus('"+b._id+"','confirmed')\">✅ Confirm</button>")+
+"<br><br>"+delBtn("bookings",b._id)+"</td></tr>";}).join("")+
+"</tbody></table></div>"+pager(allBookings,"bookings","renderBookings")
 :"<div class='empty'>Inka bookings levu</div>";
 }
-function renderUsers(page){
-page=page||1;
+function renderUsers(){
 document.getElementById("usersBox").innerHTML=allUsers.length?
-"<table><thead><tr><th>#</th><th>Peru</th><th>Email</th><th>Date</th><th>Delete</th></tr></thead><tbody>"+
-pageItems(allUsers,page).map((u,i)=>"<tr><td>"+((page-1)*PER_PAGE+i+1)+"</td><td>"+esc(u.name)+"</td><td>"+esc(u.email)+"</td><td>"+dateText(u.createdAt)+"</td><td>"+delBtn("users",u._id)+"</td></tr>").join("")+
-"</tbody></table>"+pager(allUsers.length,page,"renderUsers")
+"<div class='tableWrap'><table><thead><tr><th>#</th><th>Peru</th><th>Email</th><th>Date</th><th>Action</th></tr></thead><tbody>"+
+slice(allUsers,"users").map((u,i)=>"<tr><td>"+((state.users.page-1)*state.users.per+i+1)+"</td><td>"+esc(u.name)+"</td><td>"+esc(u.email)+"</td><td>"+dateText(u.createdAt)+"</td><td>"+delBtn("users",u._id)+"</td></tr>").join("")+
+"</tbody></table></div>"+pager(allUsers,"users","renderUsers")
 :"<div class='empty'>Inka users leru</div>";
 }
-function renderFeedbacks(page){
-page=page||1;
+function downloadUsersPDF(){
+if(!allUsers.length){alert("Users leru mawa");return;}
+const doc=new window.jspdf.jsPDF();
+doc.setFontSize(18);doc.text("Antharyami - Users List",14,16);
+doc.setFontSize(11);doc.text("Total Users: "+allUsers.length,14,24);
+doc.autoTable({startY:30,head:[["#","Name","Email","Registered Date"]],
+body:allUsers.map((u,i)=>[i+1,u.name||"",u.email||"",dateText(u.createdAt)]),
+headStyles:{fillColor:[124,45,18]}});
+doc.save("antharyami-users.pdf");
+}
+function renderFeedbacks(){
 document.getElementById("feedbackBox").innerHTML=allFeedbacks.length?
-"<table><thead><tr><th>Peru</th><th>Rating</th><th>Feedback</th><th>Date</th><th>Delete</th></tr></thead><tbody>"+
-pageItems(allFeedbacks,page).map(f=>"<tr><td>"+esc(f.name)+"</td><td>"+"⭐".repeat(f.rating)+" "+f.rating+"/5</td><td>"+esc(f.text)+"</td><td>"+dateText(f.createdAt)+"</td><td>"+delBtn("feedbacks",f._id)+"</td></tr>").join("")+
-"</tbody></table>"+pager(allFeedbacks.length,page,"renderFeedbacks")
+"<div class='tableWrap'><table><thead><tr><th>Peru</th><th>Rating</th><th>Feedback</th><th>Date</th><th>Action</th></tr></thead><tbody>"+
+slice(allFeedbacks,"feedbacks").map(f=>"<tr><td>"+esc(f.name)+"</td><td>"+"⭐".repeat(f.rating)+" "+f.rating+"/5</td><td>"+esc(f.text)+"</td><td>"+dateText(f.createdAt)+"</td><td>"+delBtn("feedbacks",f._id)+"</td></tr>").join("")+
+"</tbody></table></div>"+pager(allFeedbacks,"feedbacks","renderFeedbacks")
 :"<div class='empty'>Inka feedback raledhu</div>";
 }
-
 async function loadData(){
 const password=document.getElementById("adminPassword").value||adminPass;
 const msg=document.getElementById("msg");
 if(!password){msg.textContent="Password ivvu";return;}
 msg.textContent="Wait cheyyi...";
 try{
-const res=await fetch("/api/admin/users",{
-method:"POST",headers:{"Content-Type":"application/json"},
-body:JSON.stringify({password:password})
-});
-const data=await res.json();
-if(!res.ok){msg.textContent=data.message;return;}
+const res=await fetch("/api/admin/users",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:password})});
+const data=await res.json();if(!res.ok){msg.textContent=data.message;return;}
 adminPass=password;
-
 const a=data.analytics||{};
-const confirmedAmount=(data.bookings||[]).filter(b=>b.status==="confirmed").reduce((sum,b)=>sum+Number(b.amount||0),0);
+const amt=(data.bookings||[]).filter(b=>b.status==="confirmed").reduce((s,b)=>s+Number(b.amount||0),0);
 document.getElementById("stats").innerHTML=
 "<div class='stat'><b>"+(a.totalBookings||0)+"</b>Puja Bookings</div>"+
-"<div class='stat'><b>"+(a.confirmedBookings||0)+"</b>Confirmed Bookings</div>"+
-"<div class='stat'><b>₹"+confirmedAmount+"</b>Confirmed Amount</div>"+
+"<div class='stat'><b>"+(a.confirmedBookings||0)+"</b>Confirmed</div>"+
+"<div class='stat'><b>₹"+amt+"</b>Confirmed Amount</div>"+
 "<div class='stat'><b>"+data.count+"</b>Mottam Users</div>"+
 "<div class='stat'><b>"+(a.todayUsers||0)+"</b>Eroju Kotha Users</div>"+
 "<div class='stat'><b>⭐ "+(a.avgRating||0)+"</b>Average Rating</div>";
-
-allBookings=data.bookings||[];
-allUsers=data.users||[];
-allFeedbacks=data.feedbacks||[];
-renderBookings(1);renderUsers(1);renderFeedbacks(1);
-loadPoojas();
-
+allBookings=data.bookings||[];allUsers=data.users||[];allFeedbacks=data.feedbacks||[];
+renderBookings();renderUsers();renderFeedbacks();loadPoojas();
 document.getElementById("loginBox").style.display="none";
 document.getElementById("data").style.display="block";
-}catch(err){
-msg.textContent="Server error vachindi, malli try cheyyi";
-}
+}catch(e){msg.textContent="Server error vachindi, malli try cheyyi";}
 }
 </script>
 </body>
