@@ -30,16 +30,9 @@ h1{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;text-align:cente
 .price{color:#b91c1c;font-size:23px}
 .pooja-card button{width:100%;margin-top:12px;padding:13px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border:none;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif}
 .empty{grid-column:1/-1;background:#fff;border-radius:16px;padding:22px;text-align:center;font-weight:bold}
-.profile{background:#fff8ec;border:2px solid #d97706;border-radius:22px;padding:22px;margin-bottom:24px;box-shadow:0 14px 30px #9a341222}
-.profile h2{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;margin:0 0 14px;font-size:32px}
-.profile-grid{display:grid;grid-template-columns:170px 1fr;gap:20px;align-items:start}
-#profilePic{width:140px;height:140px;border-radius:50%;object-fit:cover;background:#fde68a;border:3px solid #d97706;display:block;margin:0 auto 12px}
-.profile input,.profile textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #d97706;border-radius:12px;font-family:'Mandali',sans-serif;font-size:16px}
-.pic-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pic-btns label{text-align:center;padding:10px;background:#b91c1c;color:#fff;border-radius:12px;font-weight:bold;cursor:pointer}
 .subscription{background:#fee2e2;border:2px solid #b91c1c;border-radius:18px;padding:18px;margin-bottom:24px;font-weight:bold;display:none}
 .subscription button{margin-top:10px}
-@media(max-width:850px){.cats,.grid,.profile-grid{grid-template-columns:1fr}h1{font-size:36px}}
+@media(max-width:850px){.cats,.grid{grid-template-columns:1fr}h1{font-size:36px}}
 </style>
 <script src="api.js"></script>
 </head>
@@ -50,25 +43,6 @@ h1{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;text-align:cente
 <p class="sub">మీకు కావలసిన పూజ రకాన్ని ఎంచుకోండి</p>
 
 <section class="subscription" id="subscriptionBox"></section>
-
-<section class="profile">
-<h2>👤 నా Profile</h2>
-<div class="profile-grid">
-<div>
-<img id="profilePic" alt="Profile Pic">
-<div class="pic-btns">
-<label>🖼️ Gallery<input type="file" accept="image/*" hidden onchange="savePic(event)"></label>
-<label>📷 Camera<input type="file" accept="image/*" capture="environment" hidden onchange="savePic(event)"></label>
-</div>
-</div>
-<div>
-<input id="pName" placeholder="పేరు / Name">
-<input id="pGotram" placeholder="గోత్రం / Gotram">
-<textarea id="pFamily" placeholder="Family Details"></textarea>
-<button class="btn" onclick="saveProfile()">💾 Save / Edit Profile</button>
-</div>
-</div>
-</section>
 
 <section class="cats">
 <div class="cat" id="cat-nithya" onclick="showPoojas('nithya')">
@@ -96,35 +70,6 @@ h1{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;text-align:cente
 let allPoojas=[];
 const typeName={nithya:"🪔 నిత్య పూజలు",special:"🌺 ప్రత్యేక పూజలు",personal:"🙏 వ్యక్తిగత పూజలు"};
 function esc(t){const d=document.createElement("div");d.textContent=t||"";return d.innerHTML;}
-
-function savePic(event){
-const file=event.target.files[0];if(!file)return;
-const reader=new FileReader();
-reader.onload=e=>{
-localStorage.setItem("profilePic",e.target.result);
-document.getElementById("profilePic").src=e.target.result;
-};
-reader.readAsDataURL(file);
-}
-
-function saveProfile(){
-const profile={
-name:document.getElementById("pName").value.trim(),
-gotram:document.getElementById("pGotram").value.trim(),
-family:document.getElementById("pFamily").value.trim()
-};
-localStorage.setItem("profile",JSON.stringify(profile));
-alert("Profile save అయ్యింది 🙏");
-}
-
-function loadProfile(){
-const p=JSON.parse(localStorage.getItem("profile")||"{}");
-document.getElementById("pName").value=p.name||"";
-document.getElementById("pGotram").value=p.gotram||"";
-document.getElementById("pFamily").value=p.family||"";
-const pic=localStorage.getItem("profilePic");
-if(pic)document.getElementById("profilePic").src=pic;
-}
 
 function loadSubscription(){
 const sub=JSON.parse(localStorage.getItem("subscription")||"null");
@@ -168,7 +113,6 @@ document.getElementById("poojasGrid").innerHTML="<div class='empty'>పూజల
 }
 }
 
-loadProfile();
 loadSubscription();
 loadPoojas();
 </script>
