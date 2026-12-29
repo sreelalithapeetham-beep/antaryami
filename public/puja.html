@@ -15,6 +15,7 @@ a{color:#b91c1c;font-weight:bold;text-decoration:none}
 #profilePic{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#fde68a;border:3px solid #d97706;display:none;margin:0 auto 8px}
 .note{font-size:15px;color:#7c2d12}
 .calc{background:#fff;border:2px solid #d97706;border-radius:14px;padding:14px;margin:12px 0;font-weight:bold;text-align:center}
+.fixedDate{background:#fff;border:2px solid #d97706;border-radius:14px;padding:14px;margin:12px 0;font-weight:bold;text-align:center;font-size:18px}
 </style>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script><script src="api.js"></script></head>
 <body><div class="box">
@@ -45,8 +46,14 @@ a{color:#b91c1c;font-weight:bold;text-decoration:none}
 const params=new URLSearchParams(location.search);
 let poojaId=params.get("id");
 const isRenewal=params.get("renewal")==="1";
-let pooja=null;
+let pooja=null,specialDate="";
 function esc(t){const d=document.createElement("div");d.textContent=t||"";return d.innerHTML;}
+function todayIST(){return new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"});}
+function dateNice(d){
+if(!d)return "";
+const dt=new Date(d+"T00:00:00");
+return isNaN(dt)?d:dt.toLocaleDateString("te-IN",{day:"numeric",month:"long",year:"numeric",weekday:"long"});
+}
 function loadProfile(){
 let p={};try{p=JSON.parse(localStorage.getItem("antaryami-profile")||"{}")}catch(e){}
 let old={};try{old=JSON.parse(localStorage.getItem("profile")||"{}")}catch(e){}
@@ -88,23 +95,40 @@ try{
 const res=await fetch("/api/poojas"),data=await res.json();
 pooja=(data.poojas||[]).find(p=>p._id===poojaId);
 if(!pooja){document.getElementById("poojaTitle").textContent="పూజ కనిపించలేదు";return;}
-document.getElementById("poojaTitle").textContent="🔔 "+pooja.title;
+document.getElementById("poojaTitle").textContent=(pooja.icon||"🔔")+" "+pooja.title;
 const typeName={nithya:"🪔 నిత్య పూజ",special:"🌺 ప్రత్యేక పూజ",personal:"🙏 వ్యక్తిగత పూజ"};
+const today=todayIST();
+specialDate=(pooja.dates||[]).filter(d=>d>=today).sort()[0]||"";
 document.getElementById("poojaDetails").innerHTML=
 esc(typeName[pooja.type]||"")+"<br>"+
 (pooja.description?esc(pooja.description)+"<br>":"")+
-"<span class='price'>₹"+esc(pooja.price)+"/రోజు</span>";
+(pooja.time?"🕐 "+esc(pooja.time)+"<br>":"")+
+(pooja.type==="special"&&specialDate?"📅 "+esc(dateNice(specialDate))+"<br>":"")+
+(pooja.samagri?"🧺 సామగ్రి: "+esc(pooja.samagri)+"<br>":"")+
+(pooja.dakshina?"🙏 దక్షిణ: "+esc(pooja.dakshina)+"<br>":"")+
+"<span class='price'>₹"+esc(pooja.price)+(pooja.type==="nithya"?"/రోజు":"")+"</span>";
 
 if(pooja.type==="nithya"){
-const today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"});
 document.getElementById("dateBox").innerHTML=
 "<label>Start Date</label><input id='startDate' type='date' min='"+today+"' onchange='startChanged()'>"+
 "<label>End Date</label><input id='endDate' type='date' min='"+today+"' onchange='calculateDays()'>";
+}else if(pooja.type==="special"){
+if(specialDate){
+document.getElementById("dateBox").innerHTML=
+"<div class='fixedDate'>📅 పూజ తేదీ: "+esc(dateNice(specialDate))+"</div>"+
+"<input id='date' type='hidden' value='"+esc(specialDate)+"'>";
 }else{
-if(pooja.dates&&pooja.dates.length){
-document.getElementById("dateBox").innerHTML="<select id='date'>"+pooja.dates.map(d=>"<option value='"+esc(d)+"'>📅 "+esc(d)+"</option>").join("")+"</select>";
+document.getElementById("dateBox").innerHTML="<div class='fixedDate'>ఈ పూజ తేదీ త్వరలో వస్తుంది 🪔</div>";
+document.getElementById("payBtn").disabled=true;
+document.getElementById("payBtn").style.opacity="0.5";
+}
 }else{
-document.getElementById("dateBox").innerHTML="<input id='date' type='date'>";
+const dates=(pooja.dates||[]).filter(d=>d>=today).sort();
+if(dates.length){
+document.getElementById("dateBox").innerHTML="<label>పూజ తేదీ ఎంచుకోండి</label><select id='date'>"+
+dates.map(d=>"<option value='"+esc(d)+"'>📅 "+esc(dateNice(d))+"</option>").join("")+"</select>";
+}else{
+document.getElementById("dateBox").innerHTML="<label>పూజ తేదీ ఎంచుకోండి</label><input id='date' type='date' min='"+today+"'>";
 }
 }
 }catch(e){document.getElementById("msg").textContent="Pooja load kaledhu, refresh cheyyandi";}
@@ -119,13 +143,16 @@ return expiry;
 }
 async function bookPooja(){
 const msg=document.getElementById("msg");
-let body={poojaId:poojaId,peru:document.getElementById("peru").value.trim(),gotram:document.getElementById("gotram").value.trim(),nakshatram:document.getElementById("nakshatram").value.trim(),phone:document.getElementById("phone").value.trim(),family:document.getElementById("family").value.trim(),sankalpam:document.getElementById("sankalpam").value.trim(),date:document.getElementById("date")?document.getElementById("date").value:"",startDate:document.getElementById("startDate")?document.getElementById("startDate").value:"",endDate:document.getElementById("endDate")?document.getElementById("endDate").value:""};
+if(!pooja){msg.textContent="Pooja load kaledhu";return;}
+let body={poojaId:poojaId,peru:document.getElementById("peru").value.trim(),gotram:document.getElementById("gotram").value.trim(),nakshatram:document.getElementById("nakshatram").value.trim(),phone:document.getElementById("phone").value.trim(),family:document.getElementById("family").value.trim(),sankalpam:document.getElementById("sankalpam").value.trim(),date:document.getElementById("date")?document.getElementById("date").value:"",startDate:document.getElementById("startDate")?document.getElementById("startDate").value:"",endDate:document.getElementById("endDate")?document.getElementById("endDate").value:"",renewal:isRenewal};
 if(pooja.type==="nithya"){
 if(!body.startDate||!body.endDate){msg.textContent="Start Date mariyu End Date select cheyyandi";return;}
 body.days=Math.ceil((new Date(body.endDate)-new Date(body.startDate))/(1000*60*60*24))+1;
 body.price=body.days*(pooja.price||0);
+body.date=body.startDate+" to "+body.endDate;
 }else{
-body.days=pooja.days||pooja.duration||1;
+if(!body.date){msg.textContent="Pooja date select cheyyandi";return;}
+body.days=1;
 body.price=pooja.price;
 }
 if(!body.peru||!body.phone){msg.textContent="Peru mariyu phone number ivvandi";return;}
@@ -139,7 +166,14 @@ const rzp=new Razorpay({key:data.keyId,amount:data.amount,currency:"INR",name:"�
 handler:async function(response){
 const vRes=await fetch("/api/verify-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({bookingId:data.bookingId,razorpay_order_id:response.razorpay_order_id,razorpay_payment_id:response.razorpay_payment_id,razorpay_signature:response.razorpay_signature})});
 const vData=await vRes.json();
-if(vRes.ok){const expiry=saveSubscription(body);msg.innerHTML="✅ Mee pooja booking confirm ayindi! Ammavari anugraham meeku kalugugaka 🪔<br>📅 Expiry Date: "+expiry.toLocaleDateString("en-IN");}
+if(vRes.ok){
+if(pooja.type==="nithya"){
+const expiry=saveSubscription(body);
+msg.innerHTML="✅ Mee pooja booking confirm ayindi! Ammavari anugraham meeku kalugugaka 🪔<br>📅 Expiry Date: "+expiry.toLocaleDateString("en-IN");
+}else{
+msg.innerHTML="✅ Mee pooja booking confirm ayindi! Ammavari anugraham meeku kalugugaka 🪔<br>📅 Pooja Date: "+esc(dateNice(body.date));
+}
+}
 else msg.textContent=vData.message||"Payment verify kaledhu";
 }});
 rzp.open();

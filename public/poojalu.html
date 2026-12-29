@@ -15,10 +15,15 @@ h1{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;text-align:cente
 .cat h2{color:#7f1d1d;font-family:'Suranna',serif;font-weight:normal;font-size:31px;margin:0 0 8px}
 .cat p{font-weight:bold;color:#431407}.cat button,.btn{padding:11px 20px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border:none;border-radius:12px;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif}
 #listTitle{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;text-align:center;font-size:36px;margin:42px 0 18px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:50px}
-.pooja-card{background:linear-gradient(160deg,#fff8ec,#ffe4c7);border:2px solid #d97706;border-radius:20px;padding:22px;font-weight:bold;line-height:1.85}
-.pooja-card h3{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;font-size:28px;margin:0 0 8px}
-.price{color:#b91c1c;font-size:23px}.pooja-card button{width:100%;margin-top:12px;padding:13px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border:none;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:50px;align-items:start}
+.pooja-card{background:linear-gradient(160deg,#fff8ec,#ffe4c7);border:2px solid #d97706;border-radius:20px;padding:22px;font-weight:bold;line-height:1.85;text-align:center}
+.pooja-icon{width:70px;height:70px;margin:0 auto 10px;background:#ffffffcc;border:2px solid #d97706;border-radius:50%;display:grid;place-items:center;font-size:36px}
+.pooja-card h3{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;font-size:28px;margin:0 0 6px;line-height:1.3}
+.date{color:#7c2d12}.price{color:#b91c1c;font-size:23px}
+.more{display:none;text-align:left;background:#ffffff99;border-radius:14px;padding:14px;margin-top:12px;line-height:1.8}
+.more.open{display:block}
+.view-btn{width:100%;margin-top:12px;padding:12px;background:#fff;color:#b91c1c;border:2px solid #d97706;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif}
+.book-btn{width:100%;margin-top:10px;padding:13px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border:none;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif}
 .empty{grid-column:1/-1;background:#fff;border-radius:16px;padding:22px;text-align:center;font-weight:bold}
 .subscription{background:#fee2e2;border:2px solid #b91c1c;border-radius:18px;padding:18px;margin-bottom:24px;font-weight:bold;display:none}
 @media(max-width:850px){.cats,.grid{grid-template-columns:1fr}h1{font-size:36px}}
@@ -38,6 +43,17 @@ h1{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;text-align:cente
 let allPoojas=[];
 const typeName={nithya:"🪔 నిత్య పూజలు",special:"🌺 ప్రత్యేక పూజలు",personal:"🙏 వ్యక్తిగత పూజలు"};
 function esc(t){const d=document.createElement("div");d.textContent=t||"";return d.innerHTML;}
+function todayIST(){return new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"});}
+function dateNice(d){
+if(!d)return "";
+const dt=new Date(d+"T00:00:00");
+return isNaN(dt)?d:dt.toLocaleDateString("te-IN",{day:"numeric",month:"long",year:"numeric",weekday:"long"});
+}
+function toggleMore(id,btn){
+const box=document.getElementById("more-"+id);
+box.classList.toggle("open");
+btn.textContent=box.classList.contains("open")?"View Less ↑":"View More ↓";
+}
 function loadSubscription(){
 const sub=JSON.parse(localStorage.getItem("subscription")||"null"),box=document.getElementById("subscriptionBox");
 if(!sub)return;
@@ -49,12 +65,29 @@ function showPoojas(type){
 document.querySelectorAll(".cat").forEach(c=>c.classList.remove("active"));
 document.getElementById("cat-"+type).classList.add("active");
 document.getElementById("listTitle").textContent=typeName[type];
-const list=allPoojas.filter(p=>p.type===type);
+const today=todayIST();
+let list=allPoojas.filter(p=>p.type===type&&Number(p.price)>0&&p.active!==false);
+if(type==="special"){
+list=list.filter(p=>!p.dates||!p.dates.length||p.dates.some(d=>d>=today));
+list.sort((a,b)=>String((a.dates||[])[0]||"9999").localeCompare(String((b.dates||[])[0]||"9999")));
+}
 document.getElementById("poojasGrid").innerHTML=list.length?list.map(p=>{
-return "<div class='pooja-card'><h3>"+esc(p.icon||"🪔")+" "+esc(p.title)+"</h3>"+
+const nextDate=(p.dates||[]).filter(d=>d>=today).sort()[0]||(p.dates||[])[0]||"";
+return "<div class='pooja-card'>"+
+"<div class='pooja-icon'>"+esc(p.icon||"🪔")+"</div>"+
+"<h3>"+esc(p.title)+"</h3>"+
+(type!=="nithya"&&nextDate?"<div class='date'>📅 "+esc(dateNice(nextDate))+"</div>":"")+
+"<div class='price'>₹"+esc(p.price)+(type==="nithya"?"/రోజు":"")+"</div>"+
+"<button class='view-btn' onclick=\"toggleMore('"+p._id+"',this)\">View More ↓</button>"+
+"<div class='more' id='more-"+p._id+"'>"+
 (p.description?"<div>"+esc(p.description)+"</div>":"")+
-"<div class='price'>₹"+esc(p.price)+"/రోజు</div>"+
-"<button onclick=\"location.href='puja.html?id="+p._id+"'\">తేదీలు ఎంచుకుని బుక్ చేయండి →</button></div>";
+(p.time?"<div>🕐 సమయం: "+esc(p.time)+"</div>":"")+
+(type!=="nithya"&&nextDate?"<div>📅 తేదీ: "+esc(dateNice(nextDate))+"</div>":"")+
+(p.samagri?"<div>🧺 సామగ్రి: "+esc(p.samagri)+"</div>":"")+
+(p.dakshina?"<div>🙏 దక్షిణ: "+esc(p.dakshina)+"</div>":"")+
+"</div>"+
+"<button class='book-btn' onclick=\"location.href='puja.html?id="+p._id+"'\">"+
+(type==="nithya"?"తేదీలు ఎంచుకుని బుక్ చేయండి →":"బుక్ చేయండి →")+"</button></div>";
 }).join(""):"<div class='empty'>ఈ రకం పూజలు త్వరలో వస్తాయి 🪔</div>";
 document.getElementById("listTitle").scrollIntoView({behavior:"smooth"});
 }

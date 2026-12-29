@@ -47,6 +47,7 @@ td a{color:#b91c1c;text-decoration:none}
 .pages button.active{background:#ea580c;color:#fff}
 #formCard{display:none}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.note{background:#fef3c7;border:2px dashed #d97706;border-radius:12px;padding:12px;font-weight:bold;margin:7px 0}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;height:auto;padding:14px}.side h1{font-size:28px;margin-bottom:8px}.side nav{display:flex;overflow-x:auto}.side a{white-space:nowrap}.main{padding:16px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
 </style>
 <script src="api.js"></script>
@@ -77,6 +78,7 @@ td a{color:#b91c1c;text-decoration:none}
 <section class="card" id="formCard">
 <div class="head"><h2 id="formTitle">➕ Pooja Add Cheyyi</h2>
 <button class="clear" onclick="closeForm()">✖ Close</button></div>
+<div class="note" id="autoNote" style="display:none"></div>
 <div class="grid">
 <input id="pTitle" placeholder="Pooja peru *">
 <select id="pType" onchange="typeChanged()">
@@ -85,7 +87,7 @@ td a{color:#b91c1c;text-decoration:none}
 <option value="personal">🙏 వ్యక్తిగత పూజ</option>
 </select>
 <input id="pIcon" placeholder="Icon ఉదా: 🪔" value="🪔">
-<input id="pPrice" type="number" min="1" placeholder="1 Day Price ₹ *">
+<input id="pPrice" type="number" min="0" placeholder="1 Day Price ₹ *">
 <input id="pTime" placeholder="Time ఉదా: ఉదయం 6 గంటలకు">
 <input id="pDates" placeholder="Dates, comma tho: 2027-01-01, 2027-01-15">
 <input id="pSamagri" placeholder="Samagri">
@@ -100,7 +102,9 @@ td a{color:#b91c1c;text-decoration:none}
 <button class="add" onclick="openForm('nithya')">+ Add</button></div><div id="nithyaBox"></div></section>
 
 <section class="card" id="specialSec"><div class="head"><h2>🌺 ప్రత్యేక పూజ</h2>
-<button class="add" onclick="openForm('special')">+ Add</button></div><div id="specialBox"></div></section>
+<button class="add" onclick="openForm('special')">+ Add</button></div>
+<p style="font-weight:bold">📿 Panchangam poojalu automatic ga vastayi. ✏️ Edit chesi price pedithe user ki kanapaduthundi. Date ayipothe next year date automatic ga vasthundi.</p>
+<div id="specialBox"></div></section>
 
 <section class="card" id="personalSec"><div class="head"><h2>🙏 వ్యక్తిగత పూజ</h2>
 <button class="add" onclick="openForm('personal')">+ Add</button></div><div id="personalBox"></div></section>
@@ -122,7 +126,7 @@ td a{color:#b91c1c;text-decoration:none}
 </main></div></div>
 
 <script>
-let adminPass="",editingId=null;
+let adminPass="",editingId=null,editingAuto=false;
 let allUsers=[],allFeedbacks=[],allBookings=[],allPoojas=[];
 const state={nithya:{page:1,per:5},special:{page:1,per:5},personal:{page:1,per:5},bookings:{page:1,per:5},users:{page:1,per:5},feedbacks:{page:1,per:5}};
 function esc(t){const d=document.createElement("div");d.textContent=t??"";return d.innerHTML;}
@@ -146,25 +150,31 @@ function setPer(key,v,fn){state[key].per=Number(v);state[key].page=1;window[fn](
 function delBtn(type,id){return "<button class='iconBtn del' title='Delete' onclick=\"deleteItem('"+type+"','"+id+"','Ee item')\">🗑️</button>";}
 
 function openForm(type){
-editingId=null;
+editingId=null;editingAuto=false;
 ["pTitle","pPrice","pTime","pDates","pSamagri","pDakshina","pDescription"].forEach(id=>document.getElementById(id).value="");
 document.getElementById("pIcon").value="🪔";
 document.getElementById("pType").value=type;
+document.getElementById("pType").disabled=false;
+document.getElementById("autoNote").style.display="none";
 document.getElementById("formTitle").textContent="➕ Pooja Add Cheyyi";
 document.getElementById("saveBtn").textContent="🪔 Pooja Add Cheyyi";
 typeChanged();
 document.getElementById("formCard").style.display="block";
 document.getElementById("formCard").scrollIntoView({behavior:"smooth"});
 }
-function closeForm(){document.getElementById("formCard").style.display="none";editingId=null;}
+function closeForm(){document.getElementById("formCard").style.display="none";editingId=null;editingAuto=false;}
 function typeChanged(){
 const t=document.getElementById("pType").value;
 document.getElementById("pPrice").placeholder=t==="nithya"?"1 Day Price ₹ *":"Price ₹ *";
-document.getElementById("pDates").style.display=t==="nithya"?"none":"block";
+document.getElementById("pDates").style.display=(t==="nithya"||editingAuto)?"none":"block";
+document.getElementById("pSamagri").style.display=t==="nithya"?"none":"block";
+document.getElementById("pDakshina").style.display=t==="personal"?"block":"none";
+document.getElementById("pDescription").style.display=t==="nithya"?"none":"block";
 }
 function editPooja(id){
 const p=allPoojas.find(x=>x._id===id);if(!p)return;
-openForm(p.type||"nithya");editingId=id;
+openForm(p.type||"nithya");
+editingId=id;editingAuto=!!p.autoYear;
 document.getElementById("pTitle").value=p.title||"";
 document.getElementById("pIcon").value=p.icon||"🪔";
 document.getElementById("pPrice").value=p.price||"";
@@ -175,26 +185,31 @@ document.getElementById("pDakshina").value=p.dakshina||"";
 document.getElementById("pDescription").value=p.description||"";
 document.getElementById("formTitle").textContent="✏️ Pooja Edit Cheyyi";
 document.getElementById("saveBtn").textContent="✅ Save Changes";
+if(editingAuto){
+document.getElementById("pType").disabled=true;
+const note=document.getElementById("autoNote");
+note.style.display="block";
+note.textContent="📅 Panchangam Date: "+((p.dates&&p.dates[0])||"Date inka raledhu")+" | Ee date automatic, date ayipothe next year di vasthundi. Peru, price, description anni marchukovachu. Price 0 pedithe user ki kanapadadhu.";
+}
+typeChanged();
 }
 async function savePooja(){
 const msg=document.getElementById("poojaMsg"),type=document.getElementById("pType").value;
-const body={password:adminPass,title:document.getElementById("pTitle").value.trim(),type:type,
+const body={password:adminPass,id:editingId,title:document.getElementById("pTitle").value.trim(),type:type,
 icon:document.getElementById("pIcon").value.trim()||"🪔",days:1,
-price:Number(document.getElementById("pPrice").value),
+price:Number(document.getElementById("pPrice").value||0),
 time:document.getElementById("pTime").value.trim(),
 description:document.getElementById("pDescription").value.trim(),
 samagri:document.getElementById("pSamagri").value.trim(),
 dakshina:document.getElementById("pDakshina").value.trim(),
 dates:type==="nithya"?[]:document.getElementById("pDates").value.split(",").map(d=>d.trim()).filter(Boolean)};
-if(!body.title||!body.price){msg.textContent="Pooja peru, price tappakunda ivvu mawa";return;}
+if(!body.title){msg.textContent="Pooja peru tappakunda ivvu mawa";return;}
+if(!editingId&&!body.price){msg.textContent="Price tappakunda ivvu mawa";return;}
 msg.textContent="Wait cheyyi...";
 try{
-const res=await fetch("/api/admin/poojas",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+const url=editingId?"/api/admin/poojas/update":"/api/admin/poojas";
+const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
 const d=await res.json();if(!res.ok){msg.textContent=d.message||"Save kaledhu";return;}
-if(editingId){
-await fetch("/api/admin/delete",{method:"POST",headers:{"Content-Type":"application/json"},
-body:JSON.stringify({password:adminPass,type:"poojas",id:editingId})});
-}
 msg.textContent="✅ Save ayindi";closeForm();loadPoojas();
 }catch(e){msg.textContent="Server error vachindi";}
 }
@@ -203,12 +218,18 @@ try{const res=await fetch("/api/poojas");const data=await res.json();allPoojas=d
 catch(e){alert("Poojalu load kaledhu");}
 }
 function poojaTable(type){
-const list=allPoojas.filter(p=>(p.type||"nithya")===type);
+let list=allPoojas.filter(p=>(p.type||"nithya")===type);
+if(type==="special")list=list.slice().sort((a,b)=>String((a.dates||[])[0]||"9999").localeCompare(String((b.dates||[])[0]||"9999")));
 if(!list.length)return "<div class='empty'>Inka poojalu levu, + Add cheyyi</div>";
-return "<div class='tableWrap'><table><thead><tr><th>Pooja</th><th>"+(type==="nithya"?"1 Day Price":"Price / Dates")+"</th><th>Time</th><th>Actions</th></tr></thead><tbody>"+
-slice(list,type).map(p=>"<tr><td>"+esc(p.icon||"🪔")+" "+esc(p.title)+"</td><td>₹"+esc(p.price)+(type==="nithya"?"/day":"")+
-(p.dates&&p.dates.length?"<br>📅 "+esc(p.dates.join(", ")):"")+"</td><td>"+esc(p.time||"-")+"</td>"+
-"<td><button class='iconBtn edit' title='Edit' onclick=\"editPooja('"+p._id+"')\">✏️</button>"+delBtn("poojas",p._id)+"</td></tr>").join("")+
+return "<div class='tableWrap'><table><thead><tr><th>Pooja</th><th>"+(type==="nithya"?"1 Day Price":"Date / Price")+"</th><th>Time</th><th>Actions</th></tr></thead><tbody>"+
+slice(list,type).map(p=>"<tr><td>"+esc(p.icon||"🪔")+" "+esc(p.title)+
+(p.autoYear?"<br>📿 Panchangam":"")+
+(type==="special"?(p.price&&p.active!==false?"<br>✅ User ki kanapaduthundi":"<br>⏳ Price pettale, user ki kanapadadhu"):"")+
+"</td><td>"+(p.dates&&p.dates.length?"📅 "+esc(p.dates.join(", "))+"<br>":"")+
+(p.price?"₹"+esc(p.price)+(type==="nithya"?"/day":""):"Price pettale")+
+"</td><td>"+esc(p.time||"-")+"</td>"+
+"<td><button class='iconBtn edit' title='Edit' onclick=\"editPooja('"+p._id+"')\">✏️</button>"+
+(p.autoYear?"":delBtn("poojas",p._id))+"</td></tr>").join("")+
 "</tbody></table></div>"+pager(list,type,"renderPoojas");
 }
 function renderPoojas(){
