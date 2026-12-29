@@ -20,6 +20,7 @@ a{color:#b91c1c;font-weight:bold;text-decoration:none}
 .history-btn{display:block;text-align:center;padding:15px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border-radius:14px;margin-top:14px;font-size:18px}
 .samagriBox{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #d97706;border-radius:14px;padding:14px;margin:12px 0;font-weight:bold;font-size:17px;cursor:pointer}
 .samagriBox input{width:26px;height:26px;margin:0;flex-shrink:0;accent-color:#b91c1c}
+label{font-weight:bold}
 </style>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script><script src="api.js"></script></head>
 <body><div class="box">
@@ -62,6 +63,10 @@ return isNaN(dt)?d:dt.toLocaleDateString("te-IN",{day:"numeric",month:"long",yea
 }
 function scheduleText(s){return {daily:"🔁 ప్రతిరోజూ",weekly:"📅 ప్రతి వారం",monthly:"🗓️ ప్రతి నెల",yearly:"🌸 ప్రతి ఏడాది",once:"✨ ఒక్కసారి మాత్రమే"}[s||"daily"]||s;}
 function scheduleUnit(s){return {daily:"రోజులు",weekly:"వారాలు",monthly:"నెలలు",yearly:"ఏళ్ళు",once:"సారి"}[s||"daily"]||"సార్లు";}
+function selectedSchedule(){
+const s=document.getElementById("grahaSchedule");
+return s?s.value:(pooja?pooja.schedule||"daily":"daily");
+}
 function loadProfile(){
 let p={};try{p=JSON.parse(localStorage.getItem("antaryami-profile")||"{}")}catch(e){}
 let old={};try{old=JSON.parse(localStorage.getItem("profile")||"{}")}catch(e){}
@@ -82,8 +87,7 @@ if(isRenewal){document.getElementById("profileText").textContent+=" | 🔄 Renew
 function startChanged(){
 const s=document.getElementById("startDate").value;
 const end=document.getElementById("endDate");
-end.min=s;
-if(end.value&&end.value<s)end.value=s;
+if(end){end.min=s;if(end.value&&end.value<s)end.value=s;}
 calculateDays();
 }
 function countOccurrences(s,e,schedule){
@@ -104,19 +108,31 @@ return n+1;
 }
 return diffDays+1;
 }
+function lastDate(start,schedule,count){
+const d=new Date(start+"T00:00:00");
+if(isNaN(d))return "";
+if(schedule==="weekly")d.setDate(d.getDate()+(count-1)*7);
+else if(schedule==="monthly")d.setMonth(d.getMonth()+(count-1));
+else if(schedule==="yearly")d.setFullYear(d.getFullYear()+(count-1));
+else if(schedule==="daily")d.setDate(d.getDate()+(count-1));
+return d.toLocaleDateString("en-CA");
+}
 function samagriSelected(){
 const c=document.getElementById("samagriCheck");
 return !!(c&&c.checked);
 }
 function getTotals(){
 if(!pooja)return null;
-const schedule=pooja.schedule||"daily";
-let count=1;
+let schedule=pooja.schedule||"daily",count=1;
 if(pooja.type==="nithya"){
 const s=document.getElementById("startDate")?.value,e=document.getElementById("endDate")?.value;
 if(!s||!e)return null;
 count=countOccurrences(s,e,schedule);
 if(!count)return null;
+}
+if(pooja.type==="graha"){
+schedule=selectedSchedule();
+count=Math.max(1,Number(document.getElementById("grahaCount")?.value||1));
 }
 const poojaTotal=count*(pooja.price||0);
 const samagriTotal=samagriSelected()?count*(pooja.samagriPrice||0):0;
@@ -125,7 +141,12 @@ return {count:count,schedule:schedule,poojaTotal:poojaTotal,samagriTotal:samagri
 function calculateDays(){
 const t=getTotals(),box=document.getElementById("calcBox");
 if(!t){box.style.display="none";return;}
-box.innerHTML="📿 మొత్తం "+t.count+" "+scheduleUnit(t.schedule)+" ("+scheduleText(t.schedule)+")<br>"+
+let datesLine="";
+if(pooja.type==="graha"){
+const s=document.getElementById("startDate")?.value;
+if(s)datesLine="📅 "+esc(dateNice(s))+" నుంచి "+esc(dateNice(lastDate(s,t.schedule,t.count)))+"<br>";
+}
+box.innerHTML=datesLine+"📿 మొత్తం "+t.count+" "+scheduleUnit(t.schedule)+" ("+scheduleText(t.schedule)+")<br>"+
 "🪔 పూజ: "+t.count+" × ₹"+(pooja.price||0)+" = ₹"+t.poojaTotal+"<br>"+
 (t.samagriTotal?"🧺 సామగ్రి: "+t.count+" × ₹"+(pooja.samagriPrice||0)+" = ₹"+t.samagriTotal+"<br>":"")+
 "💰 మొత్తం ₹"+t.total;
@@ -137,28 +158,37 @@ const res=await fetch("/api/poojas"),data=await res.json();
 pooja=(data.poojas||[]).find(p=>p._id===poojaId);
 if(!pooja){document.getElementById("poojaTitle").textContent="పూజ కనిపించలేదు";return;}
 document.getElementById("poojaTitle").textContent=(pooja.icon||"🔔")+" "+pooja.title;
-const typeName={nithya:"🪔 నిత్య పూజ",special:"🌺 ప్రత్యేక పూజ",personal:"🙏 వ్యక్తిగత పూజ"};
+const typeName={nithya:"🪔 నిత్య పూజ",special:"🌺 ప్రత్యేక పూజ",personal:"🙏 వ్యక్తిగత పూజ",homam:"🔥 హోమం",graha:"🪐 గ్రహ పూజ"};
 const today=todayIST();
 specialDate=(pooja.dates||[]).filter(d=>d>=today).sort()[0]||"";
 document.getElementById("poojaDetails").innerHTML=
 esc(typeName[pooja.type]||"")+"<br>"+
 (pooja.description?esc(pooja.description)+"<br>":"")+
 (pooja.time?"🕐 "+esc(pooja.time)+"<br>":"")+
-(pooja.type!=="special"?scheduleText(pooja.schedule)+"<br>":"")+
+(pooja.type!=="special"&&pooja.type!=="graha"?scheduleText(pooja.schedule)+"<br>":"")+
 (pooja.type==="special"&&specialDate?"📅 "+esc(dateNice(specialDate))+"<br>":"")+
 (pooja.samagri?"🧺 సామగ్రి: "+esc(pooja.samagri)+"<br>":"")+
 (pooja.dakshina?"🙏 దక్షిణ: "+esc(pooja.dakshina)+"<br>":"")+
-"<span class='price'>₹"+esc(pooja.price)+(pooja.type==="nithya"?"/"+scheduleUnit(pooja.schedule).replace("లు","").replace("ళ్ళు","డాది"):"")+"</span>"+
-(pooja.samagriPrice?"<br>🧺 సామగ్రి కావాలంటే +₹"+esc(pooja.samagriPrice):"");
+"<span class='price'>₹"+esc(pooja.price)+(pooja.type==="nithya"||pooja.type==="graha"?"/సారి":"")+"</span>"+
+(pooja.samagriPrice?"<br>🧺 సామగ్రి కావాలంటే +₹"+esc(pooja.samagriPrice)+(pooja.type==="nithya"||pooja.type==="graha"?" / సారి":""):"");
 document.getElementById("videoBox").innerHTML=pooja.videoUrl?
 "<div class='locked'>🔒 పూజ Video బుక్ చేసుకున్నాక మీ <a href='history.html'>History</a> లో వస్తుంది</div>":"";
 document.getElementById("samagriBox").innerHTML=pooja.samagriPrice?
-"<label class='samagriBox'><input type='checkbox' id='samagriCheck' onchange='calculateDays()'> 🧺 నాకు సామగ్రి కూడా కావాలి (+₹"+esc(pooja.samagriPrice)+(pooja.type==="nithya"?" / "+scheduleUnit(pooja.schedule):"")+")</label>":"";
+"<label class='samagriBox'><input type='checkbox' id='samagriCheck' onchange='calculateDays()'> 🧺 నాకు సామగ్రి కూడా కావాలి (+₹"+esc(pooja.samagriPrice)+(pooja.type==="nithya"||pooja.type==="graha"?" / సారి":"")+")</label>":"";
 
 if(pooja.type==="nithya"){
 document.getElementById("dateBox").innerHTML=
 "<label>Start Date</label><input id='startDate' type='date' min='"+today+"' onchange='startChanged()'>"+
 "<label>End Date</label><input id='endDate' type='date' min='"+today+"' onchange='calculateDays()'>";
+}else if(pooja.type==="graha"){
+document.getElementById("dateBox").innerHTML=
+"<label>🪐 ఎలా చేయించుకోవాలి?</label><select id='grahaSchedule' onchange='calculateDays()'>"+
+"<option value='daily'>🔁 ప్రతిరోజూ</option>"+
+"<option value='weekly' selected>📅 ప్రతి వారం</option>"+
+"<option value='monthly'>🗓️ ప్రతి నెల</option>"+
+"<option value='yearly'>🌸 ప్రతి ఏడాది</option></select>"+
+"<label>📿 ఎన్ని సార్లు?</label><input id='grahaCount' type='number' min='1' max='52' value='1' onchange='calculateDays()' oninput='calculateDays()'>"+
+"<label>📅 Start Date</label><input id='startDate' type='date' min='"+today+"' value='"+today+"' onchange='calculateDays()'>";
 }else if(pooja.type==="special"){
 if(specialDate){
 document.getElementById("dateBox").innerHTML=
@@ -192,12 +222,19 @@ async function bookPooja(){
 const msg=document.getElementById("msg");
 if(!pooja){msg.textContent="Pooja load kaledhu";return;}
 let profile={};try{profile=JSON.parse(localStorage.getItem("antaryami-profile")||"{}")}catch(e){}
-let body={poojaId:poojaId,token:localStorage.getItem("token")||"",email:localStorage.getItem("email")||profile.email||"",peru:document.getElementById("peru").value.trim(),gotram:document.getElementById("gotram").value.trim(),nakshatram:document.getElementById("nakshatram").value.trim(),phone:document.getElementById("phone").value.trim(),family:document.getElementById("family").value.trim(),sankalpam:document.getElementById("sankalpam").value.trim(),date:document.getElementById("date")?document.getElementById("date").value:"",startDate:document.getElementById("startDate")?document.getElementById("startDate").value:"",endDate:document.getElementById("endDate")?document.getElementById("endDate").value:"",renewal:isRenewal,schedule:pooja.schedule||"daily",samagri:samagriSelected(),samagriPrice:samagriSelected()?(pooja.samagriPrice||0):0};
+let body={poojaId:poojaId,token:localStorage.getItem("token")||"",email:localStorage.getItem("email")||profile.email||"",peru:document.getElementById("peru").value.trim(),gotram:document.getElementById("gotram").value.trim(),nakshatram:document.getElementById("nakshatram").value.trim(),phone:document.getElementById("phone").value.trim(),family:document.getElementById("family").value.trim(),sankalpam:document.getElementById("sankalpam").value.trim(),date:document.getElementById("date")?document.getElementById("date").value:"",startDate:document.getElementById("startDate")?document.getElementById("startDate").value:"",endDate:document.getElementById("endDate")?document.getElementById("endDate").value:"",renewal:isRenewal,schedule:selectedSchedule(),samagri:samagriSelected(),samagriPrice:samagriSelected()?(pooja.samagriPrice||0):0};
 const t=getTotals();
 if(pooja.type==="nithya"){
 if(!body.startDate||!body.endDate||!t){msg.textContent="Start Date mariyu End Date select cheyyandi";return;}
 body.days=t.count;
 body.price=t.total;
+body.date=body.startDate+" to "+body.endDate;
+}else if(pooja.type==="graha"){
+if(!body.startDate||!t){msg.textContent="Start Date select cheyyandi";return;}
+body.days=t.count;
+body.schedule=t.schedule;
+body.price=t.total;
+body.endDate=lastDate(body.startDate,t.schedule,t.count);
 body.date=body.startDate+" to "+body.endDate;
 }else{
 if(!body.date){msg.textContent="Pooja date select cheyyandi";return;}
@@ -218,7 +255,7 @@ const vRes=await fetch("/api/verify-payment",{method:"POST",headers:{"Content-Ty
 const vData=await vRes.json();
 if(vRes.ok){
 let extra="";
-if(pooja.type==="nithya"){
+if(pooja.type==="nithya"||pooja.type==="graha"){
 const expiry=saveSubscription(body);
 extra="📅 Expiry Date: "+expiry.toLocaleDateString("en-IN");
 }else{

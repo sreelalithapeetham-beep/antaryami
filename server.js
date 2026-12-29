@@ -426,12 +426,12 @@ app.post("/api/create-order", async (req, res) => {
         if (!pooja.price) return res.status(400).json({ message: "Ee pooja inka open kaledhu" });
         const user = await userFromToken(req.body.token);
         const withSamagri = !!(req.body.samagri || req.body.withSamagri);
-        const count = pooja.type === "nithya" ? Math.max(1, Number(req.body.days || 1)) : 1;
+                const count = (pooja.type === "nithya" || pooja.type === "graha") ? Math.max(1, Number(req.body.days || 1)) : 1;
         const amount = (pooja.price + (withSamagri ? (pooja.samagriPrice || 0) : 0)) * count;
         const booking = await new Booking({
             poojaId: String(pooja._id), puja: pooja.title,
             userEmail: user ? user.email : (req.body.email || ""),
-            days: count, schedule: pooja.schedule || "daily",
+                        days: count, schedule: req.body.schedule || pooja.schedule || "daily",
             withSamagri: withSamagri,
             samagriPrice: withSamagri ? (pooja.samagriPrice || 0) : 0,
             startDate: req.body.startDate || "", endDate: req.body.endDate || "",
