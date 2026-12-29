@@ -88,7 +88,9 @@ td a{color:#b91c1c;text-decoration:none}
 </select>
 <input id="pIcon" placeholder="Icon ఉదా: 🪔" value="🪔">
 <input id="pPrice" type="number" min="0" placeholder="1 Day Price ₹ *">
+<input id="pSamagriPrice" type="number" min="0" placeholder="Samagri Price ₹ (0 ante samagri ledhu)">
 <input id="pTime" placeholder="Time ఉదా: ఉదయం 6 గంటలకు">
+<select id="pSchedule"><option value="daily">🔁 ప్రతిరోజూ</option><option value="weekly">📅 ప్రతి వారం</option><option value="monthly">🗓️ ప్రతి నెల</option><option value="yearly">🌸 ప్రతి ఏడాది</option><option value="once">✨ ఒక్కసారి మాత్రమే</option></select>
 <input id="pDates" placeholder="Dates, comma tho: 2027-01-01, 2027-01-15">
 <input id="pSamagri" placeholder="Samagri">
 <input id="pDakshina" placeholder="Dakshina vivaraalu">
@@ -133,6 +135,7 @@ const state={nithya:{page:1,per:5},special:{page:1,per:5},personal:{page:1,per:5
 function esc(t){const d=document.createElement("div");d.textContent=t??"";return d.innerHTML;}
 function dateText(d){return d?new Date(d).toLocaleString("en-IN",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:true}):"-";}
 function slice(list,key){const s=state[key];return list.slice((s.page-1)*s.per,s.page*s.per);}
+function scheduleText(s){return {daily:"🔁 ప్రతిరోజూ",weekly:"📅 ప్రతి వారం",monthly:"🗓️ ప్రతి నెల",yearly:"🌸 ప్రతి ఏడాది",once:"✨ ఒక్కసారి"}[s||"daily"]||s;}
 function pager(list,key,fn){
 const s=state[key],pages=Math.max(1,Math.ceil(list.length/s.per));
 if(s.page>pages)s.page=pages;
@@ -152,8 +155,9 @@ function delBtn(type,id){return "<button class='iconBtn del' title='Delete' oncl
 
 function openForm(type){
 editingId=null;editingAuto=false;
-["pTitle","pPrice","pTime","pDates","pSamagri","pDakshina","pVideoUrl","pDescription"].forEach(id=>document.getElementById(id).value="");
+["pTitle","pPrice","pSamagriPrice","pTime","pDates","pSamagri","pDakshina","pVideoUrl","pDescription"].forEach(id=>document.getElementById(id).value="");
 document.getElementById("pIcon").value="🪔";
+document.getElementById("pSchedule").value="daily";
 document.getElementById("pType").value=type;
 document.getElementById("pType").disabled=false;
 document.getElementById("autoNote").style.display="none";
@@ -168,9 +172,8 @@ function typeChanged(){
 const t=document.getElementById("pType").value;
 document.getElementById("pPrice").placeholder=t==="nithya"?"1 Day Price ₹ *":"Price ₹ *";
 document.getElementById("pDates").style.display=(t==="nithya"||editingAuto)?"none":"block";
-document.getElementById("pSamagri").style.display=t==="nithya"?"none":"block";
+document.getElementById("pSchedule").style.display=t==="special"?"none":"block";
 document.getElementById("pDakshina").style.display=t==="personal"?"block":"none";
-document.getElementById("pDescription").style.display=t==="nithya"?"none":"block";
 }
 function editPooja(id){
 const p=allPoojas.find(x=>x._id===id);if(!p)return;
@@ -179,7 +182,9 @@ editingId=id;editingAuto=!!p.autoYear;
 document.getElementById("pTitle").value=p.title||"";
 document.getElementById("pIcon").value=p.icon||"🪔";
 document.getElementById("pPrice").value=p.price||"";
+document.getElementById("pSamagriPrice").value=p.samagriPrice||"";
 document.getElementById("pTime").value=p.time||"";
+document.getElementById("pSchedule").value=p.schedule||"daily";
 document.getElementById("pDates").value=(p.dates||[]).join(", ");
 document.getElementById("pSamagri").value=p.samagri||"";
 document.getElementById("pDakshina").value=p.dakshina||"";
@@ -200,7 +205,9 @@ const msg=document.getElementById("poojaMsg"),type=document.getElementById("pTyp
 const body={password:adminPass,id:editingId,title:document.getElementById("pTitle").value.trim(),type:type,
 icon:document.getElementById("pIcon").value.trim()||"🪔",days:1,
 price:Number(document.getElementById("pPrice").value||0),
+samagriPrice:Number(document.getElementById("pSamagriPrice").value||0),
 time:document.getElementById("pTime").value.trim(),
+schedule:document.getElementById("pSchedule").value||"daily",
 description:document.getElementById("pDescription").value.trim(),
 samagri:document.getElementById("pSamagri").value.trim(),
 dakshina:document.getElementById("pDakshina").value.trim(),
@@ -231,7 +238,8 @@ slice(list,type).map(p=>"<tr><td>"+esc(p.icon||"🪔")+" "+esc(p.title)+
 (type==="special"?(p.price&&p.active!==false?"<br>✅ User ki kanapaduthundi":"<br>⏳ Price pettale, user ki kanapadadhu"):"")+
 "</td><td>"+(p.dates&&p.dates.length?"📅 "+esc(p.dates.join(", "))+"<br>":"")+
 (p.price?"₹"+esc(p.price)+(type==="nithya"?"/day":""):"Price pettale")+
-"</td><td>"+esc(p.time||"-")+"</td>"+
+(p.samagriPrice?"<br>🧺 Samagri ₹"+esc(p.samagriPrice):"")+
+"</td><td>"+esc(p.time||"-")+(type!=="special"?"<br>"+scheduleText(p.schedule):"")+"</td>"+
 "<td><button class='iconBtn edit' title='Edit' onclick=\"editPooja('"+p._id+"')\">✏️</button>"+
 (p.autoYear?"":delBtn("poojas",p._id))+"</td></tr>").join("")+
 "</tbody></table></div>"+pager(list,type,"renderPoojas");

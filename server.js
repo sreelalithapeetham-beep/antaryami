@@ -54,6 +54,11 @@ const bookingSchema = new mongoose.Schema({
     poojaId: { type: String, default: "" },
     userEmail: { type: String, default: "" },
     days: { type: Number, default: 1 },
+    schedule: { type: String, default: "daily" },
+    withSamagri: { type: Boolean, default: false },
+    samagriPrice: { type: Number, default: 0 },
+    startDate: { type: String, default: "" },
+    endDate: { type: String, default: "" },
     renewal: { type: Boolean, default: false },
     expiryDate: { type: Date, default: null },
     gotram: { type: String, default: "" },
@@ -76,6 +81,8 @@ const poojaSchema = new mongoose.Schema({
     icon: { type: String, default: "🪔" },
     days: { type: Number, default: 1 },
     price: { type: Number, default: 0 },
+    samagriPrice: { type: Number, default: 0 },
+    schedule: { type: String, default: "daily" },
     time: { type: String, default: "" },
     description: { type: String, default: "" },
     samagri: { type: String, default: "" },
@@ -196,13 +203,14 @@ app.post("/api/admin/poojas", async (req, res) => {
         if (!process.env.ADMIN_PASSWORD || req.body.password !== process.env.ADMIN_PASSWORD) {
             return res.status(401).json({ message: "Admin password tappu" });
         }
-        const { title, type, icon, days, price, time, description, samagri, dakshina, dates, videoUrl } = req.body;
+        const { title, type, icon, days, price, samagriPrice, time, schedule, description, samagri, dakshina, dates, videoUrl } = req.body;
         if (!title || !price) {
             return res.status(400).json({ message: "Pooja peru, price ivvu mawa" });
         }
         const pooja = await new Pooja({
             title, type: type || "nithya", icon: icon || "🪔",
             days: Number(days || 1), price: Number(price),
+            samagriPrice: Number(samagriPrice || 0), schedule: schedule || "daily",
             time: time || "", description: description || "",
             samagri: samagri || "", dakshina: dakshina || "",
             videoUrl: videoUrl || "",
@@ -225,7 +233,9 @@ app.post("/api/admin/poojas/update", async (req, res) => {
         const old = await Pooja.findById(b.id);
         const pooja = await Pooja.findByIdAndUpdate(b.id, {
             title: b.title, type: b.type || "nithya", icon: b.icon || "🪔",
-            days: 1, price: Number(b.price || 0), time: b.time || "",
+            days: Number(b.days || 1), price: Number(b.price || 0),
+            samagriPrice: Number(b.samagriPrice || 0), time: b.time || "",
+            schedule: b.schedule || "daily",
             description: b.description || "", samagri: b.samagri || "",
             dakshina: b.dakshina || "", videoUrl: b.videoUrl || "",
             dates: old && old.autoYear ? old.dates : (Array.isArray(b.dates) ? b.dates : []),
@@ -351,11 +361,16 @@ app.post("/api/create-order", async (req, res) => {
         if (!pooja) return res.status(400).json({ message: "Pooja kanipinchaledhu" });
         if (!pooja.price) return res.status(400).json({ message: "Ee pooja inka open kaledhu" });
         const user = await userFromToken(req.body.token);
-        const amount = pooja.type === "nithya" ? pooja.price * Number(req.body.days || 1) : pooja.price;
+        const withSamagri = !!(req.body.samagri || req.body.withSamagri);
+        const count = pooja.type === "nithya" ? Math.max(1, Number(req.body.days || 1)) : 1;
+        const amount = (pooja.price + (withSamagri ? (pooja.samagriPrice || 0) : 0)) * count;
         const booking = await new Booking({
             poojaId: String(pooja._id), puja: pooja.title,
             userEmail: user ? user.email : (req.body.email || ""),
-            days: Number(req.body.days || pooja.days || 1),
+            days: count, schedule: pooja.schedule || "daily",
+            withSamagri: withSamagri,
+            samagriPrice: withSamagri ? (pooja.samagriPrice || 0) : 0,
+            startDate: req.body.startDate || "", endDate: req.body.endDate || "",
             renewal: !!renewal, date, gotram: gotram || "", peru,
             nakshatram, family, phone, sankalpam, amount
         }).save();
@@ -367,7 +382,7 @@ app.post("/api/create-order", async (req, res) => {
                 amount: Math.round(amount * 100),
                 currency: "INR",
                 receipt: "puja_" + booking._id,
-                notes: { peru, phone, puja: pooja.title, days: String(pooja.days) }
+                notes: { peru, phone, puja: pooja.title, days: String(count) }
             })
         });
         const order = await response.json();
@@ -402,8 +417,11 @@ app.post("/api/verify-payment", async (req, res) => {
             }).sort({ expiryDate: -1 });
             if (old) start = new Date(old.expiryDate);
         }
-        const expiryDate = new Date(start);
-        expiryDate.setDate(expiryDate.getDate() + Number(booking ? booking.days || 1 : 1));
+        const expiryDate = booking && booking.endDate
+            ? new Date(booking.endDate + "T00:00:00")
+            : new Date(start);
+        if (booking && booking.endDate) expiryDate.setDate(expiryDate.getDate() + 1);
+        else expiryDate.setDate(expiryDate.getDate() + Number(booking ? booking.days || 1 : 1));
         await Booking.findByIdAndUpdate(bookingId, {
             status: "confirmed", paymentId: razorpay_payment_id, expiryDate
         });
