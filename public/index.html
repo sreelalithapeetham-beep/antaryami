@@ -28,11 +28,14 @@ body.home-page{background:#fff3d6;color:#4a1710;text-align:left;font-family:'Man
 #profilePic{width:38px;height:38px;border-radius:50%;background:#ea580c;color:#fff;display:grid;place-items:center;font-size:18px;overflow:hidden}
 #profilePic img{width:38px;height:38px;border-radius:50%;object-fit:cover}
 #profileModal{display:none;position:fixed;inset:0;background:#0008;z-index:99;place-items:center;padding:16px}
-.profile-card{background:#fff8ec;max-width:420px;width:100%;border-radius:22px;padding:24px;text-align:center;border:3px solid #d97706;max-height:92vh;overflow:auto}
-.profile-card h2{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal}
-.profile-card img{width:110px;height:110px;border-radius:50%;object-fit:cover;background:#fed7aa}
-.profile-card input{width:100%;padding:12px;margin:7px 0;border:2px solid #d97706;border-radius:12px;font-family:'Mandali',sans-serif;font-size:16px}
-.profile-card button{padding:11px 18px;margin:6px;border:none;border-radius:12px;background:#b91c1c;color:#fff;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif}
+.profile-card{background:#fff8ec;max-width:440px;width:100%;border-radius:22px;padding:24px;text-align:center;border:3px solid #d97706;max-height:92vh;overflow:auto}
+.profile-card h2{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;margin:0 0 12px}
+.profile-card img{width:110px;height:110px;border-radius:50%;object-fit:cover;background:#fed7aa;border:3px solid #d97706}
+.profile-card label{display:block;text-align:left;font-weight:bold;color:#7f1d1d;margin-top:8px}
+.profile-card input{width:100%;padding:12px;margin:4px 0 7px;border:2px solid #d97706;border-radius:12px;font-family:'Mandali',sans-serif;font-size:16px;background:#fff}
+.profile-card input[readonly]{background:#fef3c7;color:#57534e}
+.profile-card button{padding:11px 16px;margin:6px 4px;border:none;border-radius:12px;background:#b91c1c;color:#fff;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif}
+#photoLabel{display:none;text-align:center;color:#b91c1c;cursor:pointer;margin:10px 0}
 .home-page .hero{position:relative;overflow:hidden;max-width:1400px;margin:10px auto 35px;padding:75px 7%;border-radius:28px;background:linear-gradient(90deg,#fff8ecf2 0 42%,#fff8ec66 58%,transparent 75%),url('hero.jpg') center/cover no-repeat}
 .home-page .hero h1{max-width:650px;color:#8b1e12;font-size:68px;line-height:1.25;font-family:'Suranna',serif;font-weight:normal}
 .home-page .hero h2{max-width:620px;color:#c2410c;font-family:'Suranna',serif;font-weight:normal}
@@ -162,15 +165,26 @@ body.home-page{background:#fff3d6;color:#4a1710;text-align:left;font-family:'Man
 </section>
 <div id="profileModal" onclick="if(event.target===this)this.style.display='none'">
 <div class="profile-card">
-<h2>నా Profile</h2>
+<h2>🙏 నా Profile</h2>
 <img id="bigProfilePic" src="" alt="">
-<br><label style="color:#b91c1c;font-weight:bold;cursor:pointer">📷 Photo marchandi<input id="photoInput" type="file" accept="image/*" hidden onchange="changePhoto(event)"></label>
-<input id="pName" placeholder="పేరు">
-<input id="pGotram" placeholder="గోత్రం">
-<input id="pFamily" placeholder="కుటుంబ సభ్యుల పేర్లు">
-<button onclick="saveProfile()">Save</button>
-<button onclick="logout()">Logout</button>
-<button onclick="document.getElementById('profileModal').style.display='none'">Close</button>
+<label id="photoLabel">📷 Gallery / Camera nunchi photo marchandi<input id="photoInput" type="file" accept="image/*" hidden onchange="changePhoto(event)"></label>
+<label>పేరు</label>
+<input id="pName" placeholder="మీ పేరు">
+<label>Phone Number</label>
+<input id="pPhone" type="tel" maxlength="10" placeholder="10 digit phone number">
+<label>Email</label>
+<input id="pEmail" placeholder="Email" readonly>
+<label>గోత్రం</label>
+<input id="pGotram" placeholder="మీ గోత్రం">
+<label>నక్షత్రం / రాశి</label>
+<input id="pNakshatram" placeholder="ఉదా: రోహిణి / వృషభ రాశి">
+<label>కుటుంబ సభ్యులు</label>
+<input id="pFamily" placeholder="భార్య, పిల్లల పేర్లు">
+<button id="editBtn" onclick="editProfile()">✏️ Edit</button>
+<button id="saveBtn" onclick="saveProfile()" style="display:none;background:#15803d">✅ Save</button>
+<button onclick="location.href='poojalu.html'" style="background:#ea580c">🪔 నా Pooja Bookings</button>
+<button onclick="logout()" style="background:#57534e">Logout</button>
+<button onclick="document.getElementById('profileModal').style.display='none'" style="background:#fff;color:#7f1d1d;border:2px solid #d97706">Close</button>
 </div>
 </div>
 <footer>
@@ -201,11 +215,47 @@ document.getElementById("signUpBtn").style.display="inline-block";
 document.getElementById("profileBtn").style.display="none";
 }
 }
-function openProfile(){let p=getProfile();document.getElementById("pName").value=p.name||localStorage.getItem("name")||"";document.getElementById("pGotram").value=p.gotram||"";document.getElementById("pFamily").value=p.family||"";document.getElementById("bigProfilePic").src=p.photo||"";document.getElementById("profileModal").style.display="grid";}
+const profileFields=["pName","pPhone","pGotram","pNakshatram","pFamily"];
+function openProfile(){
+let p=getProfile();
+document.getElementById("pName").value=p.name||localStorage.getItem("name")||"";
+document.getElementById("pPhone").value=p.phone||localStorage.getItem("phone")||"";
+document.getElementById("pEmail").value=p.email||localStorage.getItem("email")||"";
+document.getElementById("pGotram").value=p.gotram||"";
+document.getElementById("pNakshatram").value=p.nakshatram||"";
+document.getElementById("pFamily").value=p.family||"";
+document.getElementById("bigProfilePic").src=p.photo||"";
+profileFields.forEach(id=>document.getElementById(id).readOnly=true);
+document.getElementById("photoLabel").style.display="none";
+document.getElementById("editBtn").style.display="inline-block";
+document.getElementById("saveBtn").style.display="none";
+document.getElementById("profileModal").style.display="grid";
+}
+function editProfile(){
+profileFields.forEach(id=>document.getElementById(id).readOnly=false);
+document.getElementById("photoLabel").style.display="block";
+document.getElementById("editBtn").style.display="none";
+document.getElementById("saveBtn").style.display="inline-block";
+document.getElementById("pName").focus();
+}
 function changePhoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(){let img=new Image();img.onload=function(){let c=document.createElement("canvas");c.width=c.height=300;let x=c.getContext("2d");let s=Math.min(img.width,img.height);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,300,300);let p=getProfile();p.photo=c.toDataURL("image/jpeg",.8);localStorage.setItem("antaryami-profile",JSON.stringify(p));document.getElementById("bigProfilePic").src=p.photo;showProfile();};img.src=r.result;};r.readAsDataURL(f);}
-function saveProfile(){let p=getProfile();p.name=document.getElementById("pName").value.trim();p.gotram=document.getElementById("pGotram").value.trim();p.family=document.getElementById("pFamily").value.trim();localStorage.setItem("antaryami-profile",JSON.stringify(p));if(p.name)localStorage.setItem("name",p.name);showProfile();alert("Profile save ayindi");}
+function saveProfile(){
+let p=getProfile();
+p.name=document.getElementById("pName").value.trim();
+p.phone=document.getElementById("pPhone").value.trim();
+p.email=document.getElementById("pEmail").value.trim();
+p.gotram=document.getElementById("pGotram").value.trim();
+p.nakshatram=document.getElementById("pNakshatram").value.trim();
+p.family=document.getElementById("pFamily").value.trim();
+if(p.phone&&p.phone.length!==10){alert("Phone number 10 digits undali");return;}
+localStorage.setItem("antaryami-profile",JSON.stringify(p));
+if(p.name)localStorage.setItem("name",p.name);
+if(p.phone)localStorage.setItem("phone",p.phone);
+showProfile();openProfile();
+alert("✅ Profile save ayindi");
+}
 showProfile();
-function logout(){localStorage.removeItem("token");localStorage.removeItem("name");localStorage.removeItem("antaryami-profile");window.location.reload();}
+function logout(){localStorage.removeItem("token");localStorage.removeItem("name");localStorage.removeItem("phone");localStorage.removeItem("email");localStorage.removeItem("antaryami-profile");window.location.reload();}
 function toggleHomeMenu(event){event.stopPropagation();let menu=document.getElementById("homeDropdown");menu.style.display=menu.style.display==="block"?"none":"block";}
 document.addEventListener("click",function(){document.getElementById("homeDropdown").style.display="none";});
 function openFeedback(){document.getElementById("homeDropdown").style.display="none";let box=document.getElementById("feedbackBox");box.style.display="block";box.scrollIntoView({behavior:"smooth",block:"center"});}
