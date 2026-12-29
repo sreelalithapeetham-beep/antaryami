@@ -16,13 +16,12 @@ a{color:#b91c1c;font-weight:bold;text-decoration:none}
 .note{font-size:15px;color:#7c2d12}
 .calc{background:#fff;border:2px solid #d97706;border-radius:14px;padding:14px;margin:12px 0;font-weight:bold;text-align:center}
 .fixedDate{background:#fff;border:2px solid #d97706;border-radius:14px;padding:14px;margin:12px 0;font-weight:bold;text-align:center;font-size:18px}
-.video{margin:14px 0}
-.video iframe{width:100%;aspect-ratio:16/9;border:none;border-radius:14px}
-.video-btn{display:block;text-align:center;padding:13px;background:#dc2626;color:#fff;border-radius:14px;margin:14px 0}
+.locked{background:#fef3c7;border:2px dashed #d97706;border-radius:14px;padding:14px;margin:14px 0;font-weight:bold;text-align:center}
+.history-btn{display:block;text-align:center;padding:15px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border-radius:14px;margin-top:14px;font-size:18px}
 </style>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script><script src="api.js"></script></head>
 <body><div class="box">
-<p><a href="poojalu.html">← Poojalu</a></p>
+<p><a href="poojalu.html">← Poojalu</a> &nbsp; <a href="history.html">📜 నా History</a></p>
 <h1 id="poojaTitle">పూజ తెస్తున్నాం...</h1>
 <div class="details" id="poojaDetails"></div>
 <div id="videoBox"></div>
@@ -57,12 +56,6 @@ function dateNice(d){
 if(!d)return "";
 const dt=new Date(d+"T00:00:00");
 return isNaN(dt)?d:dt.toLocaleDateString("te-IN",{day:"numeric",month:"long",year:"numeric",weekday:"long"});
-}
-function videoHtml(url){
-if(!url)return "";
-const m=String(url).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-if(m)return "<div class='video'><iframe src='https://www.youtube.com/embed/"+m[1]+"' allowfullscreen loading='lazy'></iframe></div>";
-return "<a class='video-btn' href='"+esc(url)+"' target='_blank'>▶️ పూజ Video చూడండి</a>";
 }
 function loadProfile(){
 let p={};try{p=JSON.parse(localStorage.getItem("antaryami-profile")||"{}")}catch(e){}
@@ -117,7 +110,8 @@ esc(typeName[pooja.type]||"")+"<br>"+
 (pooja.samagri?"🧺 సామగ్రి: "+esc(pooja.samagri)+"<br>":"")+
 (pooja.dakshina?"🙏 దక్షిణ: "+esc(pooja.dakshina)+"<br>":"")+
 "<span class='price'>₹"+esc(pooja.price)+(pooja.type==="nithya"?"/రోజు":"")+"</span>";
-document.getElementById("videoBox").innerHTML=videoHtml(pooja.videoUrl);
+document.getElementById("videoBox").innerHTML=pooja.videoUrl?
+"<div class='locked'>🔒 పూజ Video బుక్ చేసుకున్నాక మీ <a href='history.html'>History</a> లో వస్తుంది</div>":"";
 
 if(pooja.type==="nithya"){
 document.getElementById("dateBox").innerHTML=
@@ -155,7 +149,8 @@ return expiry;
 async function bookPooja(){
 const msg=document.getElementById("msg");
 if(!pooja){msg.textContent="Pooja load kaledhu";return;}
-let body={poojaId:poojaId,peru:document.getElementById("peru").value.trim(),gotram:document.getElementById("gotram").value.trim(),nakshatram:document.getElementById("nakshatram").value.trim(),phone:document.getElementById("phone").value.trim(),family:document.getElementById("family").value.trim(),sankalpam:document.getElementById("sankalpam").value.trim(),date:document.getElementById("date")?document.getElementById("date").value:"",startDate:document.getElementById("startDate")?document.getElementById("startDate").value:"",endDate:document.getElementById("endDate")?document.getElementById("endDate").value:"",renewal:isRenewal};
+let profile={};try{profile=JSON.parse(localStorage.getItem("antaryami-profile")||"{}")}catch(e){}
+let body={poojaId:poojaId,token:localStorage.getItem("token")||"",email:localStorage.getItem("email")||profile.email||"",peru:document.getElementById("peru").value.trim(),gotram:document.getElementById("gotram").value.trim(),nakshatram:document.getElementById("nakshatram").value.trim(),phone:document.getElementById("phone").value.trim(),family:document.getElementById("family").value.trim(),sankalpam:document.getElementById("sankalpam").value.trim(),date:document.getElementById("date")?document.getElementById("date").value:"",startDate:document.getElementById("startDate")?document.getElementById("startDate").value:"",endDate:document.getElementById("endDate")?document.getElementById("endDate").value:"",renewal:isRenewal};
 if(pooja.type==="nithya"){
 if(!body.startDate||!body.endDate){msg.textContent="Start Date mariyu End Date select cheyyandi";return;}
 body.days=Math.ceil((new Date(body.endDate)-new Date(body.startDate))/(1000*60*60*24))+1;
@@ -168,6 +163,7 @@ body.price=pooja.price;
 }
 if(!body.peru||!body.phone){msg.textContent="Peru mariyu phone number ivvandi";return;}
 if(body.phone.length!==10){msg.textContent="Phone number 10 digits undali";return;}
+localStorage.setItem("phone",body.phone);
 msg.textContent="Wait cheyyandi, payment open avthundi...";
 try{
 const res=await fetch("/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
@@ -178,12 +174,15 @@ handler:async function(response){
 const vRes=await fetch("/api/verify-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({bookingId:data.bookingId,razorpay_order_id:response.razorpay_order_id,razorpay_payment_id:response.razorpay_payment_id,razorpay_signature:response.razorpay_signature})});
 const vData=await vRes.json();
 if(vRes.ok){
+let extra="";
 if(pooja.type==="nithya"){
 const expiry=saveSubscription(body);
-msg.innerHTML="✅ Mee pooja booking confirm ayindi! Ammavari anugraham meeku kalugugaka 🪔<br>📅 Expiry Date: "+expiry.toLocaleDateString("en-IN");
+extra="📅 Expiry Date: "+expiry.toLocaleDateString("en-IN");
 }else{
-msg.innerHTML="✅ Mee pooja booking confirm ayindi! Ammavari anugraham meeku kalugugaka 🪔<br>📅 Pooja Date: "+esc(dateNice(body.date));
+extra="📅 Pooja Date: "+esc(dateNice(body.date));
 }
+msg.innerHTML="✅ Mee pooja booking confirm ayindi! Ammavari anugraham meeku kalugugaka 🪔<br>"+extra+
+"<a class='history-btn' href='history.html'>📜 నా History లో పూజ + Video చూడండి →</a>";
 }
 else msg.textContent=vData.message||"Payment verify kaledhu";
 }});

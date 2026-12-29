@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="te"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>నా History | అంతర్యామి</title>
+<link href="https://fonts.googleapis.com/css2?family=Suranna&family=Mandali&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{background:#fff3d6;color:#4a1710;font-family:'Mandali',sans-serif;margin:0;padding:20px}
+.wrap{max-width:900px;margin:auto}a{color:#b91c1c;font-weight:bold;text-decoration:none}
+h1{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;text-align:center;font-size:44px;margin:14px 0 4px}
+.sub{text-align:center;font-weight:bold;color:#5b3a2e;margin-bottom:24px}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.service{border:2px solid #fff;border-radius:20px;padding:22px 12px;text-align:center;cursor:pointer;box-shadow:0 12px 26px #9a341233;font-weight:bold}
+.service.active{outline:4px solid #b91c1c}
+.service:nth-child(1){background:linear-gradient(160deg,#fde68a,#fbbf24)}
+.service:nth-child(2){background:linear-gradient(160deg,#fbcfe8,#f472b6)}
+.service:nth-child(3){background:linear-gradient(160deg,#99f6e4,#5eead4)}
+.service:nth-child(4){background:linear-gradient(160deg,#ddd6fe,#a78bfa)}
+.service .icon{font-size:38px}.service h3{color:#7f1d1d;font-family:'Suranna',serif;font-weight:normal;font-size:24px;margin:6px 0 0}
+#listTitle{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;font-size:34px;margin:0 0 16px}
+.card{background:linear-gradient(160deg,#fff8ec,#ffe4c7);border:2px solid #d97706;border-radius:20px;padding:20px;margin-bottom:16px;font-weight:bold;line-height:1.85}
+.head{display:flex;justify-content:space-between;gap:12px;align-items:center;cursor:pointer}
+.head h3{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;font-size:27px;margin:0;line-height:1.3}
+.badge{white-space:nowrap;padding:6px 12px;border-radius:999px;color:#fff;font-size:14px}
+.ok{background:#15803d}.wait{background:#d97706}
+.details{display:none;background:#ffffff99;border-radius:14px;padding:16px;margin-top:14px;line-height:1.9}
+.details.open{display:block}
+.video{margin-top:12px}.video iframe{width:100%;aspect-ratio:16/9;border:none;border-radius:14px}
+.video-btn{display:block;text-align:center;padding:13px;background:#dc2626;color:#fff;border-radius:14px;margin-top:12px}
+.locked{margin-top:12px;background:#fef3c7;border:2px dashed #d97706;border-radius:12px;padding:12px;text-align:center}
+.empty{background:#fff;border-radius:16px;padding:24px;text-align:center;font-weight:bold;line-height:1.9}
+.btn{display:inline-block;padding:12px 20px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border-radius:14px;margin-top:10px}
+@media(max-width:750px){.services{grid-template-columns:repeat(2,1fr)}h1{font-size:36px}}
+</style><script src="api.js"></script></head>
+<body><div class="wrap">
+<p><a href="index.html">← Home</a> &nbsp; <a href="poojalu.html">🪔 Poojalu</a></p>
+<h1>📜 నా History</h1><p class="sub">మీరు వాడిన services అన్నీ ఇక్కడే ఉంటాయి</p>
+
+<section class="services">
+<div class="service active" id="svc-poojalu" onclick="showService('poojalu')"><div class="icon">🪔</div><h3>నా పూజలు</h3></div>
+<div class="service" id="svc-chat" onclick="showService('chat')"><div class="icon">💬</div><h3>అంతర్యామి</h3></div>
+<div class="service" id="svc-astro" onclick="showService('astro')"><div class="icon">🔮</div><h3>జ్యోతిష్యం</h3></div>
+<div class="service" id="svc-panchangam" onclick="showService('panchangam')"><div class="icon">📅</div><h3>పంచాంగం</h3></div>
+</section>
+
+<h2 id="listTitle">🪔 నా పూజలు</h2>
+<section id="list"><div class="empty">తెస్తున్నాం...</div></section>
+</div>
+<script>
+let bookings=[];
+const titles={poojalu:"🪔 నా పూజలు",chat:"💬 అంతర్యామి Chats",astro:"🔮 జ్యోతిష్యం",panchangam:"📅 పంచాంగం"};
+function esc(t){const d=document.createElement("div");d.textContent=t||"";return d.innerHTML;}
+function dateNice(d){
+if(!d)return "-";
+const parts=String(d).split(" to ");
+return parts.map(x=>{
+const dt=new Date(x+"T00:00:00");
+return isNaN(dt)?x:dt.toLocaleDateString("te-IN",{day:"numeric",month:"long",year:"numeric"});
+}).join(" నుంచి ");
+}
+function videoHtml(b){
+if(b.status!=="confirmed")return "<div class='locked'>🔒 Payment confirm అయ్యాక Video ఇక్కడ వస్తుంది</div>";
+if(!b.videoUrl)return "<div class='locked'>▶️ ఈ పూజ Video త్వరలో ఇక్కడ వస్తుంది</div>";
+const m=String(b.videoUrl).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+if(m)return "<div class='video'><iframe src='https://www.youtube.com/embed/"+m[1]+"' allowfullscreen loading='lazy'></iframe></div>";
+return "<a class='video-btn' href='"+esc(b.videoUrl)+"' target='_blank'>▶️ పూజ Video చూడండి</a>";
+}
+function toggle(id){
+document.getElementById("d-"+id).classList.toggle("open");
+}
+function renderPoojalu(){
+const box=document.getElementById("list");
+if(!bookings.length){
+box.innerHTML="<div class='empty'>ఇంకా పూజలు book చేయలేదు 🪔<br><a class='btn' href='poojalu.html'>పూజలు చూడండి →</a></div>";
+return;
+}
+box.innerHTML=bookings.map(b=>{
+const ok=b.status==="confirmed";
+return "<div class='card'>"+
+"<div class='head' onclick=\"toggle('"+b._id+"')\">"+
+"<h3>"+esc(b.icon||"🪔")+" "+esc(b.puja)+"</h3>"+
+"<span class='badge "+(ok?"ok":"wait")+"'>"+(ok?"✅ Confirm":"⏳ Pending")+"</span></div>"+
+"<div>📅 "+esc(dateNice(b.date))+" &nbsp; 💰 ₹"+esc(b.amount)+"</div>"+
+"<div class='details' id='d-"+b._id+"'>"+
+(b.description?"<div>"+esc(b.description)+"</div>":"")+
+(b.time?"<div>🕐 సమయం: "+esc(b.time)+"</div>":"")+
+"<div>👤 "+esc(b.peru)+(b.gotram?" | "+esc(b.gotram)+" గోత్రం":"")+(b.nakshatram?" | "+esc(b.nakshatram):"")+"</div>"+
+(b.family?"<div>👨‍👩‍👧 "+esc(b.family)+"</div>":"")+
+(b.sankalpam?"<div>🙏 సంకల్పం: "+esc(b.sankalpam)+"</div>":"")+
+(b.samagri?"<div>🧺 సామగ్రి: "+esc(b.samagri)+"</div>":"")+
+(b.dakshina?"<div>🙏 దక్షిణ: "+esc(b.dakshina)+"</div>":"")+
+(b.days&&b.days>1?"<div>📿 "+esc(b.days)+" రోజులు</div>":"")+
+(b.expiryDate?"<div>📅 Expiry: "+new Date(b.expiryDate).toLocaleDateString("en-IN")+"</div>":"")+
+"<div>📞 "+esc(b.phone)+"</div>"+
+videoHtml(b)+
+"</div></div>";
+}).join("");
+}
+function showService(s){
+document.querySelectorAll(".service").forEach(x=>x.classList.remove("active"));
+document.getElementById("svc-"+s).classList.add("active");
+document.getElementById("listTitle").textContent=titles[s];
+if(s==="poojalu"){renderPoojalu();return;}
+const links={chat:["chat.html","💬 అంతర్యామితో మాట్లాడండి"],astro:["astro.html","🔮 జ్యోతిష్యం చూడండి"],panchangam:["panchangam.html","📅 ఈరోజు పంచాంగం"]};
+document.getElementById("list").innerHTML="<div class='empty'>ఈ service history త్వరలో ఇక్కడ వస్తుంది 🪔<br><a class='btn' href='"+links[s][0]+"'>"+links[s][1]+" →</a></div>";
+}
+async function loadHistory(){
+let profile={};try{profile=JSON.parse(localStorage.getItem("antaryami-profile")||"{}")}catch(e){}
+const body={
+token:localStorage.getItem("token")||"",
+email:localStorage.getItem("email")||profile.email||"",
+phone:profile.phone||localStorage.getItem("phone")||""
+};
+try{
+const res=await fetch("/api/my-bookings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+const data=await res.json();
+if(!res.ok){
+document.getElementById("list").innerHTML="<div class='empty'>History చూడాలంటే ముందు login చేయండి 🙏<br><a class='btn' href='login.html'>Login →</a></div>";
+return;
+}
+bookings=data.bookings||[];
+renderPoojalu();
+}catch(e){
+document.getElementById("list").innerHTML="<div class='empty'>History load కాలేదు, refresh చేయండి</div>";
+}
+}
+loadHistory();
+</script></body></html>
