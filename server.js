@@ -7,7 +7,7 @@ require("dotenv").config();
 
 const app = express();
 app.use((req,res,next)=>{
-const allowed=["https://antaryami-1.onrender.com","https://antaryami-2026.onrender.com","https://sreelalithapeetham.com","https://www.sreelalithapeetham.com"];
+const allowed=["https://antaryami-1.onrender.com","https://sreelalithapeetham.com","https://www.sreelalithapeetham.com"];
 if(allowed.includes(req.headers.origin))res.header("Access-Control-Allow-Origin",req.headers.origin);
 res.header("Access-Control-Allow-Headers","Content-Type, Authorization");
 res.header("Access-Control-Allow-Methods","GET, POST, PUT, DELETE, OPTIONS");
@@ -51,36 +51,39 @@ const PanchangamDay = mongoose.model("PanchangamDay", panchangamSchema);
 const bookingSchema = new mongoose.Schema({
     date: { type: String, default: "" },
     puja: { type: String, default: "" },
-    gotram: { type: String, required: true },
+    poojaId: { type: String, default: "" },
+    days: { type: Number, default: 1 },
+    renewal: { type: Boolean, default: false },
+    expiryDate: { type: Date, default: null },
+    gotram: { type: String, default: "" },
     peru: { type: String, required: true },
     nakshatram: { type: String, default: "" },
     family: { type: String, default: "" },
     phone: { type: String, required: true },
     sankalpam: { type: String, default: "" },
     amount: { type: Number, default: 99 },
-      poojaId: { type: String, default: "" },
-    poojaType: { type: String, default: "nithya" },
-    time: { type: String, default: "" },
     status: { type: String, default: "pending" },
     paymentId: { type: String, default: "" },
     orderId: { type: String, default: "" },
     createdAt: { type: Date, default: Date.now }
 });
 const Booking = mongoose.model("Booking", bookingSchema);
+
 const poojaSchema = new mongoose.Schema({
     title: { type: String, required: true },
-    type: { type: String, default: "special" },
-    description: { type: String, default: "" },
-    price: { type: Number, default: 99 },
-    dates: { type: [String], default: [] },
+    type: { type: String, default: "nithya" },
+    icon: { type: String, default: "🪔" },
+    days: { type: Number, default: 1 },
+    price: { type: Number, required: true },
     time: { type: String, default: "" },
+    description: { type: String, default: "" },
     samagri: { type: String, default: "" },
     dakshina: { type: String, default: "" },
-    videoLink: { type: String, default: "" },
-    active: { type: Boolean, default: true },
+    dates: { type: [String], default: [] },
     createdAt: { type: Date, default: Date.now }
 });
 const Pooja = mongoose.model("Pooja", poojaSchema);
+
 function istDate() {
     return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 }
@@ -106,6 +109,39 @@ function endTime(x) {
     }
     return ampm(x.endsAt.local);
 }
+
+app.get("/api/poojas", async (req, res) => {
+    try {
+        const poojas = await Pooja.find().sort({ createdAt: -1 });
+        res.json({ poojas });
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({ message: "Poojalu load kaledhu" });
+    }
+});
+
+app.post("/api/admin/poojas", async (req, res) => {
+    try {
+        if (!process.env.ADMIN_PASSWORD || req.body.password !== process.env.ADMIN_PASSWORD) {
+            return res.status(401).json({ message: "Admin password tappu" });
+        }
+        const { title, type, icon, days, price, time, description, samagri, dakshina, dates } = req.body;
+        if (!title || !days || !price) {
+            return res.status(400).json({ message: "Pooja peru, days, price ivvu mawa" });
+        }
+        const pooja = await new Pooja({
+            title, type: type || "nithya", icon: icon || "🪔",
+            days: Number(days), price: Number(price),
+            time: time || "", description: description || "",
+            samagri: samagri || "", dakshina: dakshina || "",
+            dates: Array.isArray(dates) ? dates : []
+        }).save();
+        res.json({ message: "Pooja add ayindi", pooja });
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({ message: "Pooja add error vachindi" });
+    }
+});
 
 app.get("/api/panchangam", async (req, res) => {
     try {
@@ -215,60 +251,31 @@ app.get("/api/panchangam", async (req, res) => {
         res.status(500).json({ message: "Panchangam error vachindi" });
     }
 });
-app.get("/api/poojas", async (req, res) => {
-    try {
-        const poojas = await Pooja.find({ active: true }).sort({ createdAt: -1 });
-        res.json({ poojas });
-    } catch (err) {
-        res.status(500).json({ message: "Poojalu raledhu" });
-    }
-});
-
-app.post("/api/admin/pooja", async (req, res) => {
-    try {
-        if (!process.env.ADMIN_PASSWORD || req.body.password !== process.env.ADMIN_PASSWORD) {
-            return res.status(401).json({ message: "Admin password tappu" });
-        }
-        const b = req.body;
-        if (!b.title) return res.status(400).json({ message: "Pooja peru ivvu" });
-        const data = {
-            title: b.title, type: b.type || "special",
-            description: b.description || "", price: Number(b.price) || 99,
-            dates: Array.isArray(b.dates) ? b.dates : [],
-            time: b.time || "", samagri: b.samagri || "",
-            dakshina: b.dakshina || "", videoLink: b.videoLink || "",
-            active: b.active !== false
-        };
-        if (b.id) await Pooja.findByIdAndUpdate(b.id, data);
-        else await new Pooja(data).save();
-        res.json({ message: "Pooja save ayindi" });
-    } catch (err) {
-        res.status(500).json({ message: "Pooja save kaledhu" });
-    }
-});
 
 app.post("/api/create-order", async (req, res) => {
     try {
-                const { date, puja, gotram, peru, nakshatram, family, phone, sankalpam, poojaId, poojaType, time } = req.body;
-        if (!gotram || !peru || !phone) {
-            return res.status(400).json({ message: "Gotram, peru, phone tappakunda ivvandi" });
+        const { poojaId, date, gotram, peru, nakshatram, family, phone, sankalpam, renewal } = req.body;
+        if (!peru || !phone) {
+            return res.status(400).json({ message: "Peru, phone tappakunda ivvandi" });
         }
-                let price = 99;
-        let pujaName = puja;
-        if (poojaId) {
-            const p = await Pooja.findById(poojaId);
-            if (p) { price = p.price; pujaName = p.title; }
-        }
-        const booking = await new Booking({ date, puja: pujaName, gotram, peru, nakshatram, family, phone, sankalpam, amount: price, poojaId: poojaId || "", poojaType: poojaType || "nithya", time: time || "" }).save();
+        const pooja = poojaId ? await Pooja.findById(poojaId) : null;
+        if (!pooja) return res.status(400).json({ message: "Pooja kanipinchaledhu" });
+
+        const booking = await new Booking({
+            poojaId: String(pooja._id), puja: pooja.title, days: pooja.days,
+            renewal: !!renewal, date, gotram: gotram || "", peru,
+            nakshatram, family, phone, sankalpam, amount: pooja.price
+        }).save();
+
         const auth = Buffer.from(process.env.RAZORPAY_KEY_ID + ":" + process.env.RAZORPAY_KEY_SECRET).toString("base64");
         const response = await fetch("https://api.razorpay.com/v1/orders", {
             method: "POST",
             headers: { "Content-Type": "application/json", "Authorization": "Basic " + auth },
             body: JSON.stringify({
-                amount: price * 100,
+                amount: Math.round(pooja.price * 100),
                 currency: "INR",
                 receipt: "puja_" + booking._id,
-                notes: { peru: peru, phone: phone, puja: puja || "", booking: "Puja " + peru + " " + phone }
+                notes: { peru, phone, puja: pooja.title, days: String(pooja.days) }
             })
         });
         const order = await response.json();
@@ -278,7 +285,7 @@ app.post("/api/create-order", async (req, res) => {
         }
         booking.orderId = order.id;
         await booking.save();
-        res.json({ keyId: process.env.RAZORPAY_KEY_ID, orderId: order.id, bookingId: booking._id, amount: price });
+        res.json({ keyId: process.env.RAZORPAY_KEY_ID, orderId: order.id, amount: order.amount, bookingId: booking._id });
     } catch (err) {
         console.log(err);
         res.status(500).json({ message: "Payment error vachindi" });
@@ -294,8 +301,21 @@ app.post("/api/verify-payment", async (req, res) => {
         if (expected !== razorpay_signature) {
             return res.status(400).json({ message: "Payment verify kaledhu" });
         }
-        await Booking.findByIdAndUpdate(bookingId, { status: "confirmed", paymentId: razorpay_payment_id });
-        res.json({ message: "Payment confirmed" });
+        const booking = await Booking.findById(bookingId);
+        let start = new Date();
+        if (booking && booking.renewal) {
+            const old = await Booking.findOne({
+                phone: booking.phone, poojaId: booking.poojaId,
+                status: "confirmed", expiryDate: { $gt: start }, _id: { $ne: booking._id }
+            }).sort({ expiryDate: -1 });
+            if (old) start = new Date(old.expiryDate);
+        }
+        const expiryDate = new Date(start);
+        expiryDate.setDate(expiryDate.getDate() + Number(booking ? booking.days || 1 : 1));
+        await Booking.findByIdAndUpdate(bookingId, {
+            status: "confirmed", paymentId: razorpay_payment_id, expiryDate
+        });
+        res.json({ message: "Payment confirmed", expiryDate });
     } catch (err) {
         console.log(err);
         res.status(500).json({ message: "Verify error vachindi" });
@@ -443,16 +463,13 @@ app.post("/api/admin/users", async (req, res) => {
         const users = await User.find().select("name email createdAt").sort({ createdAt: -1 });
         const feedbacks = await Feedback.find().sort({ createdAt: -1 }).limit(100);
         const bookings = await Booking.find().sort({ createdAt: -1 }).limit(100);
-              const poojas = await Pooja.find().sort({ createdAt: -1 });
-        const confirmedList = await Booking.find({ status: "confirmed" }).select("amount");
-        const confirmedAmount = confirmedList.reduce((s, b) => s + (b.amount || 99), 0);
         const today = new Date(); today.setHours(0,0,0,0);
         const todayUsers = users.filter(u => u.createdAt >= today).length;
         const totalBookings = await Booking.countDocuments();
         const confirmedBookings = await Booking.countDocuments({ status: "confirmed" });
         const avgRating = feedbacks.length ? (feedbacks.reduce((s,f)=>s+f.rating,0)/feedbacks.length).toFixed(1) : 0;
-        res.json({ count: users.length, users, feedbacks, bookings, poojas,
-            analytics: { todayUsers, totalBookings, confirmedBookings, confirmedAmount, totalFeedbacks: feedbacks.length, avgRating } });
+        res.json({ count: users.length, users, feedbacks, bookings,
+            analytics: { todayUsers, totalBookings, confirmedBookings, totalFeedbacks: feedbacks.length, avgRating } });
     } catch (err) {
         console.log(err);
         res.status(500).json({ message: "Admin data error vachindi" });
