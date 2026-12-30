@@ -16,13 +16,16 @@ button{background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border:none
 .tabs button.active{background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1200px;margin:auto;padding:20px}
 .card{background:#fff8ec;border:2px solid #d97706;border-radius:20px;padding:18px;box-shadow:0 14px 30px #9a341222}
-.card img{width:100%;height:210px;object-fit:cover;border-radius:14px;background:#fed7aa}
-.card h3{color:#7f1d1d;font-family:'Suranna',serif;font-weight:normal;font-size:28px;margin:10px 0}
+.card img,.noimg{width:100%;height:210px;object-fit:cover;border-radius:14px;background:#fed7aa}
+.noimg{display:grid;place-items:center;font-size:70px}
+.card h3{color:#7f1d1d;font-family:'Suranna',serif;font-weight:normal;font-size:28px;margin:10px 0 4px}
+.desc{color:#5b3a2e;font-weight:bold;line-height:1.7;min-height:52px}
 label{font-weight:bold;color:#7f1d1d}
 input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border:2px solid #d97706;border-radius:12px;font-family:'Mandali',sans-serif;font-size:16px;background:#fff}
-.old{text-decoration:line-through;color:#888;font-weight:bold}
+.bill{background:#fef3c7;border-radius:12px;padding:12px;line-height:1.9;font-weight:bold}
+.old{text-decoration:line-through;color:#888}
 .price{font-size:26px;font-weight:bold;color:#15803d}
-.off{color:#b91c1c;font-weight:bold}
+.off{color:#b91c1c}
 .box{display:none;max-width:650px;margin:20px auto;background:#fff8ec;border:3px solid #d97706;border-radius:22px;padding:24px}
 .box h2{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal}
 @media(max-width:800px){.grid{grid-template-columns:1fr}h1{font-size:42px}.box{margin:15px}}
@@ -46,7 +49,7 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border:2px solid
 
 <section class="box" id="addressBox">
 <h2>📍 Address Details</h2>
-<p id="summary" style="font-weight:bold"></p>
+<p id="summary" style="font-weight:bold;line-height:1.8"></p>
 <label>Full Name</label><input id="name" placeholder="మీ పేరు">
 <label>Phone Number</label><input id="phone" type="tel" maxlength="10" placeholder="10 digit phone number">
 <label>Full Address</label><textarea id="addr" rows="3" placeholder="ఇంటి నెంబర్, వీధి, ఊరు"></textarea>
@@ -56,37 +59,45 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border:2px solid
 
 <section class="box" id="paymentBox">
 <h2>💳 Payment Page</h2>
-<p id="paySummary" style="font-weight:bold;line-height:1.8"></p>
-<button onclick="demoPay()">Pay Now</button>
+<p id="paySummary" style="font-weight:bold;line-height:1.8;white-space:pre-line"></p>
+<button onclick="alert('✅ Demo Payment Success! PhonePe approval vachaka real payment connect chestham.')">Pay Now</button>
 </section>
 
 <script>
-// Anni stones ki same grade prices, Diamond tappa
 const gradePrices={1:5000,2:4000,3:3000,4:2000,5:1000};
-
-// Diamond empty slots - admin lo nuvvu pettukuntav
 const diamondPrices={"0.10":"","0.25":"","0.50":"","1":"","2":"","3":"","5":""};
 
-// Gems: discount % admin nunchi vastundi, ippudu 0
+// description, discount %, gst %, grade images - admin nunchi vastayi, ippudu empty slots
 const gems=[
-{name:"Ruby (కెంపు)",discount:0,images:{1:"",2:"",3:"",4:"",5:""}},
-{name:"Emerald (పచ్చ)",discount:0,images:{1:"",2:"",3:"",4:"",5:""}},
-{name:"Blue Sapphire (నీలం)",discount:0,images:{1:"",2:"",3:"",4:"",5:""}},
-{name:"Yellow Sapphire (పుష్యరాగం)",discount:0,images:{1:"",2:"",3:"",4:"",5:""}},
-{name:"Pearl (ముత్యం)",discount:0,images:{1:"",2:"",3:"",4:"",5:""}},
-{name:"Red Coral (పగడం)",discount:0,images:{1:"",2:"",3:"",4:"",5:""}},
-{name:"Diamond (వజ్రం)",discount:0,images:{1:"",2:"",3:"",4:"",5:""},diamond:true}
+{name:"Ruby (కెంపు)",description:"",discount:"",gst:"",images:{1:"",2:"",3:"",4:"",5:""}},
+{name:"Emerald (పచ్చ)",description:"",discount:"",gst:"",images:{1:"",2:"",3:"",4:"",5:""}},
+{name:"Blue Sapphire (నీలం)",description:"",discount:"",gst:"",images:{1:"",2:"",3:"",4:"",5:""}},
+{name:"Yellow Sapphire (పుష్యరాగం)",description:"",discount:"",gst:"",images:{1:"",2:"",3:"",4:"",5:""}},
+{name:"Pearl (ముత్యం)",description:"",discount:"",gst:"",images:{1:"",2:"",3:"",4:"",5:""}},
+{name:"Red Coral (పగడం)",description:"",discount:"",gst:"",images:{1:"",2:"",3:"",4:"",5:""}},
+{name:"Diamond (వజ్రం)",description:"",discount:"",gst:"",images:{1:"",2:"",3:"",4:"",5:""},diamond:true}
 ];
 
-// Rudraksha / Yantra / Dollar empty slots - admin lo price, GST, discount, image pettaka kanipisthayi
 const fixedProducts=[
-{cat:"rudraksha",name:"",price:"",gst:"",discount:"",image:""},
-{cat:"yantra",name:"",price:"",gst:"",discount:"",image:""},
-{cat:"dollar",name:"",price:"",gst:"",discount:"",image:""}
+{cat:"rudraksha",name:"",description:"",price:"",gst:"",discount:"",image:""},
+{cat:"yantra",name:"",description:"",price:"",gst:"",discount:"",image:""},
+{cat:"dollar",name:"",description:"",price:"",gst:"",discount:"",image:""}
 ];
 
 let order={};
 const money=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+
+function billHTML(base,discount,gst){
+let offerAmt=base*(+discount||0)/100;
+let offerPrice=base-offerAmt;
+let gstAmt=offerPrice*(+gst||0)/100;
+let total=offerPrice+gstAmt;
+return {total,html:`<div class="bill">
+Price: ${discount?`<span class="old">${money(base)}</span>`:""} ${money(base)}<br>
+${discount?`Offer (${discount}% OFF): <span class="off">- ${money(offerAmt)}</span><br>Offer Price: ${money(offerPrice)}<br>`:""}
+GST (${gst||0}%): + ${money(gstAmt)}<br>
+Total: <span class="price">${money(total)}</span></div>`};
+}
 
 function showCat(cat,btn){
 document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
@@ -95,62 +106,64 @@ let html="";
 if(cat==="gems"){
 html=gems.map((g,i)=>`
 <div class="card">
-<img id="img${i}" src="${g.images[1]||''}" alt="${g.name}">
+<div id="imgBox${i}"></div>
 <h3>${g.name}</h3>
+<p class="desc">${g.description||"Description admin lo pettaka ikkada kanipisthundi."}</p>
 <label>Quality / Grade</label>
 <select id="grade${i}" onchange="calc(${i})">
 ${[1,2,3,4,5].map(x=>`<option value="${x}">Grade ${x}${g.diamond?"":" - "+money(gradePrices[x])+"/karat"}</option>`).join("")}
 </select>
-<label>Karats</label>
-<input id="karat${i}" type="number" value="1" min="0.1" step="0.1" oninput="calc(${i})">
-<label>Quantity</label>
-<input id="qty${i}" type="number" value="1" min="1" oninput="calc(${i})">
+<label>Karats</label><input id="karat${i}" type="number" value="1" min="0.1" step="0.1" oninput="calc(${i})">
+<label>Quantity</label><input id="qty${i}" type="number" value="1" min="1" oninput="calc(${i})">
 <p id="price${i}"></p>
 <button onclick="confirmGem(${i})">Confirm →</button>
 </div>`).join("");
 }else{
 const items=fixedProducts.filter(x=>x.cat===cat&&x.name&&x.price);
-html=items.length?items.map((x,i)=>{
-let total=+x.price+(+x.price*(+x.gst||0)/100);
-let offer=total-(total*(+x.discount||0)/100);
-return `<div class="card"><img src="${x.image||''}" alt="${x.name}"><h3>${x.name}</h3>
-<label>Quantity</label><input id="fqty${i}" type="number" value="1" min="1">
-<p>${x.discount?`<span class="old">${money(total)}</span> <span class="off">${x.discount}% OFF</span><br>`:""}
-<span class="price">${money(offer)}</span><br><b>GST ${x.gst||0}% kalipi</b></p>
-<button onclick="confirmFixed('${x.name}',${offer},'fqty${i}')">Confirm →</button></div>`;
-}).join(""):`<div class="card"><h3>Products Coming Soon 🙏</h3><p><b>Admin lo price pettaka ikkada kanipisthayi.</b></p></div>`;
+html=items.length?items.map((x,i)=>`
+<div class="card">
+${x.image?`<img src="${x.image}" alt="${x.name}">`:`<div class="noimg">🙏</div>`}
+<h3>${x.name}</h3><p class="desc">${x.description||""}</p>
+<label>Quantity</label><input id="fqty${i}" type="number" value="1" min="1" oninput="calcFixed(${i},'${cat}')">
+<p id="fprice${i}"></p>
+<button onclick="confirmFixed(${i},'${cat}')">Confirm →</button></div>`).join("")
+:`<div class="card"><h3>Products Coming Soon 🙏</h3><p><b>Admin lo price pettaka ikkada kanipisthayi.</b></p></div>`;
 }
 document.getElementById("list").innerHTML=html;
 if(cat==="gems")gems.forEach((g,i)=>calc(i));
+else fixedProducts.filter(x=>x.cat===cat&&x.name&&x.price).forEach((x,i)=>calcFixed(i,cat));
 }
 
 function calc(i){
 const g=gems[i],grade=document.getElementById("grade"+i).value;
 const k=+document.getElementById("karat"+i).value||0;
 const q=+document.getElementById("qty"+i).value||0;
-document.getElementById("img"+i).src=g.images[grade]||"";
+document.getElementById("imgBox"+i).innerHTML=
+g.images[grade]?`<img src="${g.images[grade]}" alt="${g.name} Grade ${grade}">`:`<div class="noimg">💎</div>`;
 const el=document.getElementById("price"+i);
-if(g.diamond){
-const p=diamondPrices[String(k)]||diamondPrices[k];
-el.innerHTML=p?`<span class="price">${money(p*q)}</span>`:`<b>Price Coming Soon</b>`;
-return;
+if(g.diamond&&!diamondPrices[k]){el.innerHTML="<b>Price Coming Soon</b>";return;}
+let base=g.diamond?diamondPrices[k]*q:gradePrices[grade]*k*q;
+let bill=billHTML(base,g.discount,g.gst);
+el.innerHTML=bill.html; el.dataset.total=money(bill.total);
 }
-let total=gradePrices[grade]*k*q;
-let offer=total-(total*g.discount/100);
-el.innerHTML=(g.discount?`<span class="old">${money(total)}</span> <span class="off">${g.discount}% OFF</span><br>`:"")+`<span class="price">${money(offer)}</span>`;
+function calcFixed(i,cat){
+const x=fixedProducts.filter(p=>p.cat===cat&&p.name&&p.price)[i];
+const q=+document.getElementById("fqty"+i).value||0;
+let bill=billHTML(+x.price*q,x.discount,x.gst);
+const el=document.getElementById("fprice"+i);
+el.innerHTML=bill.html; el.dataset.total=money(bill.total);
 }
-
 function confirmGem(i){
-const g=gems[i];
-order={product:g.name,grade:document.getElementById("grade"+i).value,
+order={product:gems[i].name,grade:document.getElementById("grade"+i).value,
 karats:document.getElementById("karat"+i).value,qty:document.getElementById("qty"+i).value,
-amount:document.getElementById("price"+i).innerText};
-openAddress(`${order.product} | Grade ${order.grade} | ${order.karats} karats | Qty ${order.qty} | ${order.amount}`);
+amount:document.getElementById("price"+i).dataset.total||"Price Coming Soon"};
+openAddress(`${order.product} | Grade ${order.grade} | ${order.karats} karats | Qty ${order.qty} | Total ${order.amount}`);
 }
-function confirmFixed(name,price,qtyId){
-const q=+document.getElementById(qtyId).value||1;
-order={product:name,qty:q,amount:money(price*q)};
-openAddress(`${name} | Qty ${q} | ${order.amount}`);
+function confirmFixed(i,cat){
+const x=fixedProducts.filter(p=>p.cat===cat&&p.name&&p.price)[i];
+order={product:x.name,qty:document.getElementById("fqty"+i).value,
+amount:document.getElementById("fprice"+i).dataset.total};
+openAddress(`${order.product} | Qty ${order.qty} | Total ${order.amount}`);
 }
 function openAddress(text){
 document.getElementById("summary").innerText=text;
@@ -158,18 +171,12 @@ document.getElementById("addressBox").style.display="block";
 document.getElementById("addressBox").scrollIntoView({behavior:"smooth"});
 }
 function goPayment(){
-const name=document.getElementById("name").value.trim();
-const phone=document.getElementById("phone").value.trim();
-const addr=document.getElementById("addr").value.trim();
-const pin=document.getElementById("pin").value.trim();
+const name=document.getElementById("name").value.trim(),phone=document.getElementById("phone").value.trim();
+const addr=document.getElementById("addr").value.trim(),pin=document.getElementById("pin").value.trim();
 if(!name||phone.length!==10||!addr||pin.length!==6)return alert("Address motham correct ga fill cheyyandi");
-document.getElementById("paySummary").innerText=
-`${order.product} - ${order.amount}\n${name}, ${phone}\n${addr} - ${pin}`;
+document.getElementById("paySummary").innerText=`${order.product} - ${order.amount}\n${name}, ${phone}\n${addr} - ${pin}`;
 document.getElementById("paymentBox").style.display="block";
 document.getElementById("paymentBox").scrollIntoView({behavior:"smooth"});
-}
-function demoPay(){
-alert("✅ Demo Payment Success!\nPhonePe approval vachaka ikkada real payment connect chestham.");
 }
 showCat("gems",document.querySelector(".tabs button"));
 </script>
