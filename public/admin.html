@@ -406,6 +406,7 @@ pageItems.map(p=>"<tr><td>"+esc(p.name)+"<br>"+esc(p.description||"Description p
 "<div class='pager'><span>Showing "+((estorePage-1)*per+1)+" to "+Math.min(list.length,estorePage*per)+" of "+list.length+"</span><span class='pages'>"+nums+"</span></div>"
 :"<div class='empty'>Ee category lo products levu</div>");
 }
+function estoreTypeChanged(){
 const cat=document.getElementById("eCategory").value;
 const name=document.getElementById("eName").value.toLowerCase();
 document.getElementById("ePrice").style.display=cat==="gems"?"none":"block";
