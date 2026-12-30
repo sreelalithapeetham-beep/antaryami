@@ -379,18 +379,33 @@ try{const res=await fetch("/api/estore");const data=await res.json();
 allEStore=data.products||[];renderEStore();}
 catch(e){document.getElementById("estoreBox").innerHTML="<div class='empty'>E-Store load kaledhu</div>";}
 }
+let estoreCat="gems",estorePage=1;
+function setEStoreCat(cat){estoreCat=cat;estorePage=1;renderEStore();}
+function setEStorePage(p){estorePage=p;renderEStore();}
 function renderEStore(){
 const box=document.getElementById("estoreBox");
-box.innerHTML=allEStore.length?"<div class='tableWrap'><table><thead><tr><th>Product</th><th>Category</th><th>Price / Offer / GST</th><th>Actions</th></tr></thead><tbody>"+
-allEStore.map(p=>"<tr><td>"+esc(p.name)+"<br>"+esc(p.description||"Description pettale")+"</td>"+
+const cats=[["gems","💎 Gems"],["rudraksha","📿 Rudraksha"],["yantra","🔱 Yantra"],["dollar","🪙 Dollar"]];
+const list=allEStore.filter(p=>p.category===estoreCat);
+const per=5,pages=Math.max(1,Math.ceil(list.length/per));
+if(estorePage>pages)estorePage=pages;
+const pageItems=list.slice((estorePage-1)*per,estorePage*per);
+let nums="";
+for(let i=1;i<=pages;i++)nums+="<button class='"+(i===estorePage?"active":"")+"' onclick='setEStorePage("+i+")'>"+i+"</button>";
+box.innerHTML=
+"<div style='display:flex;gap:8px;flex-wrap:wrap;margin:14px 0'>"+
+cats.map(c=>"<button onclick=\"setEStoreCat('"+c[0]+"')\" style='padding:10px 16px;border:2px solid #d97706;background:"+(estoreCat===c[0]?"#ea580c":"#fff")+";color:"+(estoreCat===c[0]?"#fff":"#7f1d1d")+"'>"+c[1]+" ("+allEStore.filter(p=>p.category===c[0]).length+")</button>").join("")+
+"</div>"+
+(pageItems.length?"<div class='tableWrap'><table><thead><tr><th>Product</th><th>Category</th><th>Price / Offer / GST</th><th>Actions</th></tr></thead><tbody>"+
+pageItems.map(p=>"<tr><td>"+esc(p.name)+"<br>"+esc(p.description||"Description pettale")+"</td>"+
 "<td>"+esc(p.category)+"</td><td>"+
 (p.category==="gems"?(p.key==="diamond"?"Diamond prices admin lo":"₹5000/4000/3000/2000/1000 per karat"):"₹"+esc(p.price||0))+
 "<br>Offer "+esc(p.discount||0)+"% | GST "+esc(p.gst||0)+"%</td>"+
 "<td><button class='iconBtn edit' onclick=\"editEStore('"+p.key+"')\">✏️</button>"+
 "<button class='iconBtn del' onclick=\"deleteEStore('"+p.key+"')\">🗑️</button></td></tr>").join("")+
-"</tbody></table></div>":"<div class='empty'>Inka products levu</div>";
+"</tbody></table></div>"+
+"<div class='pager'><span>Showing "+((estorePage-1)*per+1)+" to "+Math.min(list.length,estorePage*per)+" of "+list.length+"</span><span class='pages'>"+nums+"</span></div>"
+:"<div class='empty'>Ee category lo products levu</div>");
 }
-function estoreTypeChanged(){
 const cat=document.getElementById("eCategory").value;
 const name=document.getElementById("eName").value.toLowerCase();
 document.getElementById("ePrice").style.display=cat==="gems"?"none":"block";
