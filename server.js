@@ -758,6 +758,93 @@ app.post("/api/my-service-history", async (req, res) => {
         res.status(500).json({ message: "History load kaledhu" });
     }
 });
+// ---------- E-STORE ----------
+const estoreSchema = new mongoose.Schema({
+    key: { type: String, required: true, unique: true },
+    category: { type: String, default: "gems" }, // gems, rudraksha, yantra, dollar
+    name: { type: String, default: "" },
+    description: { type: String, default: "" },
+    price: { type: Number, default: 0 },        // Rudraksha/Yantra/Dollar fixed price
+    discount: { type: Number, default: 0 },     // Offer %
+    gst: { type: Number, default: 0 },          // GST %
+    image: { type: String, default: "" },       // Fixed products image
+    images: { type: Object, default: {} },      // Gems grade images {1:"",2:"",3:"",4:"",5:""}
+    diamondPrices: { type: Object, default: {} }, // Diamond empty slots
+    active: { type: Boolean, default: true },
+    createdAt: { type: Date, default: Date.now }
+});
+const EStoreProduct = mongoose.model("EStoreProduct", estoreSchema);
+
+async function ensureEStore() {
+    const gems = [
+        ["ruby","Ruby (కెంపు)"],["emerald","Emerald (పచ్చ)"],
+        ["blue-sapphire","Blue Sapphire (నీలం)"],["yellow-sapphire","Yellow Sapphire (పుష్యరాగం)"],
+        ["pearl","Pearl (ముత్యం)"],["red-coral","Red Coral (పగడం)"],
+        ["diamond","Diamond (వజ్రం)"]
+    ];
+    for (const [key,name] of gems) {
+        if (!await EStoreProduct.findOne({ key })) {
+            await new EStoreProduct({
+                key, category:"gems", name, description:"", discount:0, gst:0,
+                images:{1:"",2:"",3:"",4:"",5:""},
+                diamondPrices: key==="diamond" ? {"0.10":"","0.25":"","0.50":"","1":"","2":"","3":"","5":""} : {}
+            }).save();
+        }
+    }
+}
+
+// User E-Store data
+app.get("/api/estore", async (req, res) => {
+    try {
+        await ensureEStore();
+        const products = await EStoreProduct.find({ active:true }).sort({ createdAt:1 });
+        res.json({ gradePrices:{1:5000,2:4000,3:3000,4:2000,5:1000}, products });
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({ message:"E-Store load kaledhu" });
+    }
+});
+
+// Admin: product add / update
+app.post("/api/admin/estore", async (req, res) => {
+    try {
+        if (!process.env.ADMIN_PASSWORD || req.body.password !== process.env.ADMIN_PASSWORD) {
+            return res.status(401).json({ message:"Admin password tappu" });
+        }
+        const b = req.body;
+        if (!b.key || !b.name) return res.status(400).json({ message:"Product peru ivvu mawa" });
+        const product = await EStoreProduct.findOneAndUpdate(
+            { key:b.key },
+            {
+                key:b.key, category:b.category||"gems", name:b.name,
+                description:b.description||"", price:Number(b.price||0),
+                discount:Number(b.discount||0), gst:Number(b.gst||0),
+                image:b.image||"", images:b.images||{},
+                diamondPrices:b.diamondPrices||{}, active:b.active!==false
+            },
+            { upsert:true, new:true }
+        );
+        res.json({ message:"E-Store product save ayindi", product });
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({ message:"E-Store save error vachindi" });
+    }
+});
+
+// Admin: product delete
+app.post("/api/admin/estore/delete", async (req, res) => {
+    try {
+        if (!process.env.ADMIN_PASSWORD || req.body.password !== process.env.ADMIN_PASSWORD) {
+            return res.status(401).json({ message:"Admin password tappu" });
+        }
+        await EStoreProduct.findOneAndDelete({ key:req.body.key });
+        res.json({ message:"Delete ayindi" });
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({ message:"Delete error vachindi" });
+    }
+});
+// ---------- E-STORE END ----------
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
