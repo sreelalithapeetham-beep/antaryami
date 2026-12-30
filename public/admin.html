@@ -13,7 +13,7 @@ button{cursor:pointer;font-family:'Mandali',sans-serif;font-weight:bold;border:n
 input,select,textarea{width:100%;padding:12px;border:2px solid #fdba74;border-radius:12px;font-size:16px;font-family:'Mandali',sans-serif;margin:7px 0;background:#fff}
 #loginBox{max-width:420px;margin:80px auto;background:#fff;padding:28px;border:3px solid #d97706;border-radius:22px;text-align:center}
 #loginBox button,.save{width:100%;padding:14px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;font-size:17px}
-#msg,#poojaMsg{color:#b91c1c;font-weight:bold;text-align:center;margin-top:12px}
+#msg,#poojaMsg,#estoreMsg{color:#b91c1c;font-weight:bold;text-align:center;margin-top:12px}
 #data{display:none}
 .layout{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
 .side{background:linear-gradient(180deg,#7c2d12,#991b1b);color:#fff;padding:24px 16px;position:sticky;top:0;height:100vh}
@@ -45,7 +45,7 @@ td a{color:#b91c1c;text-decoration:none}
 .pages{display:flex;gap:6px;flex-wrap:wrap}
 .pages button{min-width:38px;padding:8px 11px;background:#fff;color:#7f1d1d;border:2px solid #d97706}
 .pages button.active{background:#ea580c;color:#fff}
-#formCard{display:none}
+#formCard,#estoreFormCard{display:none}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 .note{background:#fef3c7;border:2px dashed #d97706;border-radius:12px;padding:12px;font-weight:bold;margin:7px 0}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;height:auto;padding:14px}.side h1{font-size:28px;margin-bottom:8px}.side nav{display:flex;overflow-x:auto}.side a{white-space:nowrap}.main{padding:16px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
@@ -53,7 +53,6 @@ td a{color:#b91c1c;text-decoration:none}
 <script src="api.js"></script>
 </head>
 <body>
-
 <div id="loginBox">
 <h1>🪔 Admin Panel</h1><p>Admin password ivvu</p>
 <input type="password" id="adminPassword" placeholder="Admin password" onkeydown="if(event.key==='Enter')loadData()">
@@ -68,6 +67,7 @@ td a{color:#b91c1c;text-decoration:none}
 <a href="#personalSec">🙏 వ్యక్తిగత పూజ</a>
 <a href="#homamSec">🔥 హోమాలు</a>
 <a href="#grahaSec">🪐 గ్రహ పూజ</a>
+<a href="#estoreSec">🛒 E-Store</a>
 <a href="#bookingsSec">📿 Bookings</a>
 <a href="#usersSec">👥 Users</a>
 <a href="#feedbackSec">⭐ Feedback</a>
@@ -126,6 +126,59 @@ td a{color:#b91c1c;text-decoration:none}
 <p style="font-weight:bold">🪐 9 Grahalu ready ga untayi. ✏️ Edit chesi price pedithe user ki kanapaduthundi.</p>
 <div id="grahaBox"></div></section>
 
+<section class="card" id="estoreFormCard">
+<div class="head"><h2 id="estoreFormTitle">🛒 E-Store Product</h2>
+<button class="clear" onclick="document.getElementById('estoreFormCard').style.display='none'">✖ Close</button></div>
+<div class="grid">
+<select id="eCategory" onchange="estoreTypeChanged()">
+<option value="gems">💎 Gems</option>
+<option value="rudraksha">📿 Rudraksha</option>
+<option value="yantra">🔱 Yantra</option>
+<option value="dollar">🪙 Dollar</option>
+</select>
+<input id="eName" placeholder="Product peru *">
+<input id="ePrice" type="number" min="0" placeholder="Fixed Price ₹ (Rudraksha/Yantra/Dollar)">
+<input id="eDiscount" type="number" min="0" max="100" placeholder="Offer Discount %">
+<input id="eGst" type="number" min="0" placeholder="GST %">
+</div>
+<textarea id="eDescription" placeholder="Stone / Product Description"></textarea>
+<div id="eFixedImage">
+<label><b>Product Image</b></label>
+<input type="file" accept="image/*" onchange="estoreImage(event,'fixed')">
+<img id="eImagePreview" style="max-width:180px;border-radius:12px;display:none">
+</div>
+<div id="eGradeImages">
+<div class="note">💎 Grade 1-5 images separate ga upload chey. Grade prices: 5000, 4000, 3000, 2000, 1000 / karat</div>
+<div class="grid">
+<label><b>Grade 1 Image</b><input type="file" accept="image/*" onchange="estoreImage(event,1)"></label>
+<label><b>Grade 2 Image</b><input type="file" accept="image/*" onchange="estoreImage(event,2)"></label>
+<label><b>Grade 3 Image</b><input type="file" accept="image/*" onchange="estoreImage(event,3)"></label>
+<label><b>Grade 4 Image</b><input type="file" accept="image/*" onchange="estoreImage(event,4)"></label>
+<label><b>Grade 5 Image</b><input type="file" accept="image/*" onchange="estoreImage(event,5)"></label>
+</div>
+<div id="eGradePreview" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+</div>
+<div id="eDiamondPrices" style="display:none">
+<div class="note">💎 Diamond prices nuvve pettukuntav. Empty unte user ki Price Coming Soon kanipisthundi.</div>
+<div class="grid">
+<input id="d010" type="number" placeholder="0.10 karat price ₹">
+<input id="d025" type="number" placeholder="0.25 karat price ₹">
+<input id="d050" type="number" placeholder="0.50 karat price ₹">
+<input id="d1" type="number" placeholder="1 karat price ₹">
+<input id="d2" type="number" placeholder="2 karats price ₹">
+<input id="d3" type="number" placeholder="3 karats price ₹">
+<input id="d5" type="number" placeholder="5 karats price ₹">
+</div>
+</div>
+<button class="save" onclick="saveEStore()">✅ E-Store Save Cheyyi</button>
+<div id="estoreMsg"></div>
+</section>
+
+<section class="card" id="estoreSec"><div class="head"><h2>🛒 E-Store</h2>
+<button class="add" onclick="openEStoreForm()">+ Add</button></div>
+<p style="font-weight:bold">💎 Gems ready ga untayi. ✏️ Edit chesi description, grade images, offer %, GST % pettu. Rudraksha / Yantra / Dollar + Add chesi price pedithe user ki kanipisthundi.</p>
+<div id="estoreBox"></div></section>
+
 <section class="card" id="bookingsSec"><div class="head"><h2>📿 Puja Bookings</h2><div>
 <button class="clear" onclick="deleteItem('bookings','pending','Pending bookings anni')">🗑️ Pending Delete</button>
 <button class="clear" onclick="deleteItem('bookings','all','Bookings anni')">🗑️ Anni Delete</button>
@@ -141,7 +194,6 @@ td a{color:#b91c1c;text-decoration:none}
 </div><div id="feedbackBox"></div></section>
 
 </main></div></div>
-
 <script>
 let adminPass="",editingId=null,editingAuto=false;
 let allUsers=[],allFeedbacks=[],allBookings=[],allPoojas=[];
@@ -166,7 +218,6 @@ return "<div class='pager'><span>Showing "+from+" to "+to+" of "+list.length+
 function setPage(key,p,fn){state[key].page=p;window[fn]();}
 function setPer(key,v,fn){state[key].per=Number(v);state[key].page=1;window[fn]();}
 function delBtn(type,id){return "<button class='iconBtn del' title='Delete' onclick=\"deleteItem('"+type+"','"+id+"','Ee item')\">🗑️</button>";}
-
 function openForm(type){
 editingId=null;editingAuto=false;
 ["pTitle","pPrice","pSamagriPrice","pTime","pDates","pSamagri","pDakshina","pVideoUrl","pDescription"].forEach(id=>document.getElementById(id).value="");
@@ -321,6 +372,123 @@ slice(allFeedbacks,"feedbacks").map(f=>"<tr><td>"+esc(f.name)+"</td><td>"+"⭐".
 "</tbody></table></div>"+pager(allFeedbacks,"feedbacks","renderFeedbacks")
 :"<div class='empty'>Inka feedback raledhu</div>";
 }
+// ---------- E-STORE ADMIN ----------
+let allEStore=[],editingEStoreKey=null,eImages={},eFixedImage="";
+async function loadEStore(){
+try{const res=await fetch("/api/estore");const data=await res.json();
+allEStore=data.products||[];renderEStore();}
+catch(e){document.getElementById("estoreBox").innerHTML="<div class='empty'>E-Store load kaledhu</div>";}
+}
+function renderEStore(){
+const box=document.getElementById("estoreBox");
+box.innerHTML=allEStore.length?"<div class='tableWrap'><table><thead><tr><th>Product</th><th>Category</th><th>Price / Offer / GST</th><th>Actions</th></tr></thead><tbody>"+
+allEStore.map(p=>"<tr><td>"+esc(p.name)+"<br>"+esc(p.description||"Description pettale")+"</td>"+
+"<td>"+esc(p.category)+"</td><td>"+
+(p.category==="gems"?(p.key==="diamond"?"Diamond prices admin lo":"₹5000/4000/3000/2000/1000 per karat"):"₹"+esc(p.price||0))+
+"<br>Offer "+esc(p.discount||0)+"% | GST "+esc(p.gst||0)+"%</td>"+
+"<td><button class='iconBtn edit' onclick=\"editEStore('"+p.key+"')\">✏️</button>"+
+"<button class='iconBtn del' onclick=\"deleteEStore('"+p.key+"')\">🗑️</button></td></tr>").join("")+
+"</tbody></table></div>":"<div class='empty'>Inka products levu</div>";
+}
+function estoreTypeChanged(){
+const cat=document.getElementById("eCategory").value;
+const name=document.getElementById("eName").value.toLowerCase();
+document.getElementById("ePrice").style.display=cat==="gems"?"none":"block";
+document.getElementById("eFixedImage").style.display=cat==="gems"?"none":"block";
+document.getElementById("eGradeImages").style.display=cat==="gems"?"block":"none";
+document.getElementById("eDiamondPrices").style.display=(editingEStoreKey==="diamond"||name.includes("diamond"))?"block":"none";
+}
+function openEStoreForm(){
+editingEStoreKey=null;eImages={};eFixedImage="";
+["eName","ePrice","eDiscount","eGst","eDescription","d010","d025","d050","d1","d2","d3","d5"]
+.forEach(id=>document.getElementById(id).value="");
+document.getElementById("eCategory").value="rudraksha";
+document.getElementById("eGradePreview").innerHTML="";
+document.getElementById("eImagePreview").style.display="none";
+document.getElementById("estoreFormTitle").textContent="➕ E-Store Product Add Cheyyi";
+estoreTypeChanged();
+document.getElementById("estoreFormCard").style.display="block";
+document.getElementById("estoreFormCard").scrollIntoView({behavior:"smooth"});
+}
+function editEStore(key){
+const p=allEStore.find(x=>x.key===key);if(!p)return;
+openEStoreForm();editingEStoreKey=key;
+document.getElementById("eCategory").value=p.category||"gems";
+document.getElementById("eName").value=p.name||"";
+document.getElementById("ePrice").value=p.price||"";
+document.getElementById("eDiscount").value=p.discount||"";
+document.getElementById("eGst").value=p.gst||"";
+document.getElementById("eDescription").value=p.description||"";
+eImages=p.images||{};eFixedImage=p.image||"";
+const d=p.diamondPrices||{};
+document.getElementById("d010").value=d["0.10"]||"";
+document.getElementById("d025").value=d["0.25"]||"";
+document.getElementById("d050").value=d["0.50"]||"";
+document.getElementById("d1").value=d["1"]||"";
+document.getElementById("d2").value=d["2"]||"";
+document.getElementById("d3").value=d["3"]||"";
+document.getElementById("d5").value=d["5"]||"";
+previewEStoreImages();
+document.getElementById("estoreFormTitle").textContent="✏️ E-Store Edit Cheyyi";
+estoreTypeChanged();
+}
+function previewEStoreImages(){
+document.getElementById("eGradePreview").innerHTML=[1,2,3,4,5]
+.filter(g=>eImages[g]).map(g=>"<span><b>Grade "+g+"</b><br><img src='"+eImages[g]+"' style='width:90px;height:90px;object-fit:cover;border-radius:10px'></span>").join("");
+const img=document.getElementById("eImagePreview");
+img.src=eFixedImage||"";img.style.display=eFixedImage?"block":"none";
+}
+function estoreImage(event,grade){
+const file=event.target.files[0];if(!file)return;
+const reader=new FileReader();
+reader.onload=function(){
+const img=new Image();
+img.onload=function(){
+const canvas=document.createElement("canvas");
+const scale=Math.min(1,700/img.width);
+canvas.width=img.width*scale;canvas.height=img.height*scale;
+canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+const data=canvas.toDataURL("image/jpeg",0.75);
+if(grade==="fixed")eFixedImage=data;else eImages[grade]=data;
+previewEStoreImages();
+};
+img.src=reader.result;
+};
+reader.readAsDataURL(file);
+}
+async function saveEStore(){
+const msg=document.getElementById("estoreMsg");
+const name=document.getElementById("eName").value.trim();
+if(!name){msg.textContent="Product peru ivvu mawa";return;}
+const key=editingEStoreKey||name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Date.now();
+const body={password:adminPass,key:key,
+category:document.getElementById("eCategory").value,name:name,
+description:document.getElementById("eDescription").value.trim(),
+price:Number(document.getElementById("ePrice").value||0),
+discount:Number(document.getElementById("eDiscount").value||0),
+gst:Number(document.getElementById("eGst").value||0),
+image:eFixedImage,images:eImages,
+diamondPrices:{"0.10":document.getElementById("d010").value,"0.25":document.getElementById("d025").value,
+"0.50":document.getElementById("d050").value,"1":document.getElementById("d1").value,
+"2":document.getElementById("d2").value,"3":document.getElementById("d3").value,"5":document.getElementById("d5").value}};
+msg.textContent="Wait cheyyi...";
+try{
+const res=await fetch("/api/admin/estore",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+const d=await res.json();if(!res.ok){msg.textContent=d.message||"Save kaledhu";return;}
+msg.textContent="✅ Save ayindi";
+document.getElementById("estoreFormCard").style.display="none";
+loadEStore();
+}catch(e){msg.textContent="Server error vachindi";}
+}
+async function deleteEStore(key){
+if(!confirm("Ee product delete cheyyala?"))return;
+try{
+const res=await fetch("/api/admin/estore/delete",{method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({password:adminPass,key:key})});
+const d=await res.json();if(!res.ok){alert(d.message);return;}
+alert("Delete ayindi ✅");loadEStore();
+}catch(e){alert("Delete kaledhu");}
+}
 async function loadData(){
 const password=document.getElementById("adminPassword").value||adminPass;
 const msg=document.getElementById("msg");
@@ -340,7 +508,7 @@ document.getElementById("stats").innerHTML=
 "<div class='stat'><b>"+(a.todayUsers||0)+"</b>Eroju Kotha Users</div>"+
 "<div class='stat'><b>⭐ "+(a.avgRating||0)+"</b>Average Rating</div>";
 allBookings=data.bookings||[];allUsers=data.users||[];allFeedbacks=data.feedbacks||[];
-renderBookings();renderUsers();renderFeedbacks();loadPoojas();
+renderBookings();renderUsers();renderFeedbacks();loadPoojas();loadEStore();
 document.getElementById("loginBox").style.display="none";
 document.getElementById("data").style.display="block";
 }catch(e){msg.textContent="Server error vachindi, malli try cheyyi";}
