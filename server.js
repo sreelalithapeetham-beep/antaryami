@@ -761,43 +761,95 @@ app.post("/api/my-service-history", async (req, res) => {
 // ---------- E-STORE ----------
 const estoreSchema = new mongoose.Schema({
     key: { type: String, required: true, unique: true },
-    category: { type: String, default: "gems" }, // gems, rudraksha, yantra, dollar
+    category: { type: String, default: "gems" },
     name: { type: String, default: "" },
     description: { type: String, default: "" },
-    price: { type: Number, default: 0 },        // Rudraksha/Yantra/Dollar fixed price
-    discount: { type: Number, default: 0 },     // Offer %
-    gst: { type: Number, default: 0 },          // GST %
-    image: { type: String, default: "" },       // Fixed products image
-    images: { type: Object, default: {} },      // Gems grade images {1:"",2:"",3:"",4:"",5:""}
-    diamondPrices: { type: Object, default: {} }, // Diamond empty slots
+    price: { type: Number, default: 0 },
+    discount: { type: Number, default: 0 },
+    gst: { type: Number, default: 0 },
+    image: { type: String, default: "" },
+    images: { type: Object, default: {} },
+    diamondPrices: { type: Object, default: {} },
     active: { type: Boolean, default: true },
     createdAt: { type: Date, default: Date.now }
 });
 const EStoreProduct = mongoose.model("EStoreProduct", estoreSchema);
 
+const ESTORE_DESC = {
+"ruby":"కెంపు సూర్యుని రత్నం. ఆరోగ్యం, గౌరవం, ఆత్మవిశ్వాసం కోసం ధరిస్తారు.",
+"emerald":"పచ్చ బుధుని రత్నం. బుద్ధి, వ్యాపారం, మాట తీరు కోసం ధరిస్తారు.",
+"blue-sapphire":"నీలం శని రత్నం. కష్టాలు తగ్గి స్థిరత్వం, విజయం కోసం ధరిస్తారు.",
+"yellow-sapphire":"పుష్యరాగం గురు రత్నం. జ్ఞానం, ధనం, వివాహం, సంతానం కోసం ధరిస్తారు.",
+"pearl":"ముత్యం చంద్రుని రత్నం. మనశ్శాంతి, భావోద్వేగాల సమతుల్యత కోసం ధరిస్తారు.",
+"red-coral":"పగడం కుజుని రత్నం. ధైర్యం, శక్తి, భూమి విషయాల కోసం ధరిస్తారు.",
+"diamond":"వజ్రం శుక్రుని రత్నం. సుఖం, ఐశ్వర్యం, దాంపత్య సంతోషం కోసం ధరిస్తారు.",
+"1-mukhi-rudraksha":"ఏక ముఖి రుద్రాక్ష శివ స్వరూపం. మనశ్శాంతి, ఏకాగ్రత, ఆధ్యాత్మిక ఎదుగుదల కోసం ధరిస్తారు.",
+"2-mukhi-rudraksha":"ద్వి ముఖి రుద్రాక్ష శివ-పార్వతుల స్వరూపం. దాంపత్య అనుబంధం, కుటుంబ శాంతి కోసం ధరిస్తారు.",
+"3-mukhi-rudraksha":"త్రి ముఖి రుద్రాక్ష అగ్ని స్వరూపం. ఆత్మవిశ్వాసం పెరగడానికి, గత బాధలు తగ్గడానికి ధరిస్తారు.",
+"4-mukhi-rudraksha":"చతుర్ముఖి రుద్రాక్ష బ్రహ్మ స్వరూపం. విద్య, జ్ఞాపకశక్తి, మాట తీరు కోసం ధరిస్తారు.",
+"5-mukhi-rudraksha":"పంచముఖి రుద్రాక్ష కాలాగ్ని రుద్ర స్వరూపం. ఆరోగ్యం, మనశ్శాంతి కోసం అందరూ ధరించవచ్చు.",
+"6-mukhi-rudraksha":"షణ్ముఖి రుద్రాక్ష కార్తికేయ స్వరూపం. ధైర్యం, ఏకాగ్రత, విజయం కోసం ధరిస్తారు.",
+"7-mukhi-rudraksha":"సప్తముఖి రుద్రాక్ష మహాలక్ష్మి స్వరూపం. ఐశ్వర్యం, అప్పుల బాధలు తగ్గడానికి ధరిస్తారు.",
+"8-mukhi-rudraksha":"అష్టముఖి రుద్రాక్ష వినాయక స్వరూపం. విఘ్నాలు తొలగి పనులు సాఫీగా జరగడానికి ధరిస్తారు.",
+"9-mukhi-rudraksha":"నవముఖి రుద్రాక్ష దుర్గా దేవి స్వరూపం. భయాలు తొలగి ధైర్యం, రక్షణ కోసం ధరిస్తారు.",
+"10-mukhi-rudraksha":"దశముఖి రుద్రాక్ష విష్ణు స్వరూపం. చెడు ప్రభావాలు, దిష్టి తొలగడానికి ధరిస్తారు.",
+"11-mukhi-rudraksha":"ఏకాదశ ముఖి రుద్రాక్ష హనుమంతుని స్వరూపం. బలం, ధైర్యం, రక్షణ కోసం ధరిస్తారు.",
+"12-mukhi-rudraksha":"ద్వాదశ ముఖి రుద్రాక్ష సూర్య స్వరూపం. గౌరవం, ఆత్మవిశ్వాసం, నాయకత్వం కోసం ధరిస్తారు.",
+"13-mukhi-rudraksha":"త్రయోదశ ముఖి రుద్రాక్ష ఇంద్రుని స్వరూపం. ఆకర్షణ, విజయం, కోరికలు నెరవేరడానికి ధరిస్తారు.",
+"14-mukhi-rudraksha":"చతుర్దశ ముఖి రుద్రాక్ష మహా శివ స్వరూపం. సరైన నిర్ణయాలు, రక్షణ కోసం ధరిస్తారు.",
+"15-mukhi-rudraksha":"పంచదశ ముఖి రుద్రాక్ష పశుపతి స్వరూపం. మనశ్శాంతి, కుటుంబ సంతోషం కోసం ధరిస్తారు.",
+"16-mukhi-rudraksha":"షోడశ ముఖి రుద్రాక్ష జయ స్వరూపం. విజయం, రక్షణ, ధైర్యం కోసం ధరిస్తారు.",
+"17-mukhi-rudraksha":"సప్తదశ ముఖి రుద్రాక్ష విశ్వకర్మ స్వరూపం. వ్యాపారం, పనిలో ఎదుగుదల కోసం ధరిస్తారు.",
+"18-mukhi-rudraksha":"అష్టాదశ ముఖి రుద్రాక్ష భూదేవి స్వరూపం. స్థిరత్వం, భూమి, ఇంటి శాంతి కోసం ధరిస్తారు.",
+"gauri-shankar-rudraksha":"గౌరీ శంకర రుద్రాక్ష శివ-పార్వతుల ఐక్యత. దాంపత్య సంతోషం, కుటుంబ అనుబంధం కోసం ధరిస్తారు.",
+"ganesh-rudraksha":"గణేశ రుద్రాక్ష విఘ్నేశ్వరుని స్వరూపం. అడ్డంకులు తొలగి కొత్త పనులు విజయవంతం అవ్వడానికి ధరిస్తారు.",
+"rudraksha-mala":"రుద్రాక్ష మాల జపం, ధ్యానం కోసం. మనసు ప్రశాంతంగా ఉండడానికి ధరిస్తారు.",
+"sri-yantra":"శ్రీ యంత్రం లక్ష్మీ దేవి స్వరూపం. ఐశ్వర్యం, శాంతి, ఇంటి సమృద్ధి కోసం పూజిస్తారు.",
+"kuber-yantra":"కుబేర యంత్రం ధనం నిలవడానికి, అప్పులు తగ్గడానికి పూజిస్తారు.",
+"navagraha-yantra":"నవగ్రహ యంత్రం తొమ్మిది గ్రహాల దోషాలు తగ్గి సమతుల్యత కోసం పూజిస్తారు.",
+"maha-mrityunjaya-yantra":"మహా మృత్యుంజయ యంత్రం ఆరోగ్యం, ఆయుష్షు, భయ నివారణ కోసం పూజిస్తారు.",
+"baglamukhi-yantra":"బగళాముఖి యంత్రం శత్రు బాధలు, అడ్డంకులు తొలగడానికి పూజిస్తారు.",
+"kali-yantra":"కాళీ యంత్రం చెడు శక్తులు తొలగి రక్షణ, ధైర్యం కోసం పూజిస్తారు.",
+"durga-yantra":"దుర్గా యంత్రం రక్షణ, ధైర్యం, విజయం కోసం పూజిస్తారు.",
+"lakshmi-yantra":"లక్ష్మీ యంత్రం ఐశ్వర్యం, సిరిసంపదలు ఇంట్లో నిలవడానికి పూజిస్తారు.",
+"saraswati-yantra":"సరస్వతి యంత్రం విద్య, జ్ఞానం, ఏకాగ్రత కోసం పూజిస్తారు.",
+"ganesh-yantra":"గణేశ యంత్రం విఘ్నాలు తొలగి పనులు విజయవంతం అవ్వడానికి పూజిస్తారు.",
+"hanuman-yantra":"హనుమాన్ యంత్రం బలం, ధైర్యం, రక్షణ కోసం పూజిస్తారు.",
+"vastu-yantra":"వాస్తు యంత్రం ఇంటి వాస్తు దోషాలు తగ్గి శాంతి కోసం ఉంచుతారు.",
+"shani-yantra":"శని యంత్రం శని దోషం, ఏలినాటి శని బాధలు తగ్గడానికి పూజిస్తారు.",
+"rahu-yantra":"రాహు యంత్రం రాహు దోషం, గందరగోళం తగ్గడానికి పూజిస్తారు.",
+"ketu-yantra":"కేతు యంత్రం కేతు దోషం తగ్గి ఆధ్యాత్మిక శాంతి కోసం పూజిస్తారు.",
+"surya-yantra":"సూర్య యంత్రం ఆరోగ్యం, గౌరవం, ఆత్మవిశ్వాసం కోసం పూజిస్తారు.",
+"chandra-yantra":"చంద్ర యంత్రం మనశ్శాంతి, భావోద్వేగాల సమతుల్యత కోసం పూజిస్తారు.",
+"mangal-yantra":"మంగళ యంత్రం ధైర్యం, భూమి, కుజ దోష నివారణ కోసం పూజిస్తారు.",
+"budha-yantra":"బుధ యంత్రం బుద్ధి, వ్యాపారం, విద్య కోసం పూజిస్తారు.",
+"guru-yantra":"గురు యంత్రం జ్ఞానం, ధనం, గురు అనుగ్రహం కోసం పూజిస్తారు.",
+"shukra-yantra":"శుక్ర యంత్రం సుఖం, ఐశ్వర్యం, దాంపత్యం కోసం పూజిస్తారు.",
+"hanuman-dollar":"హనుమంతుని డాలర్ బలం, ధైర్యం, రక్షణ కోసం ధరిస్తారు.",
+"venkateswara-dollar":"వేంకటేశ్వరుని డాలర్ ఐశ్వర్యం, కష్టాల నివారణ కోసం ధరిస్తారు.",
+"lakshmi-dollar":"లక్ష్మీ దేవి డాలర్ ధనం, సిరిసంపదలు కోసం ధరిస్తారు.",
+"ganesh-dollar":"వినాయకుని డాలర్ విఘ్నాలు తొలగి విజయం కోసం ధరిస్తారు.",
+"durga-dollar":"దుర్గమ్మ డాలర్ రక్షణ, ధైర్యం కోసం ధరిస్తారు.",
+"shiva-dollar":"శివుని డాలర్ మనశ్శాంతి, కష్ట నివారణ కోసం ధరిస్తారు.",
+"krishna-dollar":"కృష్ణుని డాలర్ ఆనందం, ప్రేమ, రక్షణ కోసం ధరిస్తారు.",
+"rama-dollar":"శ్రీరాముని డాలర్ ధర్మం, విజయం, కుటుంబ శాంతి కోసం ధరిస్తారు.",
+"sai-baba-dollar":"సాయి బాబా డాలర్ శ్రద్ధ, ఓర్పు, మనశ్శాంతి కోసం ధరిస్తారు.",
+"ayyappa-dollar":"అయ్యప్ప డాలర్ రక్షణ, క్రమశిక్షణ, భక్తి కోసం ధరిస్తారు.",
+"murugan-dollar":"మురుగన్ డాలర్ ధైర్యం, విజయం, రక్షణ కోసం ధరిస్తారు.",
+"navagraha-dollar":"నవగ్రహ డాలర్ గ్రహ దోషాలు తగ్గి సమతుల్యత కోసం ధరిస్తారు."
+};
+
 async function ensureEStore() {
-    const gems = [
-        ["ruby","Ruby (కెంపు)"],["emerald","Emerald (పచ్చ)"],
-        ["blue-sapphire","Blue Sapphire (నీలం)"],["yellow-sapphire","Yellow Sapphire (పుష్యరాగం)"],
-        ["pearl","Pearl (ముత్యం)"],["red-coral","Red Coral (పగడం)"],
-        ["diamond","Diamond (వజ్రం)"]
-    ];
-    for (const [key,name] of gems) {
-        if (!await EStoreProduct.findOne({ key })) {
-            await new EStoreProduct({
-                key, category:"gems", name, description:"", discount:0, gst:0,
-                images:{1:"",2:"",3:"",4:"",5:""},
-                diamondPrices: key==="diamond" ? {"0.10":"","0.25":"","0.50":"","1":"","2":"","3":"","5":""} : {}
-            }).save();
-        }
-    }
-}
-async function ensureFixedEStore() {
-    const fixed = [];
+    const items = [];
+    [["ruby","Ruby (కెంపు)"],["emerald","Emerald (పచ్చ)"],
+     ["blue-sapphire","Blue Sapphire (నీలం)"],["yellow-sapphire","Yellow Sapphire (పుష్యరాగం)"],
+     ["pearl","Pearl (ముత్యం)"],["red-coral","Red Coral (పగడం)"],
+     ["diamond","Diamond (వజ్రం)"]]
+    .forEach(([key,name]) => items.push([key,"gems",name]));
     for (let i = 1; i <= 18; i++) {
-        fixed.push([i + "-mukhi-rudraksha", "rudraksha", i + " Mukhi Rudraksha"]);
+        items.push([i + "-mukhi-rudraksha", "rudraksha", i + " Mukhi Rudraksha"]);
     }
-    fixed.push(
+    items.push(
         ["gauri-shankar-rudraksha","rudraksha","Gauri Shankar Rudraksha"],
         ["ganesh-rudraksha","rudraksha","Ganesh Rudraksha"],
         ["rudraksha-mala","rudraksha","Rudraksha Mala"]
@@ -807,26 +859,34 @@ async function ensureFixedEStore() {
      "Saraswati Yantra","Ganesh Yantra","Hanuman Yantra","Vastu Yantra",
      "Shani Yantra","Rahu Yantra","Ketu Yantra","Surya Yantra","Chandra Yantra",
      "Mangal Yantra","Budha Yantra","Guru Yantra","Shukra Yantra"]
-    .forEach(name => fixed.push([name.toLowerCase().replace(/[^a-z0-9]+/g,"-"), "yantra", name]));
+    .forEach(name => items.push([name.toLowerCase().replace(/[^a-z0-9]+/g,"-"), "yantra", name]));
     ["Hanuman Dollar","Venkateswara Dollar","Lakshmi Dollar","Ganesh Dollar",
      "Durga Dollar","Shiva Dollar","Krishna Dollar","Rama Dollar",
      "Sai Baba Dollar","Ayyappa Dollar","Murugan Dollar","Navagraha Dollar"]
-    .forEach(name => fixed.push([name.toLowerCase().replace(/[^a-z0-9]+/g,"-"), "dollar", name]));
-    for (const [key,category,name] of fixed) {
-        if (!await EStoreProduct.findOne({ key })) {
+    .forEach(name => items.push([name.toLowerCase().replace(/[^a-z0-9]+/g,"-"), "dollar", name]));
+
+    for (const [key,category,name] of items) {
+        const old = await EStoreProduct.findOne({ key });
+        if (!old) {
             await new EStoreProduct({
-                key, category, name, description:"", price:0,
-                discount:0, gst:0, image:"", images:{}, diamondPrices:{}
+                key, category, name, description:ESTORE_DESC[key]||"",
+                price:0, discount:0, gst:0, image:"",
+                images: category==="gems" ? {1:"",2:"",3:"",4:"",5:""} : {},
+                diamondPrices: key==="diamond" ? {"0.10":"","0.25":"","0.50":"","1":"","2":"","3":"","5":""} : {}
             }).save();
+        } else if (!old.description && ESTORE_DESC[key]) {
+            old.description = ESTORE_DESC[key];
+            await old.save();
         }
     }
+    await EStoreProduct.deleteMany({
+        key: { $in: ["19-mukhi-rudraksha","20-mukhi-rudraksha","21-mukhi-rudraksha"] }
+    });
 }
 
-// User E-Store data
 app.get("/api/estore", async (req, res) => {
     try {
         await ensureEStore();
-        await ensureFixedEStore();
         const products = await EStoreProduct.find({ active:true }).sort({ createdAt:1 });
         res.json({ gradePrices:{1:5000,2:4000,3:3000,4:2000,5:1000}, products });
     } catch (err) {
@@ -835,7 +895,6 @@ app.get("/api/estore", async (req, res) => {
     }
 });
 
-// Admin: product add / update
 app.post("/api/admin/estore", async (req, res) => {
     try {
         if (!process.env.ADMIN_PASSWORD || req.body.password !== process.env.ADMIN_PASSWORD) {
@@ -845,13 +904,11 @@ app.post("/api/admin/estore", async (req, res) => {
         if (!b.key || !b.name) return res.status(400).json({ message:"Product peru ivvu mawa" });
         const product = await EStoreProduct.findOneAndUpdate(
             { key:b.key },
-            {
-                key:b.key, category:b.category||"gems", name:b.name,
-                description:b.description||"", price:Number(b.price||0),
-                discount:Number(b.discount||0), gst:Number(b.gst||0),
-                image:b.image||"", images:b.images||{},
-                diamondPrices:b.diamondPrices||{}, active:b.active!==false
-            },
+            { key:b.key, category:b.category||"gems", name:b.name,
+              description:b.description||"", price:Number(b.price||0),
+              discount:Number(b.discount||0), gst:Number(b.gst||0),
+              image:b.image||"", images:b.images||{},
+              diamondPrices:b.diamondPrices||{}, active:b.active!==false },
             { upsert:true, new:true }
         );
         res.json({ message:"E-Store product save ayindi", product });
@@ -861,7 +918,6 @@ app.post("/api/admin/estore", async (req, res) => {
     }
 });
 
-// Admin: product delete
 app.post("/api/admin/estore/delete", async (req, res) => {
     try {
         if (!process.env.ADMIN_PASSWORD || req.body.password !== process.env.ADMIN_PASSWORD) {
