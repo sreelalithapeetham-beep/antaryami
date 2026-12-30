@@ -792,11 +792,41 @@ async function ensureEStore() {
         }
     }
 }
+async function ensureFixedEStore() {
+    const fixed = [];
+    for (let i = 1; i <= 18; i++) {
+        fixed.push([i + "-mukhi-rudraksha", "rudraksha", i + " Mukhi Rudraksha"]);
+    }
+    fixed.push(
+        ["gauri-shankar-rudraksha","rudraksha","Gauri Shankar Rudraksha"],
+        ["ganesh-rudraksha","rudraksha","Ganesh Rudraksha"],
+        ["rudraksha-mala","rudraksha","Rudraksha Mala"]
+    );
+    ["Sri Yantra","Kuber Yantra","Navagraha Yantra","Maha Mrityunjaya Yantra",
+     "Baglamukhi Yantra","Kali Yantra","Durga Yantra","Lakshmi Yantra",
+     "Saraswati Yantra","Ganesh Yantra","Hanuman Yantra","Vastu Yantra",
+     "Shani Yantra","Rahu Yantra","Ketu Yantra","Surya Yantra","Chandra Yantra",
+     "Mangal Yantra","Budha Yantra","Guru Yantra","Shukra Yantra"]
+    .forEach(name => fixed.push([name.toLowerCase().replace(/[^a-z0-9]+/g,"-"), "yantra", name]));
+    ["Hanuman Dollar","Venkateswara Dollar","Lakshmi Dollar","Ganesh Dollar",
+     "Durga Dollar","Shiva Dollar","Krishna Dollar","Rama Dollar",
+     "Sai Baba Dollar","Ayyappa Dollar","Murugan Dollar","Navagraha Dollar"]
+    .forEach(name => fixed.push([name.toLowerCase().replace(/[^a-z0-9]+/g,"-"), "dollar", name]));
+    for (const [key,category,name] of fixed) {
+        if (!await EStoreProduct.findOne({ key })) {
+            await new EStoreProduct({
+                key, category, name, description:"", price:0,
+                discount:0, gst:0, image:"", images:{}, diamondPrices:{}
+            }).save();
+        }
+    }
+}
 
 // User E-Store data
 app.get("/api/estore", async (req, res) => {
     try {
         await ensureEStore();
+        await ensureFixedEStore();
         const products = await EStoreProduct.find({ active:true }).sort({ createdAt:1 });
         res.json({ gradePrices:{1:5000,2:4000,3:3000,4:2000,5:1000}, products });
     } catch (err) {
