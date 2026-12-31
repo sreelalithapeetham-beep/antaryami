@@ -58,7 +58,6 @@ summary{color:#991b1b;cursor:pointer;font-weight:bold}
 <section class="hero">
 <div class="icon">✨</div><h1 id="title">జ్యోతిష దర్శిని</h1>
 <h2 id="subtitle">మీ జన్మ రహస్యాలను తెలుసుకోండి</h2><p id="enterDetails">మీ జనన వివరాలను నమోదు చేయండి.</p>
-<div class="contact">🪔 మరిన్ని వివరాల కోసం సంప్రదించండి<br>Contact for More Details | अधिक जानकारी के लिए संपर्क करें<br>లలితా పీఠం / Lalitha Peetam<br><a href="tel:9640153693">📞 9640153693</a><br><a class="wa-btn" href="https://wa.me/919640153693?text=Namaskaram%2C%20naaku%20jathakam%20gurinchi%20telusukovalani%20undi" target="_blank">💬 WhatsApp Chat</a></div>
 <div class="card">
 <form id="astroForm">
 <label data-t="name">మీ పేరు</label><input type="text" id="name" required>
@@ -120,7 +119,7 @@ const own={Sun:["Leo"],Moon:["Cancer"],Mars:["Aries","Scorpio"],Mercury:["Gemini
 const friends={Sun:["Moon","Mars","Jupiter"],Moon:["Sun","Mercury"],Mars:["Sun","Moon","Jupiter"],Mercury:["Sun","Venus"],Jupiter:["Sun","Moon","Mars"],Venus:["Mercury","Saturn"],Saturn:["Mercury","Venus"],Rahu:["Venus","Saturn"],Ketu:["Mars","Venus"]};
 const enemies={Sun:["Venus","Saturn"],Moon:[],Mars:["Mercury"],Mercury:["Moon"],Jupiter:["Mercury","Venus"],Venus:["Sun","Moon"],Saturn:["Sun","Moon","Mars"],Rahu:["Sun","Moon","Mars"],Ketu:["Sun","Moon"]};
 const nakOrder=["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
-const contactHTML=`<div class="contact">🪔 మరిన్ని వివరాల కోసం సంప్రదించండి<br>Contact for More Details | अधिक जानकारी के लिए संपर्क करें<br>లలితా పీఠం / Lalitha Peetam<br><a href="tel:9640153693">📞 9640153693</a><br><a class="wa-btn" href="https://wa.me/919640153693?text=Namaskaram%2C%20naaku%20jathakam%20gurinchi%20telusukovalani%20undi" target="_blank">💬 WhatsApp Chat</a></div>`;
+const contactHTML="";
 function lon(p){return signs.indexOf(p.sign)*30+(p.degree_in_sign||0);}
 function navamsaSign(p){return signs[Math.floor(lon(p)/(30/9))%12];}
 function fmt(d){return d.toISOString().slice(0,10);}
