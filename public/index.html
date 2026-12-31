@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>అంతర్యామి | మనసు దాటి, ఆత్మ వరకు</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#b91c1c">
+<link rel="apple-touch-icon" href="/logo-te.png">
 <link rel="stylesheet" href="style.css">
 <link href="https://fonts.googleapis.com/css2?family=Suranna&family=Mandali&family=Noto+Sans+Telugu:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -348,6 +351,11 @@ try{let body=JSON.parse(options.body);let user=getLoginUser();body.userName=user
 return originalFetch(url,options);
 };
 })();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js");
+}
 </script>
 </body>
 </html>
