@@ -323,7 +323,17 @@ userInfo={karyam,karyamName,persons};
 let [yy,mm]=document.getElementById("month").value.split("-").map(Number);
 let days=new Date(yy,mm,0).getDate();
 let bestPerDay={};
-for(let d=1;d<=days;d++){
+let tomorrow=new Date();
+tomorrow.setDate(tomorrow.getDate()+1);
+tomorrow.setHours(0,0,0,0);
+let startDay=1;
+if(yy===tomorrow.getFullYear()&&mm===tomorrow.getMonth()+1){
+startDay=tomorrow.getDate();
+}else if(new Date(yy,mm-1,days)<tomorrow){
+result.innerHTML="<p>గడిచిన రోజులకు ముహూర్తం చూపించము. రేపటి నుండి ఉన్న నెల ఎంచుకోండి.</p>"+contactHTML;
+return;
+}
+for(let d=startDay;d<=days;d++){
 let item=bestInRange(new Date(yy,mm-1,d),new Date(yy,mm-1,d),0,23,karyam,persons);
 if(item)bestPerDay[d]=item;
 }
