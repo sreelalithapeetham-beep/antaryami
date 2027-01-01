@@ -639,7 +639,22 @@ app.post("/api/feedback", async (req, res) => {
 });
 
 app.post("/api/sadhana", async (req, res) => {
-    res.json({ message: "Sadhana save ayindi" });
+    try {
+        const user = await userFromToken(req.body.token);
+        const email = user ? user.email : (req.body.email || "");
+        const phone = String(req.body.phone || "").replace(/\D/g, "").slice(-10);
+        if (!email && !phone) return res.json({ message: "Login ledhu, save kaledhu" });
+        await new UserHistory({
+            userEmail: email, phone: phone, service: "sadhana",
+            question: req.body.title || req.body.sadhana || req.body.name || "Sadhana Patham",
+            reply: req.body.reply || req.body.task || "",
+            date: String(req.body.day || req.body.date || "")
+        }).save();
+        res.json({ message: "Sadhana save ayindi" });
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({ message: "Sadhana save kaledhu" });
+    }
 });
 
 app.post("/api/my-history", async (req, res) => {
@@ -662,12 +677,14 @@ app.post("/api/admin/users", async (req, res) => {
         const users = await User.find().select("name email createdAt").sort({ createdAt: -1 });
         const feedbacks = await Feedback.find().sort({ createdAt: -1 }).limit(100);
         const bookings = await Booking.find().sort({ createdAt: -1 }).limit(100);
+        const antharmitrudu = (await UserHistory.find({ service: { $in: ["chat","antharmitrudu","anthar"] } }).sort({ createdAt: -1 }).limit(100)).map(h => ({ _id:h._id, name:h.userEmail, phone:h.phone, message:h.question, reply:h.reply, createdAt:h.createdAt }));
+const sadhana = (await UserHistory.find({ service: { $in: ["sadhana","sadhana-patham"] } }).sort({ createdAt: -1 }).limit(100)).map(h => ({ _id:h._id, name:h.userEmail, phone:h.phone, title:h.question, day:h.date, progress:0, createdAt:h.createdAt }));
         const today = new Date(); today.setHours(0,0,0,0);
         const todayUsers = users.filter(u => u.createdAt >= today).length;
         const totalBookings = await Booking.countDocuments();
         const confirmedBookings = await Booking.countDocuments({ status: "confirmed" });
         const avgRating = feedbacks.length ? (feedbacks.reduce((s,f)=>s+f.rating,0)/feedbacks.length).toFixed(1) : 0;
-        res.json({ count: users.length, users, feedbacks, bookings,
+        res.json({ count: users.length, users, feedbacks, bookings,antharmitrudu , sadhana ,
             analytics: { todayUsers, totalBookings, confirmedBookings, totalFeedbacks: feedbacks.length, avgRating } });
     } catch (err) {
         console.log(err);
@@ -680,9 +697,14 @@ app.post("/api/admin/delete", async (req, res) => {
         if (!process.env.ADMIN_PASSWORD || req.body.password !== process.env.ADMIN_PASSWORD) {
             return res.status(401).json({ message: "Admin password tappu" });
         }
-        const models = { bookings: Booking, users: User, feedbacks: Feedback, poojas: Pooja };
+        const models = { bookings: Booking, users: User, feedbacks: Feedback, poojas: Pooja, antharmitrudu: UserHistory, sadhana: UserHistory };
         const Model = models[req.body.type];
         if (!Model) return res.status(400).json({ message: "Type tappu" });
+        if (req.body.id === "all" && req.body.type === "antharmitrudu") {
+    await UserHistory.deleteMany({ service: { $in: ["chat","antharmitrudu","anthar"] } });
+} else if (req.body.id === "all" && req.body.type === "sadhana") {
+    await UserHistory.deleteMany({ service: { $in: ["sadhana","sadhana-patham"] } });
+} else 
         if (req.body.id === "all") {
             await Model.deleteMany({});
         } else if (req.body.id === "pending" && req.body.type === "bookings") {
