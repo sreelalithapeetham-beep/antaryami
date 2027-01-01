@@ -679,12 +679,13 @@ app.post("/api/admin/users", async (req, res) => {
         const bookings = await Booking.find().sort({ createdAt: -1 }).limit(100);
         const antharmitrudu = (await UserHistory.find({ service: { $in: ["chat","antharmitrudu","anthar"] } }).sort({ createdAt: -1 }).limit(100)).map(h => ({ _id:h._id, name:h.userEmail, phone:h.phone, message:h.question, reply:h.reply, createdAt:h.createdAt }));
 const sadhana = (await UserHistory.find({ service: { $in: ["sadhana","sadhana-patham"] } }).sort({ createdAt: -1 }).limit(100)).map(h => ({ _id:h._id, name:h.userEmail, phone:h.phone, title:h.question, day:h.date, progress:0, createdAt:h.createdAt }));
+const astrology = (await UserHistory.find({ service: { $in:["astrology"] } }).sort({ createdAt: -1 }).limit(100)).map(h => ({ _id:h._id, name:h.userEmail, phone:h.phone, title:h.question, day:h.date, progress:0, createdAt:h.createdAt }));
         const today = new Date(); today.setHours(0,0,0,0);
         const todayUsers = users.filter(u => u.createdAt >= today).length;
         const totalBookings = await Booking.countDocuments();
         const confirmedBookings = await Booking.countDocuments({ status: "confirmed" });
         const avgRating = feedbacks.length ? (feedbacks.reduce((s,f)=>s+f.rating,0)/feedbacks.length).toFixed(1) : 0;
-        res.json({ count: users.length, users, feedbacks, bookings,antharmitrudu , sadhana ,
+        res.json({ count: users.length, users, feedbacks, bookings,antharmitrudu , sadhana ,astrology ,
             analytics: { todayUsers, totalBookings, confirmedBookings, totalFeedbacks: feedbacks.length, avgRating } });
     } catch (err) {
         console.log(err);
