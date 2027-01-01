@@ -72,6 +72,7 @@ td a{color:#b91c1c;text-decoration:none}
 <a href="#usersSec">👥 Users</a>
 <a href="#antharSec">💬 అంతర్మిత్రుడు History</a>
 <a href="#sadhanaSec">🧘 సాధనా పథం</a>
+<a href="#astroSec">🔯 జ్యోతిషం History</a>
 <a href="#feedbackSec">⭐ Feedback</a>
 </nav></aside>
 
@@ -196,6 +197,9 @@ td a{color:#b91c1c;text-decoration:none}
 <section class="card" id="sadhanaSec"><div class="head"><h2>🧘 సాధనా పథం User History</h2>
 <button class="clear" onclick="deleteItem('sadhana','all','Sadhana history anni')">🗑️ Anni Delete</button>
 </div><div id="sadhanaBox"></div></section>
+<section class="card" id="astroSec"><div class="head"><h2>🔯 జ్యోతిషం User History</h2>
+<button class="clear" onclick="deleteItem('astrology','all','Astrology history anni')">🗑️ Anni Delete</button>
+</div><div id="astroBox"></div></section>
 <section class="card" id="feedbackSec"><div class="head"><h2>⭐ Feedback & Ratings</h2>
 <button class="clear" onclick="deleteItem('feedbacks','all','Feedback anni')">🗑️ Anni Delete</button>
 </div><div id="feedbackBox"></div></section>
@@ -203,7 +207,7 @@ td a{color:#b91c1c;text-decoration:none}
 </main></div></div>
 <script>
 let adminPass="",editingId=null,editingAuto=false;
-let allUsers=[],allFeedbacks=[],allBookings=[],allPoojas=[],allAnthar=[],allSadhana=[];
+let allUsers=[],allFeedbacks=[],allBookings=[],allPoojas=[],allAnthar=[],allSadhana=[];allAstro=[];
 const state={nithya:{page:1,per:5},special:{page:1,per:5},personal:{page:1,per:5},homam:{page:1,per:10},graha:{page:1,per:10},bookings:{page:1,per:5},users:{page:1,per:5},feedbacks:{page:1,per:5},anthar:{page:1,per:5},sadhana:{page:1,per:5}};
 function esc(t){const d=document.createElement("div");d.textContent=t??"";return d.innerHTML;}
 function dateText(d){return d?new Date(d).toLocaleString("en-IN",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:true}):"-";}
@@ -386,6 +390,13 @@ body:allUsers.map((u,i)=>[i+1,u.name||"",u.email||"",dateText(u.createdAt)]),
 headStyles:{fillColor:[124,45,18]}});
 doc.save("antharyami-users.pdf");
 }
+function renderAstro(){
+document.getElementById("astroBox").innerHTML=allAstro.length?
+"<div class='tableWrap'><table><thead><tr><th>User</th><th>Jathakam / Prasna</th><th>Reply</th><th>Date</th><th>Action</th></tr></thead><tbody>"+
+slice(allAstro,"astro").map(h=>"<tr><td>"+esc(h.name||h.email||"Guest")+"<br>"+esc(h.phone||"")+"</td><td>"+esc(h.message||h.question||"")+"</td><td>"+esc(h.reply||h.answer||"")+"</td><td>"+dateText(h.createdAt)+"</td><td>"+delBtn("astrology",h._id)+"</td></tr>").join("")+
+"</tbody></table></div>"+pager(allAstro,"astro","renderAstro")
+:"<div class='empty'>Inka Jyotisham history raledhu</div>";
+}
 function renderFeedbacks(){
 document.getElementById("feedbackBox").innerHTML=allFeedbacks.length?
 "<div class='tableWrap'><table><thead><tr><th>Peru</th><th>Rating</th><th>Feedback</th><th>Date</th><th>Action</th></tr></thead><tbody>"+
@@ -545,8 +556,8 @@ document.getElementById("stats").innerHTML=
 "<div class='stat'><b>"+(a.todayUsers||0)+"</b>Eroju Kotha Users</div>"+
 "<div class='stat'><b>⭐ "+(a.avgRating||0)+"</b>Average Rating</div>";
 allBookings=data.bookings||[];allUsers=data.users||[];allFeedbacks=data.feedbacks||[];
-allAnthar=data.antharmitrudu||data.anthar||[];allSadhana=data.sadhana||[];
-renderBookings();renderUsers();renderFeedbacks();renderAnthar();renderSadhana();loadPoojas();loadEStore();
+allAnthar=data.antharmitrudu||data.anthar||[];allSadhana=data.sadhana||[];allAstro=data.astrology||[];
+renderBookings();renderUsers();renderFeedbacks();renderAnthar();renderSadhana();renderAstro();loadPoojas();loadEStore();
 document.getElementById("loginBox").style.display="none";
 document.getElementById("data").style.display="block";
 }catch(e){msg.textContent="Server error vachindi, malli try cheyyi";}

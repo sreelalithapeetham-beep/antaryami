@@ -277,6 +277,10 @@ ${special?`<p>${special}</p>`:""}
 <p>🪔 పరిహారం: ${pariharaText[LANG][p.name]}</p></div>`;
 }).join("");
 }
+function saveAstroHistory(message,reply){
+fetch("/api/save-history",{method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({token:localStorage.getItem("token"),service:"astrology",message:message,reply:reply})}).catch(()=>{});
+}
 async function sendAstroChat(){
 let input=document.getElementById("astroQuestion");
 let q=input.value.trim();if(!q)return;
@@ -292,6 +296,7 @@ const data=await res.json();
 document.getElementById("astroWaiting").remove();
 box.innerHTML+=`<div class="chat-msg chat-ai">${data.reply}</div>`;
 astroHistory.push({role:"model",text:data.reply});
+saveAstroHistory(q,data.reply);
 }catch(e){
 document.getElementById("astroWaiting").textContent="సమాధానం రాలేదు, మళ్ళీ అడగండి.";
 }
@@ -327,6 +332,7 @@ let age=Math.floor((now-birth)/(365.25*24*60*60*1000));
 astroHistory=[];
 astroSummary="Peru: "+F.name.value+", Vayasu: "+age+", Lagnam: "+d.lagna.sign+", Rashi: "+d.moon.sign+", Nakshatram: "+d.moon.nakshatra+" "+d.moon.pada+"va padam, Present dasha: "+(cur?cur.lord:"")+" mahadasha, "+(curAntar?curAntar.lord+" antardasha "+fmt(curAntar.end)+" varaku":"")+". Grahalu: "+d.planets.map(p=>p.name+" "+p.sign+" "+p.house+"va bhavam, "+dignity(p).t+", "+sthanaType(p.house)+", "+(shubhaGrahalu.includes(p.name)?"shubha graham":"papa graham")).join("; ");
 shareText="🪔 "+F.name.value+" గారి జాతకం\n🌟 నక్షత్రం: "+N(d.moon.nakshatra)+" "+d.moon.pada+"వ పాదం\n🌙 రాశి: "+R(d.moon.sign)+"\n⬆️ లగ్నం: "+R(d.lagna.sign)+"\n🕰️ ప్రస్తుత దశ: "+(cur?G(cur.lord)+" మహాదశ":"")+(curAntar?" - "+G(curAntar.lord)+" అంతర్దశ ("+fmt(curAntar.end)+" వరకు)":"")+"\n\nమీ జాతకం కూడా చూసుకోండి, జ్యోతిష దర్శిని, అంతర్యామి";
+saveAstroHistory("Jathakam - "+F.name.value,astroSummary);
 result.innerHTML=`<h3>🪔 ${F.name.value}${t("chartOf")}</h3>
 <p>${t(F.gender.value)} | ${F.dob.value} | ${F.time.value} | ${F.place.value}</p>
 <button onclick="window.print()">${t("pdf")}</button>
