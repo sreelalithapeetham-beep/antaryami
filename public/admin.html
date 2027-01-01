@@ -206,8 +206,9 @@ td a{color:#b91c1c;text-decoration:none}
 
 </main></div></div>
 <script>
-let adminPass="",editingId=null,editingAuto=false;
+let adminPass=sessionStorage.getItem("adminPass")||""
 let allUsers=[],allFeedbacks=[],allBookings=[],allPoojas=[],allAnthar=[],allSadhana=[];allAstro=[];
+if(adminPass)loadData();
 const state={nithya:{page:1,per:5},special:{page:1,per:5},personal:{page:1,per:5},homam:{page:1,per:10},graha:{page:1,per:10},bookings:{page:1,per:5},users:{page:1,per:5},feedbacks:{page:1,per:5},anthar:{page:1,per:5},sadhana:{page:1,per:5}};
 function esc(t){const d=document.createElement("div");d.textContent=t??"";return d.innerHTML;}
 function dateText(d){return d?new Date(d).toLocaleString("en-IN",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:true}):"-";}
@@ -546,6 +547,7 @@ try{
 const res=await fetch("/api/admin/users",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:password})});
 const data=await res.json();if(!res.ok){msg.textContent=data.message;return;}
 adminPass=password;
+sessionStorage.setItem("adminPass",password);
 const a=data.analytics||{};
 const amt=(data.bookings||[]).filter(b=>b.status==="confirmed").reduce((s,b)=>s+Number(b.amount||0),0);
 document.getElementById("stats").innerHTML=
