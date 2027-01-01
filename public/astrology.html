@@ -279,7 +279,7 @@ ${special?`<p>${special}</p>`:""}
 }
 function saveAstroHistory(message,reply){
 fetch("/api/save-history",{method:"POST",headers:{"Content-Type":"application/json"},
-body:JSON.stringify({token:localStorage.getItem("token"),service:"astrology",message:message,reply:reply})}).catch(()=>{});
+body:JSON.stringify({token:localStorage.getItem("token"),phone:localStorage.getItem("phone")||"",service:"astrology",question:message,reply:reply})});
 }
 async function sendAstroChat(){
 let input=document.getElementById("astroQuestion");
