@@ -122,23 +122,32 @@ const dirs=[["ఉత్తరం","N","ధనం దిక్కు, ఖాళ�
 const dial=document.getElementById("dial");
 dirs.forEach((d,i)=>{let el=document.createElement("div");el.className="dir";el.innerHTML="<b>"+d[1]+"</b>"+d[0];
 el.style.transform="translate(-50%,-50%) rotate("+(i*45)+"deg) translateY(-138px) rotate("+(-i*45)+"deg)";dial.appendChild(el);});
-let cur=null,started=false;
-function show(h){h=(h+360)%360;
-if(cur===null)cur=h;let diff=((h-cur+540)%360)-180;
-if(Math.abs(diff)<1.5)return;cur=(cur+diff*0.15+360)%360;
+let cur=null,target=null,started=false,lastShow=0;
+function show(h){target=(h+360)%360;
+if(cur===null){cur=target;drawCompass();return;}}
+function drawCompass(){
+if(target!==null){
+let diff=((target-cur+540)%360)-180;
+if(Math.abs(diff)>2)cur=(cur+diff*0.04+360)%360;
 dial.style.transform="rotate("+(-cur)+"deg)";
+let now=Date.now();
+if(now-lastShow>150){lastShow=now;
 let d=dirs[Math.round(cur/45)%8];
 center.innerHTML=d[0]+"<br>"+Math.round(cur)+"°";
-info.innerHTML=d[3]+"<br><b>"+d[0]+" ("+d[1]+")</b><br>"+d[2];}
+info.innerHTML=d[3]+"<br><b>"+d[0]+" ("+d[1]+")</b><br>"+d[2];}}
+requestAnimationFrame(drawCompass);}
 async function startCompass(){if(started)return;started=true;
 if(typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission){
 let p=await DeviceOrientationEvent.requestPermission();if(p!=="granted"){alert("Permission ivvandi");started=false;return;}}
-window.addEventListener("deviceorientationabsolute",e=>{if(e.alpha!==null)show(360-e.alpha);},true);
+let gotAbsolute=false;
+window.addEventListener("deviceorientationabsolute",e=>{
+if(e.alpha!==null){gotAbsolute=true;show(360-e.alpha);}},true);
 window.addEventListener("deviceorientation",e=>{
+if(gotAbsolute)return;
 if(e.webkitCompassHeading!==undefined)show(e.webkitCompassHeading);
-else if(e.alpha!==null&&!window.DeviceOrientationAbsoluteEvent)show(360-e.alpha);},true);
+else if(e.alpha!==null)show(360-e.alpha);},true);
+requestAnimationFrame(drawCompass);
 info.textContent="Phone flat ga patti mellaga tippandi...";}
-/* GPS corners + soil live */
 let map=L.map("map").setView([17.6868,83.2185],13);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"OpenStreetMap"}).addTo(map);
 let points=[],markers=[],line=null;
