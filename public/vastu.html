@@ -1,194 +1,233 @@
 <!DOCTYPE html>
-<html lang="te">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>వాస్తు కంపాస్, ప్లాన్ | అంతర్యామి</title>
+<html lang="te"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>మయసభ వాస్తు | అంతర్యామి</title>
 <link href="https://fonts.googleapis.com/css2?family=Suranna&family=Mandali&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
-*{box-sizing:border-box}
-body{background:#fff3d6;color:#4a1710;font-family:'Mandali',sans-serif;margin:0;text-align:center;padding:20px 14px 50px}
-h1{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;font-size:44px;margin:8px 0}
-.sub{color:#9a3412;font-weight:bold}
+*{box-sizing:border-box}body{background:#fff3d6;color:#4a1710;font-family:'Mandali',sans-serif;margin:0;text-align:center;padding:18px 12px 50px}
+h1{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;font-size:46px;margin:6px 0 0}
+.big{font-size:21px;font-weight:bold;color:#7c2d12;margin:4px}.cap{color:#9a3412;font-weight:bold}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px;max-width:780px;margin:18px auto}
+.menu a{background:#fff8ec;border:2px solid #d97706;border-radius:16px;padding:14px 6px;color:#7c2d12;text-decoration:none;font-weight:bold}
+.box{max-width:780px;margin:22px auto;background:#fff8ec;border:3px solid #d97706;border-radius:22px;padding:20px;text-align:left;line-height:1.9;font-weight:bold}
+.box h2{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;font-size:34px;margin:0;text-align:center}
+label{display:block;color:#7c2d12;margin-top:12px}input,select{width:100%;padding:12px;margin-top:5px;border:2px solid #f59e0b;border-radius:12px;font-size:16px;font-family:'Mandali';background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+button{background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border:none;border-radius:14px;padding:13px 18px;font-size:16px;font-weight:bold;cursor:pointer;font-family:'Mandali';margin:12px 4px 0}
+button.sel{outline:4px solid #166534}
 .compass-wrap{position:relative;width:min(88vw,360px);height:min(88vw,360px);margin:24px auto}
 .pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-size:32px;color:#b91c1c;z-index:3}
-#dial{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fff8ec 55%,#fde68a);border:6px solid #b45309;box-shadow:0 18px 40px #92400e33;transition:transform .25s linear}
-.dir{position:absolute;left:50%;top:50%;font-weight:bold;color:#7c2d12;font-size:16px}
-.dir b{display:block;font-size:21px;color:#b91c1c}
-.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:105px;height:105px;border-radius:50%;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:bold;line-height:1.4;z-index:2}
-.box{max-width:780px;margin:22px auto;background:#fff8ec;border:3px solid #d97706;border-radius:22px;padding:22px;text-align:left;line-height:1.9;font-weight:bold}
-.box h2{color:#8b1e12;font-family:'Suranna',serif;font-weight:normal;font-size:34px;margin:0;text-align:center}
-label{display:block;font-weight:bold;color:#7c2d12;margin-top:12px}
-input,select{width:100%;padding:12px;margin-top:5px;border:2px solid #f59e0b;border-radius:12px;font-size:16px;font-family:'Mandali',sans-serif;background:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-button{background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;border:none;border-radius:14px;padding:14px 20px;font-size:16px;font-weight:bold;cursor:pointer;font-family:'Mandali',sans-serif;margin:12px 4px 0}
-#map{height:360px;border-radius:16px;border:3px solid #d97706;margin-top:12px;z-index:1}
-#planBox{display:none;max-width:920px;margin:20px auto;background:#fff;border:3px solid #1e3a8a;border-radius:16px;padding:18px}
-#planBox h2{color:#1e3a8a;font-family:'Suranna',serif;font-weight:normal;margin:0}
-svg{width:100%;height:auto;background:#eff6ff}
-.room{fill:#fff;stroke:#1e3a8a;stroke-width:3}
-.txt{font-family:'Mandali',sans-serif;font-weight:bold;fill:#1e3a8a;text-anchor:middle}
-.small{font-size:13px;fill:#475569}
-#details{text-align:left;line-height:1.9;font-weight:bold;color:#334155}
+#dial{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fff8ec 55%,#fde68a);border:6px solid #b45309;box-shadow:0 18px 40px #92400e33}
+.dir{position:absolute;left:50%;top:50%;font-weight:bold;color:#7c2d12;font-size:15px}.dir b{display:block;font-size:20px;color:#b91c1c}
+.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:105px;height:105px;border-radius:50%;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;display:grid;place-items:center;font-weight:bold;z-index:2}
+#map{height:360px;border-radius:16px;border:3px solid #d97706;margin-top:12px}
+table{width:100%;border-collapse:collapse}td,th{border:2px solid #f59e0b;padding:8px;text-align:left}
+svg{width:100%;height:auto;background:#eff6ff}.room{fill:#fff;stroke:#1e3a8a;stroke-width:3;cursor:pointer}
+.txt{font-family:'Mandali';font-weight:bold;fill:#1e3a8a;text-anchor:middle}.small{font-size:13px;fill:#475569}
+.dot{display:inline-block;width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #999;margin:5px;cursor:pointer}
+#house3d{font-size:120px;line-height:1.2;background:linear-gradient(#bae6fd,#fef3c7);border-radius:16px;padding:20px}
 a{color:#b91c1c}
-@media(max-width:600px){.grid{grid-template-columns:1fr}}
-@media print{
-body{background:#fff;padding:0}
-h1,.sub,.compass-wrap,.box,.no-print{display:none!important}
-#planBox{display:block!important;border:none;max-width:100%}
-}
-</style>
-</head>
-<body>
-<h1>🧭 వాస్తు కంపాస్</h1>
-<p class="sub">ఇంటి మధ్యలో నిలబడి, phone ని flat గా పట్టుకోండి</p>
-<div class="compass-wrap"><div class="pointer">▼</div><div id="dial"></div><div class="center" id="center">దిక్కు<br>చూస్తున్నాం</div></div>
-<button onclick="startCompass()">🧭 Compass Start</button>
+</style></head><body>
+<h1>🏠 మయసభ వాస్తు</h1>
+<p class="big">మీ జాతకానికి సరిపడా వాస్తు పరమైన ఇంటి ప్లాన్లు</p>
+<p class="cap">శాస్త్రీయ వాస్తుతో ఇంటి ప్లాన్లు, మీ నక్షత్రం, రాశి, సైట్ దిక్కు బట్టి</p>
+<div class="menu">
+<a href="#compass">🧭<br>కంపాస్</a><a href="#site">📍<br>సైట్ కొలత</a><a href="#docs">📄<br>భూమి డాక్యుమెంట్స్</a>
+<a href="#plan">🏠<br>వాస్తు ప్లాన్</a><a href="#layout">🗺️<br>లేఅవుట్ మ్యాప్</a><a href="#pillars">🏛️<br>పిల్లర్స్</a>
+<a href="#colours">🎨<br>రాశి రంగులు</a><a href="#house">🏡<br>3D ఇల్లు</a><a href="#rates">🧱<br>మెటీరియల్ ధరలు</a>
+<a href="#check">✅<br>బిల్డర్ చెక్‌లిస్ట్</a></div>
 <button onclick="location.href='index.html'">🏠 Home</button>
 
-<div class="box"><h2>మీరు చూస్తున్న దిక్కు</h2>
-<p id="info" style="text-align:center">Compass Start నొక్కి permission ఇవ్వండి.</p></div>
+<div class="box" id="compass"><h2>🧭 కంపాస్</h2>
+<p style="text-align:center">ఇంటి మధ్యలో నిలబడి, phone ని flat గా పట్టుకోండి. దిక్కు తప్పితే phone ని 8 ఆకారంలో తిప్పి క్యాలిబ్రేట్ చేయండి.</p>
+<div class="compass-wrap"><div class="pointer">▼</div><div id="dial"></div><div class="center" id="center">దిక్కు<br>చూస్తున్నాం</div></div>
+<p id="info" style="text-align:center">Compass Start నొక్కి permission ఇవ్వండి.</p>
+<button onclick="startCompass()">🧭 Compass Start</button></div>
 
-<div class="box">
-<h2>📍 GPS Site Location</h2>
-<p>GPS నొక్కితే మీ location map లో వస్తుంది. Site నాలుగు మూలలు map మీద click చేస్తే సుమారు కొలతలు వస్తాయి. ఇవి survey కొలతలు కావు.</p>
-<button onclick="getGPS()">📍 నా GPS Location</button>
-<button onclick="clearPoints()">🗑️ Points Clear</button>
-<div id="map"></div>
-<p id="gpsInfo">Location ఇంకా తీసుకోలేదు.</p>
+<div class="box" id="site"><h2>📍 సైట్ కొలత</h2>
+<p>GPS నొక్కి, site నాలుగు మూలల దగ్గర నిలబడి ఒక్కో కార్నర్ సేవ్ చేయండి, లేదా map మీద click చేయండి. ఇవి survey కొలతలు కావు, అంచనా మాత్రమే.</p>
+<button onclick="saveCorner()">📍 ఈ కార్నర్ సేవ్ చేయి</button><button onclick="clearPoints()">🗑️ Clear</button>
+<div id="map"></div><p id="gpsInfo">Location ఇంకా తీసుకోలేదు.</p><p id="soilInfo"></p>
 <label>Survey Number</label><input id="survey" placeholder="ఉదా: 123/2">
-<label>Owner పేరు</label><input id="owner" placeholder="అధికారిక site లో చూసి రాయండి">
-<p>అధికారిక వివరాల కోసం: <a href="https://meebhoomi.ap.gov.in" target="_blank">AP MeeBhoomi</a> | <a href="https://dharani.telangana.gov.in" target="_blank">Telangana Dharani</a></p>
-</div>
+<label>Owner పేరు</label><input id="owner" placeholder="అధికారిక site లో చూసి రాయండి"></div>
 
-<div class="box">
-<h2>🏠 వాస్తు ప్లాన్</h2>
+<div class="box" id="docs"><h2>📄 భూమి డాక్యుమెంట్స్</h2>
+<p>✅ <b>1B:</b> ఓనర్ పేరు, ఖాతా నంబర్ చూడాలి. పేరు తేడా ఉంటే ప్రమాదం.<br>
+✅ <b>అడంగల్:</b> సర్వే నంబర్, విస్తీర్ణం, నేల రకం చూడాలి.<br>
+✅ <b>EC:</b> అప్పులు, అమ్మకాలు ఉన్నాయా చూడాలి.<br>
+✅ <b>FMB మ్యాప్:</b> సైట్ ఆకారం, కొలతలు సరిపోతున్నాయా చూడాలి.<br>
+✅ <b>22A:</b> నిషేధిత జాబితాలో ఉందా చూడాలి, ఉంటే కొనకూడదు.<br>
+✅ <b>లింక్ డాక్యుమెంట్స్, లేఅవుట్ అప్రూవల్, NALA, టాక్స్ రసీదులు</b> చెక్ చేయాలి.</p>
+<p><a href="https://meebhoomi.ap.gov.in" target="_blank">AP MeeBhoomi</a> | <a href="https://dharani.telangana.gov.in" target="_blank">Telangana Dharani</a> | <a href="https://registration.ap.gov.in" target="_blank">AP EC</a></p></div>
+
+<div class="box" id="plan"><h2>🏠 వాస్తు ప్లాన్</h2>
+<p style="text-align:center">ముందు ఇంటి రకం సెలెక్ట్ చేయండి:</p>
+<p style="text-align:center"><button class="typeBtn sel" onclick="setType('ఇండివిడ్యువల్',this)">ఇండివిడ్యువల్</button>
+<button class="typeBtn" onclick="setType('డ్యూప్లెక్స్',this)">డ్యూప్లెక్స్</button>
+<button class="typeBtn" onclick="setType('అపార్ట్‌మెంట్',this)">అపార్ట్‌మెంట్</button></p>
 <div class="grid">
+<div><label>ఊరు / సిటీ</label><select id="city"><option>విశాఖపట్నం (GVMC)</option><option>విశాఖపట్నం (VMRDA)</option><option>విజయవాడ</option><option>గుంటూరు</option><option>హైదరాబాద్</option><option>మున్సిపాలిటీ</option><option>గ్రామ పంచాయతీ</option></select></div>
+<div><label>ముందు రోడ్ వెడల్పు (అడుగులు)</label><input id="roadW" type="number" value="30"></div>
 <div><label>Site వెడల్పు (అడుగులు) తూర్పు-పడమర</label><input id="width" type="number" value="40"></div>
 <div><label>Site పొడవు (అడుగులు) ఉత్తరం-దక్షిణం</label><input id="depth" type="number" value="60"></div>
 <div><label>Road ఏ వైపు</label><select id="road"><option>తూర్పు</option><option>ఉత్తరం</option><option>దక్షిణం</option><option>పడమర</option></select></div>
 <div><label>ఇంటి Facing</label><select id="facing"><option>తూర్పు</option><option>ఉత్తరం</option><option>దక్షిణం</option><option>పడమర</option></select></div>
 <div><label>మీ నక్షత్రం</label><input id="nakshatram" placeholder="ఉదా: రోహిణి"></div>
+<div><label>మీ రాశి</label><select id="rasi"><option>మేషం</option><option>వృషభం</option><option>మిథునం</option><option>కర్కాటకం</option><option>సింహం</option><option>కన్య</option><option>తుల</option><option>వృశ్చికం</option><option>ధనుస్సు</option><option>మకరం</option><option>కుంభం</option><option>మీనం</option></select></div>
 <div><label>ఎన్ని Floors</label><select id="floors"><option>Ground Floor మాత్రమే</option><option>G+1</option><option>G+2</option><option>G+3</option></select></div>
-<div><label>ఇంటి రకం</label><select id="type"><option>Duplex</option><option>English Type</option><option>మండువా లోగిలి</option><option>సాధారణ ఇల్లు</option></select></div>
-<div><label>Lift కావాలా</label><select id="lift"><option>వద్దు</option><option>కావాలి</option></select></div>
 <div><label>మెట్లు ఎక్కడ</label><select id="stairs"><option>దక్షిణం</option><option>పడమర</option><option>నైరుతి</option></select></div>
 </div>
 <button onclick="makePlan()">🏠 వాస్తు ప్లాన్ Ready చేయి</button>
-</div>
+<p id="planTitle"></p><svg id="svg" viewBox="0 0 820 650"></svg><div id="details"></div>
+<button onclick="window.print()">🖨️ Print / PDF</button></div>
 
-<div id="planBox">
-<h2>🏠 వాస్తు బ్లూప్రింట్ ప్లాన్</h2>
-<p id="planTitle"></p>
-<svg id="svg" viewBox="0 0 820 650"></svg>
-<div id="details"></div>
-<button class="no-print" onclick="window.print()">🖨️ Print / PDF Download</button>
-</div>
+<div class="box" id="layout"><h2>🗺️ లేఅవుట్ మ్యాప్</h2>
+<div class="grid"><div><label>ఎన్ని ఎకరాలు</label><select id="acres"><option>1</option><option>2</option><option>5</option></select></div>
+<div><label>ప్లాట్ సైజు</label><select id="plotSize"><option value="1200">30x40</option><option value="1500">30x50</option><option value="2400">40x60</option></select></div></div>
+<button onclick="makeLayout()">🗺️ లేఅవుట్ Ready చేయి</button><svg id="layoutSvg" viewBox="0 0 800 500"></svg><p id="layoutInfo"></p></div>
+
+<div class="box" id="pillars"><h2>🏛️ ప్లింత్, పిల్లర్స్</h2><p id="pillarInfo">ప్లాన్ Ready చేస్తే ప్లింత్ ఏరియా, పిల్లర్స్ కౌంట్ ఇక్కడ వస్తుంది. ఇది అంచనా మాత్రమే, పిల్లర్ సైజ్, లోతు structural engineer నిర్ణయించాలి.</p></div>
+
+<div class="box" id="colours"><h2>🎨 రాశి రంగులు</h2><p id="colourInfo">ప్లాన్ Ready చేస్తే మీ రాశికి సెట్ అయ్యే రంగులు ఇక్కడ వస్తాయి.</p><p id="dots"></p></div>
+
+<div class="box" id="house"><h2>🏡 3D ఇల్లు</h2><div id="house3d">🏠</div>
+<p>పైన రంగు నొక్కితే ఇంటి రంగు మారుతుంది. ఇది నమూనా మాత్రమే.</p></div>
+
+<div class="box" id="rates"><h2>🧱 మెటీరియల్ ధరలు</h2>
+<p>ఆన్‌లైన్ లో సెర్చ్ చేసి సేకరించిన రేట్లు, విశాఖపట్నం / AP, జనవరి 2027 నాటివి. కొనే ముందు లోకల్ డీలర్ దగ్గర చెక్ చేయండి.</p>
+<table><tr><th>మెటీరియల్</th><th>రేటు</th></tr>
+<tr><td>సిమెంట్ OPC 53, 50kg బ్యాగ్</td><td>₹400-425</td></tr>
+<tr><td>సిమెంట్ PPC, 50kg బ్యాగ్</td><td>₹362-402</td></tr>
+<tr><td>TMT స్టీల్ Fe500D</td><td>₹55-63 / kg</td></tr>
+<tr><td>TMT స్టీల్ లోకల్ బ్రాండ్</td><td>₹50-58 / kg</td></tr>
+<tr><td>ఎర్ర ఇటుక</td><td>₹8-11 / ఒకటి</td></tr>
+<tr><td>M-Sand</td><td>₹53-73 / cft</td></tr>
+<tr><td>నది ఇసుక</td><td>₹77-121 / cft</td></tr>
+<tr><td>కంకర 20mm</td><td>₹41-65 / cft</td></tr></table>
+<p id="costInfo"></p></div>
+
+<div class="box" id="check"><h2>✅ బిల్డర్, మేస్త్రీ చెక్‌లిస్ట్</h2>
+<p>☐ ఫౌండేషన్: లోతు, నేల గట్టిదనం చెక్<br>☐ ప్లింత్: లెవెల్, కొలతలు చెక్<br>☐ పిల్లర్స్: స్టీల్, కవర్ బ్లాక్స్ చెక్<br>☐ స్లాబ్: షట్టరింగ్, క్యూరింగ్ 14 రోజులు<br>☐ ఇటుక పని: లెవెల్, మూలలు చెక్<br>☐ ప్లాస్టరింగ్: క్యూరింగ్, పగుళ్లు చెక్<br>☐ ప్లంబింగ్, ఎలక్ట్రికల్: లీకేజీ చెక్<br>☐ పెయింట్: ప్రైమర్ తర్వాతే రంగు</p></div>
 
 <script>
-const dirs=[
-{name:"ఉత్తరం",short:"N",room:"ధనం, అవకాశాల దిక్కు. బరువు తక్కువగా, ఖాళీగా ఉంచాలి.",good:"✅ మంచి దిక్కు"},
-{name:"ఈశాన్యం",short:"NE",room:"పూజ గది, నీళ్ళకు ఉత్తమం. Toilet, kitchen వద్దు.",good:"🌟 అత్యుత్తమం"},
-{name:"తూర్పు",short:"E",room:"చదువు, ఉదయపు వెలుగుకు మంచిది.",good:"✅ మంచి దిక్కు"},
-{name:"ఆగ్నేయం",short:"SE",room:"Kitchen, stove కి సరైన దిక్కు.",good:"✅ Kitchen కి మంచిది"},
-{name:"దక్షిణం",short:"S",room:"Bedroom, బరువుకు మంచిది.",good:"🌿 సాధారణం"},
-{name:"నైరుతి",short:"SW",room:"Master bedroom కి ఉత్తమం.",good:"✅ యజమానికి మంచిది"},
-{name:"పడమర",short:"W",room:"Dining, పిల్లల గదికి మంచిది.",good:"🌿 సాధారణం"},
-{name:"వాయువ్యం",short:"NW",room:"Guest room, store కి మంచిది.",good:"🌿 సాధారణం"}];
+let houseType="ఇండివిడ్యువల్";
+function setType(t,btn){houseType=t;document.querySelectorAll(".typeBtn").forEach(b=>b.classList.remove("sel"));btn.classList.add("sel");}
+/* Compass - smoothing tho sthiramga */
+const dirs=[["ఉత్తరం","N","ధనం దిక్కు, ఖాళీగా ఉంచాలి","✅ మంచిది"],["ఈశాన్యం","NE","పూజ గది, నీళ్ళకు ఉత్తమం","🌟 అత్యుత్తమం"],
+["తూర్పు","E","చదువు, ఉదయపు వెలుగుకు మంచిది","✅ మంచిది"],["ఆగ్నేయం","SE","వంటగదికి సరైన దిక్కు","✅ Kitchen కి మంచిది"],
+["దక్షిణం","S","Bedroom, బరువుకు మంచిది","🌿 సాధారణం"],["నైరుతి","SW","Master bedroom కి ఉత్తమం","✅ యజమానికి మంచిది"],
+["పడమర","W","Dining, పిల్లల గదికి మంచిది","🌿 సాధారణం"],["వాయువ్యం","NW","Guest room, store కి మంచిది","🌿 సాధారణం"]];
 const dial=document.getElementById("dial");
-dirs.forEach((d,i)=>{let el=document.createElement("div");el.className="dir";el.innerHTML="<b>"+d.short+"</b>"+d.name;
+dirs.forEach((d,i)=>{let el=document.createElement("div");el.className="dir";el.innerHTML="<b>"+d[1]+"</b>"+d[0];
 el.style.transform="translate(-50%,-50%) rotate("+(i*45)+"deg) translateY(-138px) rotate("+(-i*45)+"deg)";dial.appendChild(el);});
-function show(h){h=(h+360)%360;dial.style.transform="rotate("+(-h)+"deg)";let d=dirs[Math.round(h/45)%8];
-center.innerHTML=d.name+"<br>"+Math.round(h)+"°";info.innerHTML=d.good+"<br><b>"+d.name+" ("+d.short+")</b><br>"+d.room;}
-async function startCompass(){
+let cur=null,started=false;
+function show(h){h=(h+360)%360;
+if(cur===null)cur=h;let diff=((h-cur+540)%360)-180;
+if(Math.abs(diff)<1.5)return;cur=(cur+diff*0.15+360)%360;
+dial.style.transform="rotate("+(-cur)+"deg)";
+let d=dirs[Math.round(cur/45)%8];
+center.innerHTML=d[0]+"<br>"+Math.round(cur)+"°";
+info.innerHTML=d[3]+"<br><b>"+d[0]+" ("+d[1]+")</b><br>"+d[2];}
+async function startCompass(){if(started)return;started=true;
 if(typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission){
-let p=await DeviceOrientationEvent.requestPermission();if(p!=="granted"){alert("Permission ivvandi");return;}}
+let p=await DeviceOrientationEvent.requestPermission();if(p!=="granted"){alert("Permission ivvandi");started=false;return;}}
 window.addEventListener("deviceorientationabsolute",e=>{if(e.alpha!==null)show(360-e.alpha);},true);
 window.addEventListener("deviceorientation",e=>{
 if(e.webkitCompassHeading!==undefined)show(e.webkitCompassHeading);
 else if(e.alpha!==null&&!window.DeviceOrientationAbsoluteEvent)show(360-e.alpha);},true);
 info.textContent="Phone flat ga patti mellaga tippandi...";}
-
-/* GPS Map */
+/* GPS corners + soil live */
 let map=L.map("map").setView([17.6868,83.2185],13);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"OpenStreetMap"}).addTo(map);
 let points=[],markers=[],line=null;
 function distFt(a,b){let R=6371000,dLat=(b.lat-a.lat)*Math.PI/180,dLng=(b.lng-a.lng)*Math.PI/180;
 let x=Math.sin(dLat/2)**2+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLng/2)**2;
 return Math.round(2*R*Math.asin(Math.sqrt(x))*3.28084);}
-map.on("click",e=>{
-if(points.length>=4)clearPoints();
-points.push(e.latlng);markers.push(L.marker(e.latlng).addTo(map));
+function addPoint(latlng){if(points.length>=4)clearPoints();
+points.push(latlng);markers.push(L.marker(latlng).addTo(map).bindPopup("కార్నర్ "+points.length));
 if(line)map.removeLayer(line);
 if(points.length>1)line=L.polyline(points.length===4?[...points,points[0]]:points,{color:"red"}).addTo(map);
-if(points.length===4){
-let sides=[0,1,2,3].map(i=>distFt(points[i],points[(i+1)%4]));
-gpsInfo.innerHTML="Site నాలుగు వైపుల సుమారు కొలతలు (అడుగులు): "+sides.join(" , ")+"<br>ఈ కొలతలు కింద form లో సరిచూసి రాయండి.";
-width.value=Math.round((sides[0]+sides[2])/2);depth.value=Math.round((sides[1]+sides[3])/2);
-}else gpsInfo.textContent="Point "+points.length+" పెట్టారు. మొత్తం 4 మూలలు click చేయండి.";
-});
+gpsInfo.innerHTML="కార్నర్ "+points.length+": "+latlng.lat.toFixed(6)+", "+latlng.lng.toFixed(6);
+if(points.length===4){let s=[0,1,2,3].map(i=>distFt(points[i],points[(i+1)%4]));
+let area=Math.round((s[0]+s[2])/2*(s[1]+s[3])/2);
+gpsInfo.innerHTML+=" <br>నాలుగు వైపుల కొలతలు (అడుగులు): "+s.join(" , ")+"<br>మొత్తం సుమారు "+area+" చ.అ. = "+Math.round(area/9)+" గజాలు";
+width.value=Math.round((s[0]+s[2])/2);depth.value=Math.round((s[1]+s[3])/2);getSoil();}}
+map.on("click",e=>addPoint(e.latlng));
 function clearPoints(){points=[];markers.forEach(m=>map.removeLayer(m));markers=[];if(line)map.removeLayer(line);line=null;}
-function getGPS(){
-if(!navigator.geolocation){alert("GPS ledu");return;}
-navigator.geolocation.getCurrentPosition(p=>{
-let lat=p.coords.latitude,lng=p.coords.longitude;
-map.setView([lat,lng],19);L.marker([lat,lng]).addTo(map).bindPopup("మీరు ఇక్కడ ఉన్నారు").openPopup();
-gpsInfo.innerHTML="GPS Location: "+lat.toFixed(6)+", "+lng.toFixed(6)+"<br>ఇప్పుడు site నాలుగు మూలలు map మీద click చేయండి.";
-},()=>alert("GPS permission ivvandi"),{enableHighAccuracy:true});
-}
-
-/* Plan */
-function room(x,y,w,h,name,size){return `<rect class="room" x="${x}" y="${y}" width="${w}" height="${h}"/>
+function saveCorner(){if(!navigator.geolocation){alert("GPS ledu");return;}
+navigator.geolocation.getCurrentPosition(p=>{let ll={lat:p.coords.latitude,lng:p.coords.longitude};
+map.setView([ll.lat,ll.lng],19);addPoint(ll);},()=>alert("GPS permission ivvandi"),{enableHighAccuracy:true});}
+async function getSoil(){let lat=points.reduce((a,p)=>a+p.lat,0)/4,lng=points.reduce((a,p)=>a+p.lng,0)/4;
+soilInfo.textContent="నేల వివరాలు లైవ్ లో తెస్తున్నాం...";
+try{let r=await fetch("https://rest.isric.org/soilgrids/v2.0/properties/query?lon="+lng+"&lat="+lat+"&property=clay&property=sand&property=silt&property=phh2o&depth=0-30cm&value=mean");
+let j=await r.json(),layers=j.properties.layers,get=n=>{let l=layers.find(x=>x.name===n);return l?l.depths[0].values.mean:null;};
+let clay=get("clay"),sand=get("sand"),silt=get("silt"),ph=get("phh2o");
+if(clay===null)throw 0;
+let type=clay/10>35?"నల్ల రేగడి నేల అయ్యే అవకాశం, ఫౌండేషన్ జాగ్రత్త":sand/10>60?"ఇసుక నేల అయ్యే అవకాశం":"ఎర్ర నేల / దుబ్బ నేల అయ్యే అవకాశం";
+soilInfo.innerHTML="🌱 <b>"+type+"</b><br>Clay "+(clay/10)+"% | Sand "+(sand/10)+"% | Silt "+(silt/10)+"% | pH "+(ph/10)+"<br>ఇది ప్రాంతం అంచనా మాత్రమే, ఇల్లు కట్టే ముందు సాయిల్ టెస్ట్ తప్పనిసరి.";
+}catch(e){soilInfo.textContent="ఈ ప్రాంతం నేల డేటా లైవ్ లో రాలేదు. నేల రకం మీరే చూసి, సాయిల్ టెస్ట్ చేయించుకోండి.";}}
+/* Setbacks - AP Building Rules 2017 / Telangana GO 168 table */
+function setbacks(sqm,roadFt){let roadM=roadFt*0.3048,front,side;
+if(sqm<100){front=1.5;side=0.5}else if(sqm<200){front=1.5;side=1}
+else if(sqm<300){front=2;side=1.5}else if(sqm<500){front=3;side=2}else{front=3;side=2.5}
+if(roadM>12)front=Math.max(front,3);if(roadM>18)front=Math.max(front,4.5);if(roadM>30)front=Math.max(front,6);
+return{front:Math.round(front*3.28),side:Math.round(side*3.28)};}
+const rasiColours={"మేషం":["ఎరుపు","#dc2626","క్రీమ్","#fef3c7"],"వృషభం":["ఆకుపచ్చ","#16a34a","తెలుపు","#ffffff"],
+"మిథునం":["పసుపు","#eab308","లేత ఆకుపచ్చ","#bbf7d0"],"కర్కాటకం":["తెలుపు","#ffffff","వెండి","#e5e7eb"],
+"సింహం":["బంగారు","#d97706","నారింజ","#ea580c"],"కన్య":["ఆకుపచ్చ","#15803d","గోధుమ","#a16207"],
+"తుల":["గులాబీ","#ec4899","తెలుపు","#ffffff"],"వృశ్చికం":["మెరూన్","#7f1d1d","ఎరుపు","#dc2626"],
+"ధనుస్సు":["పసుపు","#facc15","క్రీమ్","#fef3c7"],"మకరం":["నీలం","#1d4ed8","బూడిద","#6b7280"],
+"కుంభం":["నీలం","#2563eb","ఆకాశ నీలం","#7dd3fc"],"మీనం":["పసుపు","#eab308","లేత గులాబీ","#fbcfe8"]};
+function room(x,y,w,h,name,size,why){return `<rect class="room" x="${x}" y="${y}" width="${w}" height="${h}" onclick="alert('${why}')"/>
 <text class="txt" x="${x+w/2}" y="${y+h/2-4}" font-size="18">${name}</text>
 <text class="txt small" x="${x+w/2}" y="${y+h/2+20}">${size}</text>`;}
 function makePlan(){
-let W=+width.value||40,D=+depth.value||60;
-let eastGap=Math.max(3,Math.round(W*.10)),northGap=Math.max(3,Math.round(D*.08)),westGap=2,southGap=2;
-let bw=W-eastGap-westGap,bd=D-northGap-southGap;
-let pada=(W/9).toFixed(1);
-planTitle.textContent=`Site ${W} x ${D} ft | Road ${road.value} | ${facing.value} Facing | నక్షత్రం ${nakshatram.value||"-"} | ${floors.value} | ${type.value}`+
-(survey.value?` | Survey ${survey.value}`:"")+(owner.value?` | Owner ${owner.value}`:"");
-let bx=80,by=95,bwPx=640,bhPx=430,s="";
+let W=+width.value||40,D=+depth.value||60,sqm=W*D*0.0929,sb=setbacks(sqm,+roadW.value||30);
+let bw=W-sb.side*2,bd=D-sb.front-sb.side,pada=(W/9).toFixed(1);
+planTitle.textContent=`${houseType} | ${city.value} | Site ${W} x ${D} ft | Road ${road.value} ${roadW.value} ft | ${facing.value} Facing | నక్షత్రం ${nakshatram.value||"-"} | ${rasi.value} | ${floors.value}`;
+let bx=80,by=95,bwPx=640,bhPx=430,s="",rw=Math.round(bw/3),rd=Math.round(bd/3);
 s+=`<rect x="45" y="45" width="730" height="525" fill="#dcfce7" stroke="#166534" stroke-width="5"/>`;
-s+=`<text class="txt" x="410" y="32" font-size="21">ఉత్తరం ↑ ఖాళీ ${northGap} ft</text>`;
-s+=`<text class="txt" x="410" y="600" font-size="19">దక్షిణం ↓ ఖాళీ ${southGap} ft | Road: ${road.value}</text>`;
-s+=`<text class="txt" x="792" y="305" font-size="17" transform="rotate(90 792 305)">తూర్పు ఖాళీ ${eastGap} ft</text>`;
-s+=`<text class="txt" x="28" y="305" font-size="17" transform="rotate(-90 28 305)">పడమర ఖాళీ ${westGap} ft</text>`;
+s+=`<text class="txt" x="410" y="32" font-size="20">ఉత్తరం ↑ సెట్‌బ్యాక్ ముందు ${sb.front} ft, పక్కల ${sb.side} ft</text>`;
+s+=`<text class="txt" x="410" y="600" font-size="19">దక్షిణం ↓ | Road: ${road.value}</text>`;
 s+=`<rect x="${bx}" y="${by}" width="${bwPx}" height="${bhPx}" fill="none" stroke="#1e3a8a" stroke-width="6"/>`;
-let rw=Math.round(bw/3),rd=Math.round(bd/3);
-s+=room(bx,by,205,145,"Guest Room",`వాయువ్యం ${rw}x${rd} ft`);
-s+=room(bx+205,by,225,145,"Hall","ఉత్తరం "+rw+"x"+rd+" ft");
-s+=room(bx+430,by,210,145,"దేవుడి గది","ఈశాన్యం "+rw+"x"+rd+" ft");
-s+=room(bx,by+145,205,150,"Bedroom","పడమర "+rw+"x"+rd+" ft");
-s+=room(bx+205,by+145,225,150,type.value==="మండువా లోగిలి"?"మండువా లోగిలి":"Living","మధ్య "+rw+"x"+rd+" ft");
-s+=room(bx+430,by+145,210,150,"Dining","తూర్పు "+rw+"x"+rd+" ft");
-s+=room(bx,by+295,255,135,"Master Bedroom","నైరుతి పెద్దది "+Math.round(bw*.4)+"x"+rd+" ft");
-s+=room(bx+255,by+295,175,135,"మెట్లు"+(lift.value==="కావాలి"?" + Lift":""),stairs.value+" బరువు");
-s+=room(bx+430,by+295,210,135,"వంటగది","ఆగ్నేయం "+rw+"x"+rd+" ft");
-/* Pada vibhajana: 9 parts, manushya dwaram 4-5 pada */
+s+=room(bx,by,205,145,"Guest Room",`వాయువ్యం ${rw}x${rd} ft`,"వాయువ్యం గాలి దిక్కు, guest room కి మంచిది. గ్రంథ ఆధారం: మయమతం సూత్రం.");
+s+=room(bx+205,by,225,145,"Hall","ఉత్తరం "+rw+"x"+rd+" ft","ఉత్తరం ధనం దిక్కు, hall ఖాళీగా వెలుగుతో ఉండాలి.");
+s+=room(bx+430,by,210,145,"దేవుడి గది","ఈశాన్యం "+rw+"x"+rd+" ft","ఈశాన్యం దేవ దిక్కు, పూజకి ఉత్తమం, బరువు పెట్టకూడదు. గ్రంథ ఆధారం: మానసారం.");
+s+=room(bx,by+145,205,150,"Bedroom","పడమర "+rw+"x"+rd+" ft","పడమర సాయంత్రం ఎండ వస్తుంది, bedroom కి సౌకర్యం.");
+s+=room(bx+205,by+145,225,150,houseType==="డ్యూప్లెక్స్"?"డబుల్ హైట్ Living":"Living","మధ్య "+rw+"x"+rd+" ft","మధ్య బ్రహ్మస్థానం ఖాళీగా, వెలుగు గాలి తిరగాలి.");
+s+=room(bx+430,by+145,210,150,"Dining","తూర్పు "+rw+"x"+rd+" ft","తూర్పు ఉదయపు వెలుగు, dining కి మంచిది.");
+s+=room(bx,by+295,255,135,"Master Bedroom","నైరుతి "+Math.round(bw*.4)+"x"+rd+" ft","నైరుతి భూమి దిక్కు, యజమాని bedroom బరువుగా ఉండాలి. గ్రంథ ఆధారం: విశ్వకర్మ ప్రకాశం.");
+s+=room(bx+255,by+295,175,135,"మెట్లు",stairs.value+" బరువు","మెట్లు దక్షిణం, పడమర బరువు వైపు ఉండాలి.");
+s+=room(bx+430,by+295,210,135,"వంటగది","ఆగ్నేయం "+rw+"x"+rd+" ft","ఆగ్నేయం అగ్ని దిక్కు, వంటగదికి సరైనది, ఉదయం ఎండతో పొడిగా ఉంటుంది.");
 for(let i=1;i<9;i++){let x=bx+bwPx*i/9;s+=`<line x1="${x}" y1="${by-18}" x2="${x}" y2="${by}" stroke="#dc2626" stroke-width="2"/>`;}
 let doorX=bx+bwPx*3.5/9;
 if(facing.value==="దక్షిణం")s+=`<rect x="${doorX}" y="${by+bhPx-8}" width="80" height="16" fill="#dc2626"/>`;
 else if(facing.value==="తూర్పు")s+=`<rect x="${bx+bwPx-8}" y="${by+175}" width="16" height="80" fill="#dc2626"/>`;
 else if(facing.value==="పడమర")s+=`<rect x="${bx-8}" y="${by+175}" width="16" height="80" fill="#dc2626"/>`;
 else s+=`<rect x="${doorX}" y="${by-8}" width="80" height="16" fill="#dc2626"/>`;
-s+=`<text class="txt" x="410" y="82" font-size="15">పద విభజన: ఒక్కో పదం ${pada} ft | సింహద్వారం మనుష్యద్వారంలో</text>`;
-s+=`<rect x="600" y="52" width="125" height="34" fill="#fef3c7" stroke="#92400e" stroke-width="3"/><text class="txt small" x="662" y="74">Septic Tank</text>`;
-/* Windows marks */
-[[bx+80,by-6],[bx+520,by-6],[bx+80,by+bhPx-6],[bx+520,by+bhPx-6]].forEach(p=>{s+=`<rect x="${p[0]}" y="${p[1]}" width="55" height="12" fill="#38bdf8"/>`;});
+s+=`<text class="txt" x="410" y="82" font-size="15">పద విభజన: ఒక్కో పదం ${pada} ft | సింహద్వారం మనుష్యద్వారంలో | రూమ్ నొక్కితే ఎందుకు పెట్టామో వస్తుంది</text>`;
 svg.innerHTML=s;
-details.innerHTML=`
-<p>✅ Building: సుమారు ${bw} x ${bd} ft. తూర్పు ${eastGap} ft, ఉత్తరం ${northGap} ft ఖాళీ ఎక్కువ. దక్షిణం, పడమర ${southGap} ft మాత్రమే, బరువు ఆ వైపే.</p>
-<p>✅ వంటగది ఆగ్నేయం, దేవుడి గది ఈశాన్యం, Master Bedroom నైరుతిలో పెద్దది.</p>
-<p>✅ పద విభజన: site వెడల్పుని 9 భాగాలు, ఒక్కో పదం ${pada} ft. దేవద్వారం, పశుద్వారం వదిలి సింహద్వారం మనుష్యద్వారంలో పెట్టాను, సింహద్వారం పెద్దది.</p>
-<p>✅ ద్వారబంధాలు 8, కిటికీలు 10, రెండూ సరి సంఖ్య. బయట ద్వారాలకు ద్వారబంధాలు తప్పనిసరి, లోపల చిన్న ద్వారాలు అయినా పరవాలేదు.</p>
-<p>✅ మెట్లు ${stairs.value} వైపు బరువుగా${lift.value==="కావాలి" ?", Lift మెట్ల పక్కనే":""}. Septic Tank వాయువ్యం వైపు బయట.</p>
-<p>✅ వాస్తు చెక్‌లిస్ట్: ఈశాన్యం ఖాళీ ✓ | ఆగ్నేయం kitchen ✓ | నైరుతి master ✓ | తూర్పు, ఉత్తరం ఖాళీ ✓ | దక్షిణం, పడమర బరువు ✓ | సరి సంఖ్య ద్వారాలు, కిటికీలు ✓</p>
-<p>⚠️ ఇది వాస్తు ప్లాన్ నమూనా. GPS కొలతలు సుమారు మాత్రమే. Construction ముందు licensed engineer / architect, surveyor తో final check చేయించుకోండి.</p>`;
-planBox.style.display="block";planBox.scrollIntoView({behavior:"smooth"});
-}
-</script>
-</body>
-</html>
+details.innerHTML=`<p>✅ సెట్‌బ్యాక్స్: ముందు ${sb.front} ft, పక్కలా వెనుకా ${sb.side} ft వదిలి, మిగిలిన ${bw} x ${bd} ft లో ప్లాన్ ఇచ్చాను. రూల్: AP Building Rules 2017 / తెలంగాణ G.O.168 టేబుల్ ప్రకారం, అప్రూవల్ ముందు లోకల్ ఆఫీస్ లో చెక్ చేయండి.</p>
+<p>✅ వంటగది ఆగ్నేయం, దేవుడి గది ఈశాన్యం, Master Bedroom నైరుతి. ప్రతి రూమ్ నొక్కితే ఎందుకు పెట్టామో, గ్రంథ ఆధారం వస్తుంది.</p>
+<p>⚠️ ఇది వాస్తు ప్లాన్ నమూనా. Construction ముందు licensed engineer, surveyor తో final check చేయించుకోండి.</p>`;
+let cols=Math.ceil(bw/11)+1,rows=Math.ceil(bd/11)+1,plinth=bw*bd;
+pillarInfo.innerHTML="ప్లింత్ ఏరియా: <b>"+plinth+" చ.అ.</b> ("+bw+" x "+bd+" ft)<br>పిల్లర్స్ అంచనా: <b>"+(cols*rows)+"</b> ("+cols+" x "+rows+" గ్రిడ్, 10-12 ft గ్యాప్)<br>ఇది అంచనా మాత్రమే, పిల్లర్ సైజ్, లోతు structural engineer నిర్ణయించాలి.";
+let c=rasiColours[rasi.value];
+colourInfo.innerHTML=rasi.value+" రాశికి సెట్ అయ్యే రంగులు: <b>"+c[0]+", "+c[2]+"</b>. Hall కి "+c[2]+", Bedroom కి "+c[0]+" లేత షేడ్ వేయండి.";
+dots.innerHTML=`<span class="dot" style="background:${c[1]}" onclick="house3d.style.background='${c[1]}'"></span><span class="dot" style="background:${c[3]}" onclick="house3d.style.background='${c[3]}'"></span>`;
+let rate=houseType==="డ్యూప్లెక్స్"?2400:houseType==="అపార్ట్‌మెంట్"?2600:2200;
+costInfo.innerHTML=houseType+" ఖర్చు అంచనా: చ.అ.కి సుమారు ₹"+rate+" x "+plinth+" చ.అ. = <b>₹"+(rate*plinth).toLocaleString("en-IN")+"</b> సుమారు. సిమెంట్ సుమారు "+Math.round(plinth*0.4)+" బ్యాగులు, స్టీల్ సుమారు "+Math.round(plinth*4)+" kg కావచ్చు.";
+document.getElementById("plan").scrollIntoView({behavior:"smooth"});}
+function makeLayout(){let total=+acres.value*43560,plot=+plotSize.value;
+let usable=Math.round(total*0.65),count=Math.floor(usable/plot),s="";
+s+=`<rect x="30" y="30" width="740" height="400" fill="#dcfce7" stroke="#166534" stroke-width="5"/>`;
+let cols=Math.ceil(Math.sqrt(count*1.6)),rows=Math.ceil(count/cols),pw=680/cols,ph=300/rows,n=0;
+for(let r=0;r<rows;r++)for(let c=0;c<cols&&n<count;c++,n++)
+s+=`<rect x="${50+c*pw}" y="${50+r*ph}" width="${pw-8}" height="${ph-28}" fill="#fff" stroke="#1e3a8a" stroke-width="2"/><text class="txt small" x="${50+c*pw+pw/2-4}" y="${50+r*ph+ph/2}">${n+1}</text>`;
+s+=`<rect x="50" y="380" width="300" height="35" fill="#86efac" stroke="#166534"/><text class="txt" x="200" y="403">పార్క్ / ఓపెన్ స్పేస్</text>`;
+s+=`<text class="txt" x="600" y="403">ప్రవేశం తూర్పు వైపు →</text>`;
+layoutSvg.innerHTML=s;
+layoutInfo.innerHTML=acres.value+" ఎకరాల్లో రోడ్లు, పార్క్ వదిలి సుమారు <b>"+count+" ప్లాట్లు</b> వస్తాయి. ఇది అంచనా లేఅవుట్ మాత్రమే, అప్రూవల్ కి DTCP / RERA నియమాలతో licensed surveyor చేయాలి.";}
+</script></body></html>
